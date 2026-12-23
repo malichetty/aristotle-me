@@ -337,7 +337,6 @@ body {
   color: var(--color-text-primary-light);
   opacity: 1;
   border-left-color: var(--wall);
-  font-weight: 700;
 }
 
 .dark .toc-link {

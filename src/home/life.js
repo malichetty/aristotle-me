@@ -27,6 +27,12 @@ const LOOKS = {
     g: [-0.36, -0.12],
     h: [-0.2, 0.03, -0.04],
   },
+  /* the same on a tall screen, where the words are above him */
+  writeTall: {
+    f: { smileL: 0.34, smileR: 0.3, cheeks: 0.22, browL: 0.22, browR: 0.24 },
+    g: [-0.24, 0.12],
+    h: [-0.16, -0.1, -0.04],
+  },
 };
 const SP = (k) => (/blink|wide|squint|down|up$/.test(k) ? 26 : /brow|frown|worry/.test(k) ? 15 : 11);
 export function makeLife(names) {

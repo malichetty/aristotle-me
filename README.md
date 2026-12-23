@@ -69,7 +69,8 @@ Dev server runs at `localhost:4321`. Keystatic admin UI is at `localhost:4321/ke
 
 ```
 src/
-├── components/     # Astro components (Header, Footer, Hero, cards, etc.)
+├── components/     # Astro components (Header, Footer, cards, etc.)
+├── home/           # The 3D homepage: scene, data, still pictures
 ├── content/        # Markdoc content managed by Keystatic
 │   ├── blog/       # Blog posts (.mdoc)
 │   └── projects/   # Project entries (.mdoc)

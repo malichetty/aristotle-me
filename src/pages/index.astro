@@ -12,14 +12,6 @@ import endTall from '../home/stills/end-tall.webp';
 import endPhone from '../home/stills/end-phone.webp';
 import share from '../home/stills/share.jpg';
 
-const headlines = [
-  { who: 'him', lines: ['This is', 'Aristotle.'] },
-  { who: 'aris', lines: ['So am I.', 'Call me Aris.'] },
-].map(({ who, lines }) => {
-  let k = 0;
-  return { who, lines: lines.map((line) => line.split(' ').map((word) => ({ word, k: k++ }))) };
-});
-
 /* Runs before the first paint: turns the 3D on, unless the visitor asked for less motion, and says where the statue stands. */
 const start = `(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -43,7 +35,7 @@ const websiteLd = {
 };
 ---
 
-<Shell title="Aris" description="I’m Aristotle too. Call me Aris." image={share.src}>
+<Shell title="Aris" description="I’m Aristotle. Call me Aris." image={share.src}>
   <script is:inline set:html={start} slot="head" />
 
   <picture aria-hidden="true">
@@ -58,24 +50,18 @@ const websiteLd = {
   </picture>
   <main>
     <div class="side">
-      <h1>
-        {
-          headlines.map(({ who, lines }) => (
-            <span class={who}>
-              {lines.map((words, n) => (
-                <Fragment>
-                  {n > 0 && <br />}
-                  {words.map(({ word, k }) => (
-                    <Fragment>
-                      <i style={`--k:${k}`}>{word}</i>{' '}
-                    </Fragment>
-                  ))}
-                </Fragment>
-              ))}
-            </span>
-          ))
-        }
-      </h1>
+      <div class="words">
+        <p class="him" aria-hidden="true">
+          <i style="--k:0">This</i> <i style="--k:1">is</i><br /><i style="--k:2">Aristotle.</i>
+        </p>
+        <p class="answer" aria-hidden="true">
+          <i style="--k:0">So</i> <i style="--k:1">am</i> <i style="--k:2">I.</i>
+        </p>
+        <h1>
+          <span><i style="--k:0">I’m</i> <i style="--k:1">Aristotle.</i></span><br />
+          <i style="--k:3">Call</i> <i style="--k:4">me</i> <i style="--k:5">Aris.</i>
+        </h1>
+      </div>
       <nav aria-label="Links">
         <a href="mailto:mailaristotle@gmail.com">Email</a>
         <a href="https://linkedin.com/in/aristotlem">LinkedIn</a>

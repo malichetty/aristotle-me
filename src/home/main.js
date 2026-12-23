@@ -44,6 +44,7 @@ async function start() {
   r.toneMapping = T.NeutralToneMapping;
   r.toneMappingExposure = 1.205;
   r.autoClear = true;
+  r.debug.checkShaderErrors = false; /* asking for errors waits for every program */
   const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(unpack));
   files.catch(() => {}); /* waited for further down */
   r.domElement.className = 'stage';
@@ -513,7 +514,9 @@ async function start() {
     half = false,
     skipT = 0,
     live = 0,
-    seen = -9e9;
+    seen = -9e9,
+    after = 0,
+    lost = false;
   const TOUCH = !matchMedia('(hover:hover)').matches;
   const life = makeLife(M.shapes);
   const btn = document.querySelector('button');
@@ -521,6 +524,7 @@ async function start() {
     if (warm || me === shown) return;
     shown = me;
     root.classList.toggle('me', !!me);
+    if (!me) root.classList.remove('rest');
   };
   /* what he makes of the link under the cursor */
   let face = '',
@@ -550,7 +554,7 @@ async function start() {
               : 'calm';
     if (n != look) {
       look = n;
-      life.set(n);
+      life.set(n == 'write' && tall ? 'writeTall' : n);
     }
   };
   const pose = (dt) => {
@@ -845,6 +849,7 @@ async function start() {
   let lid = 1,
     vel = 0;
   const frame = (ts) => {
+    if (lost) return;
     const raw = (ts - (last || ts - 16)) / 1000,
       dt = Math.min(0.034, raw);
     last = ts;
@@ -866,6 +871,9 @@ async function start() {
       rate = 1;
       vel = 0;
     }
+    /* the answer to the statue makes way for the line that stays, 3 seconds after the wink */
+    after = moving ? 0 : after + dt;
+    if (after > WK + 0.64 + 3 - END) root.classList.add('rest');
     /* phones have no cursor: he looks about by himself, a finger takes over */
     if (TOUCH && t >= END && ts - seen > 2600) {
       const k = clock * 0.55;
@@ -992,8 +1000,15 @@ async function start() {
   });
   document.addEventListener('visibilitychange', () => (last = 0));
   r.domElement.addEventListener('webglcontextlost', () => {
-    root.classList.remove('live', 'ready');
+    lost = true;
+    root.classList.remove('live', 'ready', 'me', 'rest');
+    root.style.setProperty('--mx', 0);
+    root.style.setProperty('--my', 0);
+    r.domElement.remove();
   });
+  /* the graphics card builds its programs on the side, without holding up the page */
+  pose(0.016);
+  await r.compileAsync(s, cam);
   /* warm up everything once, so nothing stutters later */
   for (const x of [3, 5.15, 7.2, WK + 0.2, END, 0]) {
     t = x;

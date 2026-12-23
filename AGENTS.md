@@ -29,15 +29,25 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 ## Key Files
 
-- `src/components/Hero.astro` — homepage hero section
-- `src/pages/index.astro` — homepage (testimonials, featured posts/projects, CTA)
-- `src/pages/about.astro` — bio, skills, clients, current work, tech stack
+- `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
+- `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
+- `src/pages/about.astro` — bio, skills, clients and their quotes, current work, tech stack
 - `src/pages/contact.astro` — contact channels
 - `src/components/ProjectCard.astro` — project card with status dot (green=live, amber=building)
 - `src/components/BlogCard.astro` — blog post card
 - `src/content.config.ts` — Astro content collection schemas
 - `keystatic.config.ts` — Keystatic CMS schema
 - `src/styles/global.css` — design tokens as CSS variables, dark/light theme
+
+## Homepage
+
+- `src/home/main.js` runs the scene off one number, the time `t`. `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- Aris approved the head, hair, shirt, motion and words picture by picture. Don't change them on your own initiative. Copy rules for this page: never his full name, no job title, numbers or project lists.
+- `src/home/data/*.bin` and `stills/*.webp` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
+- `three` is pinned to one exact version: the materials patch its shader code by exact text, so an update can silently change his skin.
+- The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the 3D's first frame does. If the camera at the start changes, change `opening.js`, not `main.js`.
+- Motion off, no JavaScript, no 3D card and missing data all show `stills/end-*.webp`. Check them after any change here.
+- The page must keep its credit to BodyParts3D (`/credits`): the license asks for it.
 
 ## Content
 

@@ -35,7 +35,7 @@ const websiteLd = {
 };
 ---
 
-<Shell title="Aris" description="I’m Aristotle. Call me Aris." image={share.src}>
+<Shell title="Aris" description="I’m Aris. Short for Aristotle." image={share.src}>
   <script is:inline set:html={start} slot="head" />
 
   <picture aria-hidden="true">
@@ -52,14 +52,15 @@ const websiteLd = {
     <div class="side">
       <div class="words">
         <p class="him" aria-hidden="true">
-          <i style="--k:0">This</i> <i style="--k:1">is</i><br /><i style="--k:2">Aristotle.</i>
+          <i style="--k:0">Looking</i> <i style="--k:1">for</i><br /><i style="--k:2">Aristotle?</i>
         </p>
         <p class="answer" aria-hidden="true">
-          <i style="--k:0">So</i> <i style="--k:1">am</i> <i style="--k:2">I.</i>
+          <i style="--k:0">You</i> <i style="--k:1">found</i><br />
+          <i style="--k:2">the</i> <i style="--k:3">other</i> <i style="--k:4">one.</i>
         </p>
         <h1>
-          <span><i style="--k:0">I’m</i> <i style="--k:1">Aristotle.</i></span><br />
-          <i style="--k:3">Call</i> <i style="--k:4">me</i> <i style="--k:5">Aris.</i>
+          <i style="--k:0">I’m</i> <i style="--k:1">Aris.</i>
+          <span><i style="--k:2">Short</i> <i style="--k:3">for</i> <i style="--k:4">Aristotle.</i></span>
         </h1>
       </div>
       <nav aria-label="Links">
@@ -67,14 +68,17 @@ const websiteLd = {
         <a href="https://linkedin.com/in/aristotlem">LinkedIn</a>
         <a href="/blog">Writing</a>
       </nav>
-    </div>
-    <div class="foot">
-      <a href="/credits">Credits</a>
-      <button class="sound" type="button" aria-pressed="false">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"></path></svg>
+      <button class="sound" type="button">
+        <svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"></path></svg>
+        <svg class="speaker" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 7.5v5h3.2l4.3 3.8V3.7L6.2 7.5z"></path>
+          <path class="waves" d="M13 7a4.2 4.2 0 0 1 0 6M15.2 4.6a7.6 7.6 0 0 1 0 10.8"></path>
+          <path class="cross" d="M13 7.7l4.6 4.6M17.6 7.7L13 12.3"></path>
+        </svg>
         <span>Play with sound</span>
       </button>
     </div>
+    <a class="credits" href="/credits">Credits</a>
   </main>
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)} />

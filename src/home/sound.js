@@ -1,11 +1,15 @@
 // every sound is made here, no files: stone, whoosh, pops, clicks, a bell on the wink and a small beat that drops when the sunglasses land
-export function makeSound({ FA, FB, ON, UP, WK }, done) {
+// Sound is wanted from the start, but browsers keep a page silent until the visitor presses something. `turned` hears when it really goes on or off.
+export function makeSound({ FA, FB, ON, UP, WK }, turned) {
   let c = null,
     out,
     mus,
     lp,
     nz,
+    want = false,
     on = false,
+    joined = false,
+    nap = 0,
     last = 0,
     timer = 0,
     step = 0,
@@ -14,16 +18,17 @@ export function makeSound({ FA, FB, ON, UP, WK }, done) {
     mt = 0;
   const BPM = 98,
     S16 = 60 / BPM / 4;
-  const boot = (ctx, dest) => {
-    c = ctx;
+  const LOUD = 1.25;
+  const boot = () => {
+    c = new (window.AudioContext || window.webkitAudioContext)();
+    c.onstatechange = started;
     out = c.createGain();
-    out.gain.value = 1.25;
     const cp = c.createDynamicsCompressor();
     cp.threshold.value = -14;
     cp.ratio.value = 5;
     cp.attack.value = 0.003;
     cp.release.value = 0.16;
-    out.connect(cp).connect(dest);
+    out.connect(cp).connect(c.destination);
     lp = c.createBiquadFilter();
     lp.type = 'lowpass';
     lp.frequency.value = 260;
@@ -190,8 +195,7 @@ export function makeSound({ FA, FB, ON, UP, WK }, done) {
     }
     if (drop && c.currentTime - mt > 28) {
       quiet(3);
-      on = false;
-      done();
+      stop(4);
     } /* the beat is over: the button offers it again */
   };
   const quiet = (s = 0.25) => {
@@ -214,47 +218,72 @@ export function makeSound({ FA, FB, ON, UP, WK }, done) {
     timer = setInterval(pump, 40);
     pump();
   };
+  const started = () => {
+    if (!want || c.state != 'running') return;
+    want = false;
+    on = true;
+    joined = false;
+    out.gain.cancelScheduledValues(c.currentTime);
+    out.gain.setValueAtTime(LOUD, c.currentTime);
+    turned(true);
+  };
+  /* nothing left to play: let the sound card go too */
+  const stop = (s) => {
+    want = on = false;
+    clearTimeout(nap);
+    nap = setTimeout(() => on || c.suspend(), s * 1000);
+    turned(false);
+  };
   return {
-    EV,
-    FX,
-    boot,
-    beatTo: (full, n, t0) => {
-      drop = full;
-      lp.frequency.setValueAtTime(full ? 9000 : 300, t0);
-      mus.gain.setValueAtTime(full ? 0.62 : 0.5, t0);
-      for (let i = 0; i < n; i++) beat(i, t0 + i * S16);
-    },
-    hush: (t) => mus.gain.setValueAtTime(0, t),
-    toggle() {
-      on = !on;
-      if (on) {
-        if (!c) {
-          const x = new (window.AudioContext || window.webkitAudioContext)();
-          boot(x, x.destination);
-        }
-        c.resume();
-      } else if (c) quiet();
+    get on() {
       return on;
+    },
+    /* asked for, and the browser still says no */
+    get waiting() {
+      return want;
+    },
+    ask() {
+      try {
+        if (!c) boot();
+      } catch {
+        return; /* no sound on this machine: the film plays without */
+      }
+      want = true;
+      c.resume();
+      started();
+    },
+    /* the visitor pressed something, so now the browser may say yes */
+    press() {
+      if (want) c.resume();
+    },
+    mute() {
+      if (!c) return;
+      out.gain.setTargetAtTime(0, c.currentTime, 0.03);
+      quiet();
+      stop(0.5);
+    },
+    away(hidden) {
+      if (on) hidden ? c.suspend() : c.resume();
     },
     rewind() {
       last = 0;
-      if (on) play(false);
-    },
-    skipTo(s) {
-      mt -= s;
+      joined = false;
     },
     at(t) {
-      if (!on || !c) {
-        last = t;
-        return;
+      if (on && !joined) {
+        /* come in where the film is: a heartbeat under the statue, silence while the brain flies, the beat once the glasses are on */
+        joined = true;
+        if (t < FA - 0.22) play(false);
+        else if (t > ON + 0.34) play(true);
+      } else if (on) {
+        if (t < last - 0.01 && t > 1) last = t;
+        for (const [x, n] of EV)
+          if (last < x && t >= x) {
+            FX[n](c.currentTime + 0.005);
+            if (n == 'pull') quiet(0.2);
+            if (n == 'specs' && x < UP) play(true);
+          }
       }
-      if (t < last - 0.01 && t > 1) last = t;
-      for (const [x, n] of EV)
-        if (last < x && t >= x) {
-          FX[n](c.currentTime + 0.005);
-          if (n == 'pull') quiet(0.2);
-          if (n == 'specs' && x < UP) play(true);
-        }
       last = t;
     },
   };

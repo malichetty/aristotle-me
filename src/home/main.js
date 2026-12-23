@@ -37,6 +37,7 @@ const HIM = '#ff4b1f',
   WK = 8.02;
 /* building the scene is heavy work. A gap between the parts lets a tap on a link through */
 const gap = () => new Promise((go) => setTimeout(go));
+let snd;
 async function start() {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   r.shadowMap.enabled = true;
@@ -47,6 +48,41 @@ async function start() {
   r.debug.checkShaderErrors = false; /* asking for errors waits for every program */
   const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(unpack));
   files.catch(() => {}); /* waited for further down */
+  let t = 0,
+    wait = 1.2,
+    warm = true,
+    cutting = false,
+    pressed = false;
+  /* sound: on unless the visitor muted it last time. Set up before the heavy work, so an early press counts */
+  const btn = document.querySelector('.sound'),
+    /* a press for something else: a link, the button, finding the way with the keyboard */
+    other = (e) =>
+      e.target.closest?.('a,button') ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.repeat ||
+      e.key == 'Tab' ||
+      e.key == 'Shift',
+    keep = (v) => {
+      try {
+        localStorage.sound = v;
+      } catch {} /* storage can be blocked */
+    },
+    muted = () => {
+      try {
+        return localStorage.sound == 'off';
+      } catch {}
+    };
+  snd = makeSound({ FA, FB, ON, UP, WK }, (on) => {
+    btn.classList.toggle('on', on);
+    btn.lastElementChild.textContent = on ? 'Mute' : 'Play with sound';
+    if (on && t == 0) wait = Math.min(wait, pressed ? 0.05 : 1.2);
+  });
+  if (!muted()) snd.ask();
+  /* a finger only counts for the browser when it lifts */
+  for (const n of ['pointerdown', 'pointerup', 'keydown'])
+    addEventListener(n, (e) => other(e) || snd.press());
   r.domElement.className = 'stage';
   r.domElement.setAttribute('aria-hidden', 'true');
   const s = new T.Scene(),
@@ -491,9 +527,7 @@ async function start() {
   document.querySelector('.open').after(r.domElement);
   size();
   /* ---------- time ---------- */
-  let t = 0,
-    rate = 1,
-    wait = 1.2,
+  let rate = 1,
     last = 0,
     clock = 0,
     px = 0,
@@ -508,7 +542,7 @@ async function start() {
     qf = 1,
     qm = 1,
     calm = 0,
-    warm = true,
+    hold = false,
     shown = -1,
     look = '',
     half = false,
@@ -519,7 +553,6 @@ async function start() {
     lost = false;
   const TOUCH = !matchMedia('(hover:hover)').matches;
   const life = makeLife(M.shapes);
-  const btn = document.querySelector('button');
   const say = (me) => {
     if (warm || me === shown) return;
     shown = me;
@@ -837,7 +870,7 @@ async function start() {
         star.scale.setScalar((gl(g2) == g ? 0.46 : 0.6) * g);
         star.material.rotation = g1 < 1 ? 0.5 * g1 : 0.178 + 1.087 * (t - 8.4);
       }
-      snd.at(t);
+      if (!warm && !cutting) snd.at(t);
     };
   const cy0 = 0.16,
     FR = new T.Frustum(),
@@ -859,6 +892,9 @@ async function start() {
     root.style.setProperty('--my', hy_.toFixed(3));
     hx_ += (px - hx_) * (1 - Math.exp(-dt * 5));
     hy_ += (py - hy_) * (1 - Math.exp(-dt * 5));
+    /* the statue waits a little for a press that lets the sound in */
+    const held = t == 0 && snd.waiting;
+    if (held != hold) root.classList.toggle('hold', (hold = held));
     const moving = t < END;
     if (moving) {
       if (t > 6.0) rate = 1;
@@ -871,7 +907,7 @@ async function start() {
       rate = 1;
       vel = 0;
     }
-    /* the answer to the statue makes way for the line that stays, 3 seconds after the wink */
+    /* the second headline makes way for the one that stays, 3 seconds after the wink */
     after = moving ? 0 : after + dt;
     if (after > WK + 0.64 + 3 - END) root.classList.add('rest');
     /* phones have no cursor: he looks about by himself, a finger takes over */
@@ -931,7 +967,9 @@ async function start() {
   };
   const again = () => {
     root.classList.add('cut');
+    cutting = true;
     setTimeout(() => {
+      cutting = false;
       t = 0;
       vel = 0;
       rate = 1;
@@ -946,16 +984,13 @@ async function start() {
       root.classList.remove('cut');
     }, 260);
   };
-  const label = (on) => {
-      btn.setAttribute('aria-pressed', on);
-      btn.lastElementChild.textContent = on ? 'Sound off' : 'Play with sound';
-      btn.querySelector('path').setAttribute('d', on ? 'M3 3h14v14H3z' : 'M4 2.5v15l13-7.5z');
-    },
-    snd = makeSound({ FA, FB, ON, UP, WK }, () => label(false));
   btn.addEventListener('click', () => {
-    const on = snd.toggle();
-    label(on);
-    if (on) again();
+    pressed = true;
+    keep(snd.on ? 'off' : 'on');
+    if (snd.on) return snd.mute();
+    snd.ask();
+    if (t > 0) again();
+    else wait = Math.min(wait, 0.35);
   });
   document.querySelectorAll('nav a').forEach((a, i) => {
     const n = ['mail', 'work', 'write'][i];
@@ -966,14 +1001,15 @@ async function start() {
     a.addEventListener('focus', () => a.matches(':focus-visible') && feel(n));
     a.addEventListener('blur', () => feel(''));
   });
-  const skip = (e) => e.target.closest?.('a,button');
-  addEventListener('pointerdown', (e) => {
-    if (!skip(e)) poke();
-  });
-  addEventListener('keydown', (e) => {
-    if (skip(e) || e.metaKey || e.ctrlKey || e.altKey || e.key == 'Tab' || e.key == 'Shift') return;
-    poke();
-  });
+  /* while the page is still silent, the first press is for the sound. The ones after it are for the film */
+  const press = (e) => {
+    if (other(e)) return;
+    if (snd.waiting && !pressed && t < END) wait = Math.min(wait, 0.35);
+    else poke();
+    pressed = true;
+  };
+  addEventListener('pointerdown', press);
+  addEventListener('keydown', press);
   addEventListener(
     'wheel',
     () => {
@@ -998,10 +1034,14 @@ async function start() {
     clearTimeout(rt);
     rt = setTimeout(size, 60);
   });
-  document.addEventListener('visibilitychange', () => (last = 0));
+  document.addEventListener('visibilitychange', () => {
+    last = 0;
+    snd.away(document.hidden);
+  });
   r.domElement.addEventListener('webglcontextlost', () => {
     lost = true;
-    root.classList.remove('live', 'ready', 'me', 'rest');
+    snd.mute();
+    root.classList.remove('live', 'ready', 'hold', 'me', 'rest');
     root.style.setProperty('--mx', 0);
     root.style.setProperty('--my', 0);
     r.domElement.remove();
@@ -1019,6 +1059,7 @@ async function start() {
     await gap();
   }
   t = 0;
+  if (snd.waiting) wait = 3;
   warm = false;
   pose(0.016);
   requestAnimationFrame(frame);
@@ -1026,6 +1067,7 @@ async function start() {
 if (root.classList.contains('live')) {
   start().catch((e) => {
     console.error(e);
+    snd?.mute();
     root.classList.remove('live');
     document.querySelector('.stage')?.remove();
   });

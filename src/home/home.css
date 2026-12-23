@@ -1,6 +1,7 @@
 /* The homepage's one screen. Classes on <html>:
    live   motion is allowed, so the 3D will take over (without it: the finished picture)
    ready  the 3D is on screen
+   hold   the statue waits a moment for a press that lets the sound in
    me     it has become Aris
    rest   a few seconds later, the headline that stays
    cut    a quick fade while it starts over */
@@ -105,13 +106,16 @@ main {
 .side {
   position: absolute;
   left: var(--px);
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
 }
 
-/* Three lines lie on top of each other: the statue's, the answer to it, and the headline that stays.
-   Words leave and arrive one by one (--k). "Call me Aris." belongs to the headline and is there from the
-   answer on. */
+/* Three headlines lie on top of each other: the statue's, the first one with Aris, and the one that stays.
+   Words leave and arrive one by one (--k). */
 .words {
   display: grid;
   align-items: end;
@@ -142,8 +146,15 @@ main {
 .words .him {
   --edge: #a32a0a;
 }
+/* the widest one: a little smaller, or it runs into the back of his head as he turns */
 .words .answer {
-  align-self: start;
+  font-size: 0.93em;
+}
+.words span {
+  display: block;
+  margin-top: 0.1em;
+  font-size: 0.66em;
+  letter-spacing: -0.03em;
 }
 .words i {
   display: inline-block;
@@ -155,8 +166,8 @@ main {
   transition-delay: calc(0.17s + var(--k) * 24ms);
 }
 /* not there yet, waiting below */
-.live:not(.me) :is(.answer, h1) i,
-.live:not(.rest) h1 span i {
+.live:not(.me) .answer i,
+.live:not(.rest) h1 i {
   opacity: 0;
   transform: translateY(0.5em);
 }
@@ -166,7 +177,8 @@ main {
   opacity: 0;
   transform: translateY(-0.4em);
 }
-.live:not(.me) :is(.answer, h1) i,
+.live:not(.me) .answer i,
+.live:not(.rest) h1 i,
 .live.me .him i,
 .live.rest .answer i {
   transition-duration: 0.3s, 0.15s;
@@ -181,6 +193,8 @@ nav {
   gap: 8px;
 }
 nav a {
+  display: flex;
+  align-items: center;
   pointer-events: auto;
   background: var(--ink);
   color: #fff;
@@ -194,36 +208,27 @@ nav a {
   transition: transform 0.18s;
 }
 
-.foot {
-  position: absolute;
-  left: var(--px);
-  bottom: var(--py);
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-.foot a {
-  pointer-events: auto;
-  color: inherit;
-  font-size: 14px;
-  padding: 13px 0;
-  text-decoration: none;
-}
+/* White, so it is found at once: at the top right, and bigger while the statue waits for it */
 .sound {
+  position: fixed;
+  top: max(clamp(18px, 4.2vh, 40px), env(safe-area-inset-top));
+  right: var(--px);
   display: none;
   align-items: center;
+  justify-content: center;
   gap: 9px;
   pointer-events: auto;
-  background: none;
+  background: #fff;
+  color: var(--ink);
   border: 0;
-  color: inherit;
   font:
-    700 16px/1.3 'DM Sans',
+    700 18px/1.3 'DM Sans',
     sans-serif;
-  padding: 11px 0 12px;
+  padding: 11px 18px 12px;
   min-height: 46px;
   white-space: nowrap;
   cursor: pointer;
+  transition: transform 0.18s;
 }
 .live .sound {
   display: flex;
@@ -231,18 +236,52 @@ nav a {
 .live:not(.ready) .sound {
   visibility: hidden;
 }
+.hold .sound {
+  font-size: 22px;
+  padding: 17px 28px 18px;
+  gap: 13px;
+}
+.ready:not(.hold) .sound {
+  animation: appear 0.35s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 .sound svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
 }
+.sound :is(.waves, .cross) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.sound:not(.on) :is(.speaker, .waves),
+.sound.on :is(.play, .cross) {
+  display: none;
+}
+
+.credits {
+  position: absolute;
+  left: var(--px);
+  bottom: var(--py);
+  pointer-events: auto;
+  color: inherit;
+  font-size: 14px;
+  padding: 13px 0;
+  text-decoration: none;
+}
 
 @media (hover: hover) {
-  nav a:hover {
+  nav a:hover,
+  .sound:hover {
     transform: translateY(-3px);
   }
-  .foot a:hover,
-  .sound:hover span {
+  .credits:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -253,9 +292,12 @@ nav a {
     padding: 0.62em 1.05em 0.68em;
   }
   .sound {
-    font-size: 1vw;
+    font-size: 1.15vw;
   }
-  .foot a {
+  .hold .sound {
+    font-size: 1.4vw;
+  }
+  .credits {
     font-size: 0.85vw;
   }
 }
@@ -268,8 +310,21 @@ nav a {
     padding: 9px 12px 10px;
     min-height: 42px;
   }
+  .sound,
+  .hold .sound {
+    font-size: 15px;
+    padding: 9px 12px 10px;
+    min-height: 42px;
+    gap: 7px;
+  }
 }
-/* taller than wide: the words on top, a bar along the bottom */
+/* a tablet held sideways: his glasses come closer to the words */
+@media (min-aspect-ratio: 120/100) and (max-aspect-ratio: 145/100) {
+  .words {
+    font-size: min(6.8vw, 14.4vh);
+  }
+}
+/* taller than wide: the words on top. The sound button is a speaker beside them, and a bar under the links while the statue waits */
 @media (max-aspect-ratio: 120/100) {
   .open img {
     left: calc(var(--x) - var(--s) * 3.9252);
@@ -278,14 +333,14 @@ nav a {
   }
   .side {
     top: max(5vh, env(safe-area-inset-top));
-    transform: none;
+    bottom: auto;
   }
   .words {
-    font-size: min(14.6vw, 8.2vh);
+    font-size: min(13.9vw, 8.2vh);
     margin-bottom: 0.4em;
   }
-  .him {
-    align-self: start;
+  .words .answer {
+    font-size: 1em;
   }
   nav {
     gap: 7px;
@@ -294,27 +349,46 @@ nav a {
     font-size: 17px;
     padding: 12px 16px;
   }
-  .foot {
-    right: var(--px);
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    background: var(--ink);
-    color: var(--tint);
-    padding: 0 16px;
-    gap: 20px;
-    transition: color 0.5s;
-  }
-  html:not(.live) .foot {
-    background: none;
-    color: var(--ink);
+  .sound {
+    top: calc(max(5vh, env(safe-area-inset-top)) - 12px);
+    width: 48px;
+    height: 48px;
+    min-height: 0;
     padding: 0;
   }
-  .sound {
-    font-size: 15px;
-    gap: 7px;
-  }
   .sound svg {
-    width: 16px;
+    width: 24px;
+    height: 24px;
+  }
+  .live:not(.hold) .sound span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .live:not(.hold) .sound .play {
+    display: none;
+  }
+  .live:not(.hold) .sound .speaker {
+    display: block;
+  }
+  .hold .sound {
+    position: static;
+    width: min(100vw - 2 * var(--px), 420px);
+    height: auto;
+    margin-top: clamp(8px, 4vh - 14px, 20px);
+    padding: 13px 0 14px;
+    font-size: 20px;
+  }
+  .hold .sound svg {
+    width: 18px;
+    height: 18px;
+  }
+  .live .credits {
+    left: auto;
+    right: var(--px);
+    background: var(--ink);
+    color: var(--tint);
+    padding: 13px 14px;
+    transition: color 0.5s;
   }
 }
 @media (max-width: 379px) {
@@ -324,5 +398,9 @@ nav a {
   nav a {
     font-size: 15px;
     padding: 12px 11px;
+  }
+  .sound {
+    width: 44px;
+    height: 44px;
   }
 }

@@ -47,6 +47,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 - `three` is pinned to one exact version: the materials patch its shader code by exact text, so an update can silently change his skin.
 - The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the 3D's first frame does. If the camera at the start changes, change `opening.js`, not `main.js`.
 - Motion off, no JavaScript, no 3D card and missing data all show `stills/end-*.webp`. Check them after any change here.
+- Sound is wanted from the start, but browsers keep the page silent until a visitor presses something. A tool's `evaluate` counts as that press, so test sound with the page reporting by itself (console).
 - The page must keep its credit to BodyParts3D (`/credits`): the license asks for it.
 
 ## Content

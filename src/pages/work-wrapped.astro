@@ -3,16 +3,19 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import { ArrowUpRight, Check, Copy, Heart, Linkedin } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Heart, Linkedin } from '@lucide/astro';
 import skill from '../wrapped/skill.txt?raw';
 import arisOverview from '../assets/images/wrapped/aris-overview.webp';
 import arisAiVisibility from '../assets/images/wrapped/aris-ai-visibility.webp';
 import arisAudits from '../assets/images/wrapped/aris-audits.webp';
 import arisRadar from '../assets/images/wrapped/aris-radar.webp';
 import arisDashboards from '../assets/images/wrapped/aris-dashboards.webp';
-import chefOverview from '../assets/images/wrapped/chef-overview.webp';
-import receptionist from '../assets/images/wrapped/receptionist.webp';
-import eventOrganizer from '../assets/images/wrapped/event-organizer.webp';
+import engineer from '../assets/images/wrapped/example-engineer.webp';
+import mlEngineer from '../assets/images/wrapped/example-ml-engineer.webp';
+import designer from '../assets/images/wrapped/example-designer.webp';
+import productManager from '../assets/images/wrapped/example-product-manager.webp';
+import dataAnalyst from '../assets/images/wrapped/example-data-analyst.webp';
+import teacher from '../assets/images/wrapped/example-teacher.webp';
 
 // Paste the link to Aris's Work Wrapped post here once it's up. Until then the button opens the profile.
 const linkedinPost = '';
@@ -32,8 +35,9 @@ const steps = [
   },
 ];
 
-// Aris's own cards. The first one, the whole year, sits at the top of the page
+// Aris's own cards, in the order they were posted
 const mine = [
+  { image: arisOverview, alt: 'Aristotle Malichetty’s 2026: 4 products I helped build, a chart of GitHub contributions rising to 7,053 in December, 36 free AI audits, 6 brands onboarded, and 100+ skills, agents, plugins and MCPs' },
   { image: arisAiVisibility, alt: 'We show pharma brands what AI says about them, with a drawing of an AI chat that names your brand' },
   { image: arisAudits, alt: 'They always turned into something. 36 free AI audits we did this year' },
   { image: arisRadar, alt: 'Our CEO had the idea. We built the software. His own GPT, next to a drawing of our business radar' },
@@ -41,9 +45,12 @@ const mine = [
 ];
 // All of these people are invented
 const examples = [
-  { image: chefOverview, job: 'Chef', alt: '11 dishes instead of 34, 19 days shut by a fire, 2 college kids taken on, 40 students at a talk, and what changed after the fire' },
-  { image: receptionist, job: 'Receptionist at a vet’s', alt: 'I moved the chairs one lunchtime. A vet asked: why is it quiet, is something wrong? Below it, two cats in covered carriers' },
-  { image: eventOrganizer, job: 'Event organizer', alt: 'In Spanish: we took the scholarship fair to three towns. A mother said: I didn’t know this was for us' },
+  { image: engineer, job: 'Software engineer', alt: 'Nobody got woken up at 3am, with a laptop at night that says 0 alerts tonight' },
+  { image: mlEngineer, job: 'Machine learning engineer', alt: 'The whole year: 3 models live with real users, and a chart of 187 experiments, most of them failed' },
+  { image: designer, job: 'Product designer', alt: 'We cut sign-up to one screen. It used to be 7. Now it’s done in 40 seconds' },
+  { image: productManager, job: 'Product manager', alt: 'We deleted them. Nobody noticed. 4 features we didn’t need' },
+  { image: dataAnalyst, job: 'Data analyst', alt: 'The Monday report makes itself now. 5 hours every Monday before, 12 minutes with coffee now' },
+  { image: teacher, job: 'Teacher', alt: 'My quietest kid put his hand up. A boy in my class said: Can I read next?' },
 ];
 
 const secondary = 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]';
@@ -55,8 +62,8 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
   description="Your year at work, in a few pictures. Copy one skill into ChatGPT or Claude and get a set of cards and a LinkedIn post that sounds like you."
   image="/og/work-wrapped.png"
 >
-  <section class="py-12 sm:py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-[1fr_360px] gap-12 md:gap-16 items-center">
+  <section class="py-12 sm:py-16 overflow-x-clip">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-8 md:gap-10 items-center">
       <div>
         <div class="flex items-center gap-3 mb-4">
           <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
@@ -81,38 +88,30 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
         <p class:list={['mt-3 text-sm', secondary]}>Free, no sign-up. What you tell your AI never comes to this site.</p>
       </div>
 
-      <figure class="max-w-sm w-full mx-auto">
-        <Image
-          src={arisOverview}
-          alt="Aristotle Malichetty’s 2026: 4 products I helped build, a chart of GitHub contributions rising to 7,053 in December, 36 free AI audits, 6 brands onboarded, and 100+ skills, agents, plugins and MCPs."
-          class="w-full h-auto rounded-xl shadow-xl"
-          widths={[360, 720, 1080]}
-          sizes="(min-width: 768px) 360px, 384px"
-          loading="eager"
-        />
-      </figure>
-    </div>
-  </section>
-
-  <section class="pb-16 sm:pb-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
-        <div>
-          <h2 class="font-display text-2xl font-bold mb-2">I made mine first</h2>
-          <p class={secondary}>I’m Aris. The first card is my whole year. Each one after it shows one thing.</p>
+      <!-- On a wide screen the row of cards runs to the edge of the window -->
+      <div id="cards" role="group" aria-roledescription="carousel" aria-label="Aris’s Work Wrapped, 5 cards" class="-mx-4 sm:mx-0 md:-ml-6 md:mr-[calc((min(100vw,64rem)-100vw)/2-1.5rem)]">
+        <ul id="card-row" tabindex="0" aria-label="Cards" class="flex gap-4 overflow-x-auto snap-x snap-mandatory py-6 px-[9%] md:pl-6 md:pr-[calc(100%-364px)] md:scroll-pl-6 md:[mask-image:linear-gradient(to_right,transparent,black_24px)] cursor-grab select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {mine.map(({ image, alt }) => (
+            <li class="shrink-0 w-full md:w-[340px] snap-center md:snap-start">
+              <Image src={image} alt={alt} draggable="false" class="w-full h-auto rounded-2xl shadow-lg" widths={[340, 680, 1080]} sizes="(min-width: 768px) 340px, 82vw" loading="eager" />
+            </li>
+          ))}
+        </ul>
+        <div class="flex items-center gap-3 px-4 sm:px-0 md:px-6 md:max-w-[388px]">
+          <p class="mr-auto">
+            <span class="block font-medium">Aris Malichetty’s 2026</span>
+            <a href={linkedinPost || 'https://linkedin.com/in/aristotlem'} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 whitespace-nowrap font-medium text-[#1e40af] dark:text-[var(--color-accent)] hover:underline">
+              <Linkedin class="w-4 h-4" />
+              {linkedinPost ? 'Read my post' : 'Find me on LinkedIn'}
+              <ArrowUpRight class="w-4 h-4" />
+            </a>
+          </p>
+          <span id="card-count" aria-live="polite" class:list={['text-sm tabular-nums whitespace-nowrap', secondary]}>1 of {mine.length}</span>
+          <div class="flex gap-2">
+            <button type="button" id="card-back" aria-label="Previous card" class:list={['w-11 h-11 inline-flex items-center justify-center rounded-full hover:border-[var(--color-accent)] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default', border]}><ArrowLeft class="w-5 h-5" /></button>
+            <button type="button" id="card-next" aria-label="Next card" class:list={['w-11 h-11 inline-flex items-center justify-center rounded-full hover:border-[var(--color-accent)] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default', border]}><ArrowRight class="w-5 h-5" /></button>
+          </div>
         </div>
-        <a href={linkedinPost || 'https://linkedin.com/in/aristotlem'} target="_blank" rel="noopener noreferrer" class:list={['shrink-0 self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium hover:border-[var(--color-accent)] transition-colors', border]}>
-          <Linkedin class="w-5 h-5" />
-          {linkedinPost ? 'Read my post on LinkedIn' : 'Find me on LinkedIn'}
-          <ArrowUpRight class="w-4 h-4" />
-        </a>
-      </div>
-      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible">
-        {mine.map(({ image, alt }) => (
-          <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
-            <Image src={image} alt={alt} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 240px, 78vw" />
-          </figure>
-        ))}
       </div>
     </div>
   </section>
@@ -134,9 +133,9 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
   <section class="py-16 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="font-display text-2xl font-bold mb-2">It works for any job</h2>
-      <p class:list={['mb-8', secondary]}>And in your own language. These three people are made up.</p>
-      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
+      <h2 class="font-display text-2xl font-bold mb-2">Built for tech people. Works for everyone else too.</h2>
+      <p class:list={['mb-8', secondary]}>These people are made up. The skill drew the cards.</p>
+      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 sm:overflow-visible">
         {examples.map(({ image, job, alt }) => (
           <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
             <Image src={image} alt={`Example card. ${alt}`} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 320px, 78vw" />
@@ -273,5 +272,64 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
         sending = false;
       }
     });
+  });
+</script>
+
+<script>
+  // The carousel: swipe, drag with a mouse, press the arrows, or click a card at the side
+  document.addEventListener('astro:page-load', () => {
+    const row = document.getElementById('card-row');
+    const count = document.getElementById('card-count');
+    const back = document.getElementById('card-back') as HTMLButtonElement | null;
+    const next = document.getElementById('card-next') as HTMLButtonElement | null;
+    if (!row || !count || !back || !next) return;
+    const cards = [...row.children] as HTMLElement[];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const spot = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
+    const nearest = () => cards.reduce((best, _, i) => (Math.abs(spot(i) - row.scrollLeft) < Math.abs(spot(best) - row.scrollLeft) ? i : best), 0);
+    const go = (i: number) => row.scrollTo({ left: spot(Math.min(Math.max(i, 0), cards.length - 1)), behavior: calm.matches ? 'auto' : 'smooth' });
+    const show = () => {
+      const i = nearest();
+      const words = `${i + 1} of ${cards.length}`;
+      if (count.textContent !== words) count.textContent = words;
+      back.disabled = i === 0;
+      next.disabled = i === cards.length - 1;
+    };
+    row.addEventListener('scroll', show, { passive: true });
+    back.addEventListener('click', () => go(nearest() - 1));
+    next.addEventListener('click', () => go(nearest() + 1));
+    row.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(nearest() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    // Touch already swipes by itself, so this is only for a mouse
+    let from: { x: number; left: number; card: number } | null = null;
+    row.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      from = { x: e.clientX, left: row.scrollLeft, card: nearest() };
+      row.setPointerCapture(e.pointerId);
+      row.style.scrollSnapType = 'none';
+      row.style.cursor = 'grabbing';
+    });
+    row.addEventListener('pointermove', (e) => {
+      if (from) row.scrollLeft = from.left - (e.clientX - from.x);
+    });
+    const drop = (e: PointerEvent) => {
+      if (!from) return;
+      const moved = e.clientX - from.x;
+      const pressed = cards.findIndex((c) => e.clientX >= c.getBoundingClientRect().left && e.clientX <= c.getBoundingClientRect().right);
+      const near = nearest();
+      // A short flick still turns one card, and a plain click goes to the card under it
+      const target = Math.abs(moved) < 6 ? (pressed < 0 ? near : pressed) : near === from.card && Math.abs(moved) > 40 ? near - Math.sign(moved) : near;
+      from = null;
+      row.style.cursor = '';
+      go(target);
+      setTimeout(() => { if (!from) row.style.scrollSnapType = ''; }, calm.matches ? 0 : 500);
+    };
+    row.addEventListener('pointerup', drop);
+    row.addEventListener('pointercancel', drop);
+    show();
   });
 </script>

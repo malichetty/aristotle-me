@@ -1,5 +1,5 @@
 // every sound is made here, no files: stone, whoosh, pops, clicks, a bell on the wink and a small beat that drops when the sunglasses land
-export function makeSound({ FA, FB, ON, UP, WK, DN, END }, done) {
+export function makeSound({ FA, FB, ON, UP, WK }, done) {
   let c = null,
     out,
     mus,
@@ -146,7 +146,6 @@ export function makeSound({ FA, FB, ON, UP, WK, DN, END }, done) {
     [ON + 0.34, 'specs'],
     [UP, 'up'],
     [WK + 0.1, 'ting'],
-    [DN + 0.22, 'specs'],
   ];
   /* the beat: a muffled heartbeat under the statue, silence while the brain flies, then everything at once when the glasses land */
   const kick = (t) => {

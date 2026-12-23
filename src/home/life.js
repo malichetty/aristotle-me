@@ -1,61 +1,17 @@
 // how the face moves: targets change at once, every part follows on its own spring (eyes first, brows, mouth, head last)
-export const LOOKS = {
-  rest: { f: {}, g: [0, 0], h: [0, 0, 0] },
-  soft: {
-    f: { pucker: 0.14, smileL: 0.28, smileR: 0.2, cheeks: 0.18, jaw: 0.03 },
-    g: [0, 0],
-    h: [0.05, -0.02, -0.03],
-  },
-  half: {
-    f: { pucker: 0.12, smileL: 0.5, smileR: 0.2, cheeks: 0.28, browL: 0.85, squint: 0.12, jaw: 0.04 },
-    g: [0.05, 0.02],
-    h: [-0.1, 0.03, 0.06],
-  },
-  smile: {
-    f: {
-      smileL: 0.62,
-      smileR: 0.55,
-      cheeks: 0.48,
-      lipUp: 0.2,
-      jaw: 0.12,
-      squint: 0.16,
-      browL: 0.1,
-      browR: 0.1,
-    },
-    g: [-0.1, 0],
-    h: [0.13, -0.04, -0.08],
-  },
-  laugh: {
-    f: {
-      smileL: 0.88,
-      smileR: 0.84,
-      cheeks: 0.8,
-      lipUp: 0.3,
-      lipDown: 0.16,
-      jaw: 0.42,
-      squint: 0.42,
-      browL: 0.22,
-      browR: 0.26,
-    },
-    g: [0.04, 0.03],
-    h: [-0.08, -0.15, 0.09],
-  },
-  oh: { f: { browL: 0.85, browR: 0.85, wide: 0.55, jaw: 0.34, ooh: 0.22 }, g: [0, 0], h: [0, -0.07, 0] },
-  /* surprised, mouth shut */
-  gasp: { f: { browL: 0.8, browR: 0.85, wide: 0.5 }, g: [0, 0], h: [0, -0.07, 0] },
-  think: { f: { browR: 0.45, frown: 0.18, side: 0.2, pucker: 0.12 }, g: [0.38, 0.2], h: [0.14, -0.03, 0.07] },
+// f: which muscles pull and how hard, g: where the eyes go, h: how the head turns
+const LOOKS = {
   /* no smile: a normal face that is awake */
   calm: { f: {}, g: [0, 0], h: [0.03, -0.01, -0.02] },
-  look: { f: { browR: 0.18 }, g: [0.34, 0.1], h: [0.13, -0.03, 0.05] },
-  brow: { f: { browL: 0.45, squint: 0.06 }, g: [0, 0], h: [-0.08, 0.02, 0.05] },
   /* sunglasses on */
   cool: { f: { smileL: 0.44, smileR: 0.26, cheeks: 0.22 }, g: [0, 0], h: [-0.05, 0.02, 0.045] },
+  /* goes with the wink */
   grin: {
     f: { smileL: 0.92, smileR: 0.62, cheeks: 0.7, browR: 0.62, wide: 0.12 },
     g: [0, 0],
     h: [0.09, -0.03, 0.115],
   },
-  /* the three links, one face each: glad you write, the work face, thinking of a sentence */
+  /* the three links, one face each: glad you write, the work face, an easy smile turned toward the words */
   mail: {
     f: { browL: 0.72, browR: 0.78, wide: 0.26, smileL: 0.66, smileR: 0.58, cheeks: 0.5 },
     g: [0, 0],
@@ -67,11 +23,10 @@ export const LOOKS = {
     h: [-0.1, -0.045, 0.06],
   },
   write: {
-    f: { browR: 0.66, browL: 0.48, frown: 0.04, squint: 0.05, side: 0.34, pucker: 0.22 },
-    g: [0.54, 0.3],
-    h: [0.14, -0.05, 0.1],
+    f: { smileL: 0.34, smileR: 0.3, cheeks: 0.22, browL: 0.22, browR: 0.24 },
+    g: [-0.36, -0.12],
+    h: [-0.2, 0.03, -0.04],
   },
-  shut: { f: { blinkL: 1, blinkR: 1 }, g: [0, 0], h: [0, 0.05, 0] },
 };
 const SP = (k) => (/blink|wide|squint|down|up$/.test(k) ? 26 : /brow|frown|worry/.test(k) ? 15 : 11);
 export function makeLife(names) {
@@ -82,7 +37,7 @@ export function makeLife(names) {
     ev = [0, 0],
     hd = [0, 0, 0],
     hv = [0, 0, 0];
-  let cur = LOOKS.rest,
+  let cur = LOOKS.calm,
     t = 0,
     bl = 9,
     next = 1.1,
@@ -98,13 +53,10 @@ export function makeLife(names) {
     return [p + pv * dt, pv];
   };
   return {
-    set(l) {
-      const n = typeof l == 'string' ? LOOKS[l] : l;
+    set(name) {
+      const n = LOOKS[name];
       if (Math.hypot(n.g[0] - cur.g[0], n.g[1] - cur.g[1]) > 0.12) bl = 0;
       cur = n;
-    },
-    blink() {
-      bl = 0;
     },
     step(dt) {
       for (let left = Math.min(dt, 0.1); left > 1e-6;) {
@@ -133,7 +85,7 @@ export function makeLife(names) {
       const o = Float32Array.from(x),
         b = bl < 0.07 ? bl / 0.07 : bl < 0.1 ? 1 : Math.max(0, 1 - (bl - 0.1) / 0.15),
         s = b * b * (3 - 2 * b);
-      for (const k of ['blinkL', 'blinkR']) o[I[k]] = Math.max(o[I[k]] * 1, s * (1 - 0.0 * o[I.squint]));
+      for (const k of ['blinkL', 'blinkR']) o[I[k]] = Math.max(o[I[k]], s);
       o[I.wide] = Math.max(0, o[I.wide]);
       o[I.down] = Math.max(0, -e[1]) * 1.6;
       o[I.up] = Math.max(0, e[1]) * 1.3;

@@ -1,51 +1,10 @@
 // Aris's head: skin, eyes, hair. Everything in one group, units: .12 m = 1
 import * as T from 'three';
-import HD from './data/head.bin';
 import M from './data/head.json';
-import { makeHair, loadHair } from './hair.js';
+import { makeHair, hairParts } from './hair.js';
 import { makeFaceHair } from './face-hair.js';
 const V3 = T.Vector3,
   clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-export const gun = async (b) => {
-  const u = new Uint8Array(
-    await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
-  );
-  /* neighbours are stored as differences (s14/shrink.py): add them up again */
-  const v = new DataView(u.buffer);
-  if (v.getUint32(0) != 0x444c5431) return u;
-  const l = v.getUint32(4, true),
-    h = JSON.parse(new TextDecoder().decode(u.subarray(8, 8 + l))),
-    out = new Uint8Array(h.n);
-  let f = 8 + l;
-  for (const [o, n, e, st, od, bk, sh] of h.p) {
-    const m = n / e,
-      A = new Int32Array(m),
-      bl = bk || m;
-    for (let k = 0; k < e; k++) for (let i = 0; i < m; i++) A[i] |= u[f + k * m + i] << (8 * k);
-    f += n;
-    if (od < 0) {
-      let hw = 0;
-      for (let i = 0; i < m; i++) {
-        const z = A[i];
-        A[i] = hw - z;
-        if (!z) hw++;
-      }
-    } else {
-      for (let i = 0; i < m; i++) A[i] = (A[i] >>> 1) ^ -(A[i] & 1);
-      if (bl < m)
-        for (let i = bl; i < m; i += bl) for (let c = 0; c < st && i + c < m; c++) A[i + c] += A[i - bl + c];
-      for (let q = 0; q < od; q++)
-        for (let s = 0; s < m; s += bl)
-          for (let i = s + st, z = Math.min(m, s + bl); i < z; i++) A[i] += A[i - st];
-      if (sh) for (let i = 0; i < m; i++) A[i] <<= sh;
-    }
-    out.set(
-      e == 4 ? new Uint8Array(A.buffer) : new Uint8Array((e == 2 ? Uint16Array : Uint8Array).from(A).buffer),
-      o,
-    );
-  }
-  return out;
-};
 export const U = {
   key: { value: new V3(-0.5, 0.6, 0.7) },
   keyC: { value: new T.Color(1, 1, 1) },
@@ -136,7 +95,7 @@ float cell(vec3 p,out float id){vec3 i=floor(p),f=fract(p);float d=9.;for(int x=
 `;
 /* light that enters the skin comes out a little further on, red furthest: diffuse light is drawn on its own, spread, then put back */
 export const SSS = { tex: { value: null }, rs: { value: new T.Vector2(1, 1) }, on: { value: 0 } };
-/* his folds, measured on the photo: the crease over the eye, the roll and hollow under it, the shadow beside the nose, the line from nose to mouth.
+/* his folds: the crease over the eye, the roll and hollow under it, the shadow beside the nose, the line from nose to mouth.
    x height in head units, y tint under the eye, z dark lines, w shadow beside the nose */
 const LD = M.lids,
   f4 = (v) => {
@@ -353,7 +312,7 @@ export function makeDraw(r, H, env) {
   };
   const cc = new T.Color(),
     skinLayer = 31;
-  return (s, cam, exact) => {
+  return (s, cam) => {
     H.eyes.forEach((e, i) => {
       if (e.children[1]) e.children[1].visible = H.W.value[i] < 0.62;
     });
@@ -433,9 +392,8 @@ export const TURN = { value: new V3() }; /* yaw, pitch, roll of the head */
 export const PIV = [0, -0.86, -0.3];
 export const BEND = `uniform vec3 turn3;vec3 bend(vec3 p,vec3 c,float w){p-=c;vec3 a=turn3*w;float s=sin(a.z),k=cos(a.z);p.xy=vec2(k*p.x-s*p.y,s*p.x+k*p.y);s=sin(a.y);k=cos(a.y);p.yz=vec2(k*p.y-s*p.z,s*p.y+k*p.z);s=sin(a.x);k=cos(a.x);p.xz=vec2(k*p.x+s*p.z,-s*p.x+k*p.z);return p+c;}
 const vec3 PV=vec3(${PIV.map((x) => x.toFixed(3))});float nw(vec3 p){return smoothstep(-1.45,-.62,p.y+.18*p.z);}\n`;
-export async function makeHead(env) {
-  const raw = await gun(HD),
-    P = (k) => {
+export function makeHead(env, raw, rawHair) {
+  const P = (k) => {
       const [o, l] = M.parts[k];
       return raw.slice(o, o + l);
     },
@@ -450,7 +408,7 @@ export async function makeHead(env) {
     ao = P('ao'),
     lip = P('lip'),
     st = P('stub'),
-    HP = await loadHair(gun),
+    HP = hairParts(rawHair),
     sc = HP('scalp'),
     mk = new Float32Array(n * 4),
     cf = new Float32Array(n * 3),
@@ -671,7 +629,7 @@ export async function makeHead(env) {
   }
   const { brow, lash, stub } = makeFaceHair({ env, G: HG, P, i16, M, U, W });
   const { hair, cap, hshadow } = makeHair({ env, G: HG, P, HP, i16, u32, pos, n, M, U, loop });
-  const wear = hoodie(env);
+  const wear = tee(env);
   base.add(wear);
   return {
     G: base,
@@ -695,8 +653,8 @@ export async function makeHead(env) {
     M,
   };
 }
-/* what he wears: a heavy black hoodie. Three lofts round the neck (body, hood lying on the shoulders, inner edge) and two cords */
-function hoodie(env) {
+/* what he wears: a white tee, chest and sleeves in one piece and a ribbed band round the neck */
+function tee(env) {
   const G = new T.Group(),
     K = M.neck,
     cl = (a, b, x) => {
@@ -790,9 +748,7 @@ function hoodie(env) {
     G.add(o);
     return o;
   };
-  const blk = cloth('#dedbd5', { sheenColor: new T.Color('#ffffff'), sheen: 0.15, envMapIntensity: 0.8 }),
-    inn = cloth('#121111');
-  /* shoulders and chest */
+  const body = cloth('#dedbd5', { sheenColor: new T.Color('#ffffff'), sheen: 0.15, envMapIntensity: 0.8 });
   /* chest and two sleeves in one skin: high up one soft shape, lower down the sleeves part from the chest */
   loft(
     280,
@@ -844,66 +800,8 @@ function hoodie(env) {
           (1 - 0.55 * cl(0.2, 1.2, dn) * Math.exp(-Math.pow((Math.abs(s) - 0.335) / 0.05, 2))),
       ];
     },
-    blk,
+    body,
   );
-  /* the hood, down: a thick soft roll, big behind the neck, narrowing to the front where it crosses */
-  const path = (th) => {
-    const c = Math.cos(th),
-      s = Math.sin(th),
-      b = (1 - s) / 2;
-    /* b: 0 front, 1 back */ const wx = K.rx + 0.115 - 0.05 * Math.pow(Math.max(s, 0), 2),
-      wz = K.rz + (s > 0 ? 0.1 : 0.17);
-    return [
-      c * wx,
-      K.y + 0.05 + 0.17 * Math.pow(b, 1.1) - 0.215 * Math.pow(Math.max(s, 0), 2.0),
-      K.z + s * wz,
-      b,
-    ];
-  };
-  const roll = (ra, rb, up, out, seed, mat, oc) =>
-    loft(
-      220,
-      40,
-      (th, v) => {
-        const [x, y, z, b] = path(th),
-          c = Math.cos(th),
-          s = Math.sin(th),
-          a = v * TAU,
-          w = ra + (rb - ra) * Math.pow(b, 0.9),
-          hh = w * (1.02 + 0.3 * b) * (1 - 0.1 * Math.cos(a * 2));
-        let cr = 0;
-        for (const [q, k] of [
-          [0.35, 1],
-          [1.15, 0.7],
-          [2.05, 0.9],
-          [2.75, 0.8],
-          [3.9, 0.6],
-          [5.4, 0.7],
-        ]) {
-          let d = th - q - seed * 0.05;
-          d -= TAU * Math.round(d / TAU);
-          const e = d + 0.16 * Math.sin(a + q * 3);
-          cr += k * (Math.exp((-e * e) / 0.012) - 0.8 * Math.exp((-(e - 0.16) * (e - 0.16)) / 0.01));
-        }
-        const fold =
-          (ns((th / TAU) * 9 + Math.cos(a) * 0.7, v * 3 + seed, 9) - 0.5) * 0.5 +
-          (ns((th / TAU) * 26, v * 5 + seed * 3, 26) - 0.5) * 0.17 +
-          0.13 * cr;
-        const rr = 1 + fold * (0.45 + 0.55 * b),
-          rx = Math.cos(a) * w * rr,
-          ry = Math.sin(a) * hh * rr * (Math.sin(a) < 0 ? 1.25 : 1);
-        const lean = 0.45 * b;
-        const R = rx + out + ry * lean * 0.55;
-        return [
-          x + c * R,
-          y + ry + up * (0.4 + 0.6 * b) - rx * 0.3,
-          z + s * R,
-          clamp(0.22 + 0.78 * cl(-0.6, 0.7, Math.cos(a) * 0.6 + Math.sin(a) * 0.7), 0, 1) * oc,
-        ];
-      },
-      mat,
-    );
-  /* a white crew-neck tee: a flat ribbed band round the neck */
   const rib = cloth('#dfdcd6', { sheenColor: new T.Color('#ffffff'), sheen: 0.15, envMapIntensity: 0.8 });
   loft(
     260,
@@ -936,7 +834,7 @@ function hoodie(env) {
   return G;
 }
 export const LOOSE = { value: 0 }; /* 1 = the eye is out of its socket: no lid shadow on it */
-const IR = 0.965; // iris size: 65 px against 80 before, on the photo's scale
+const IR = 0.965;
 function eyeMat(env, e, eye) {
   const m = new T.MeshPhysicalMaterial({ color: '#fff', roughness: 0.3, envMap: env, envMapIntensity: 0.8 });
   m.onBeforeCompile = (s) => {

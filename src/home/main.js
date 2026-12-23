@@ -1,12 +1,18 @@
 // One brain, two heads. The marble Aristotle comes apart, his brain and his sunglasses fly over, the same layers close around the brain and it is Aris.
-// He puts the sunglasses on, lifts them, winks, and drops them again. It plays once. Everything hangs on one number, time t.
+// He puts the sunglasses on, lifts them and winks. It plays once. Everything hangs on one number, time t.
 import * as T from 'three';
-import { makeHead, makeDraw, U, M, TURN, SHAVE, LOOSE, gun } from './head.js';
+import { opening } from './opening.js';
+import { unpack } from './unpack.js';
+import { makeHead, makeDraw, U, M, TURN, SHAVE, LOOSE } from './head.js';
 import { makePeel } from './peel.js';
 import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { makeSound } from './sound.js';
+import headURL from './data/head.bin?url';
+import hairURL from './data/hair.bin?url';
+import insideURL from './data/inside.bin?url';
+import statueURL from './data/statue.bin?url';
 const root = document.documentElement,
   V3 = T.Vector3,
   clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
@@ -28,17 +34,18 @@ const HIM = '#ff4b1f',
   FB = 4.15,
   ON = 6.42,
   UP = 7.55,
-  WK = 8.02,
-  DN = 99,
-  LY = 3;
+  WK = 8.02;
+/* building the scene is heavy work. A gap between the parts lets a tap on a link through */
+const gap = () => new Promise((go) => setTimeout(go));
 async function start() {
-  await document.fonts.ready;
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   r.shadowMap.enabled = true;
   r.shadowMap.type = T.PCFShadowMap;
   r.toneMapping = T.NeutralToneMapping;
   r.toneMappingExposure = 1.205;
   r.autoClear = true;
+  const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(unpack));
+  files.catch(() => {}); /* waited for further down */
   r.domElement.className = 'stage';
   r.domElement.setAttribute('aria-hidden', 'true');
   const s = new T.Scene(),
@@ -118,9 +125,16 @@ async function start() {
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
     PA = right.clone().multiplyScalar(LX);
   /* ---------- the two heads and what is in them ---------- */
-  const [H, IN, ST] = await Promise.all([makeHead(eA), makeInside(eA, gun), makeStatue(eS, gun)]),
-    DR = makeDraw(r, H, eA),
+  const [headRaw, hairRaw, insideRaw, statueRaw] = await files;
+  const H = makeHead(eA, headRaw, hairRaw);
+  await gap();
+  const IN = makeInside(eA, insideRaw);
+  await gap();
+  const ST = makeStatue(eS, statueRaw);
+  await gap();
+  const DR = makeDraw(r, H, eA),
     PL = makePeel(H, eA);
+  await gap();
   const GA = new T.Group(),
     GS = new T.Group();
   GA.position.copy(PA);
@@ -304,21 +318,20 @@ async function start() {
     },
     WA = mA.map(way),
     WS = mS.map(way);
+  /* in Aris the inside stays until the skin is shut, and is skin-coloured by then: hiding it earlier left a see-through line */
   const inside = (W, K, on, drop, hit) => {
     for (const { m, L, w, d, early, jaw, cap } of W) {
       m.visible = on && (W === WA || (early ? K(1, 0) > 0.03 : K(4, 0) > 0.012));
-      /* in him it stays until the skin is shut, and is skin-coloured by then: hiding it earlier left a see-through line */ if (
-        !m.visible
-      )
-        continue;
+      if (!m.visible) continue;
       const k = K(L, w, early) * (cap ? 1 + 0.16 * hit : 1);
+      /* his chin is a little shorter than the skull's: keep these under the skin */
       const ch =
         W === WA && /^(chin|mouth corner|cheek muscle)/.test(m.userData.n)
           ? /^chin/.test(m.userData.n)
             ? 1
             : 0.45
           : 0;
-      /* his chin is a little shorter than the skull's: keep these under the skin */ m.position.set(
+      m.position.set(
         d[0] * k * SQ,
         d[1] * k - (jaw ? drop * 0.3 : 0) + 0.05 * ch,
         (d[2] - (ch ? 0.22 : 0)) * k * SQ - 0.055 * ch,
@@ -338,10 +351,10 @@ async function start() {
       fk = K(4, 0),
       nk = K(3, 0);
     for (const h of [H.hair, H.cap, H.hshadow]) {
-      const o = 0.055 * SM(0.03, 0.25, sk);
+      const o = 0.055 * SM(0.03, 0.25, sk); /* clear of the scalp, so no hair shows on its inside */
       h.position.set(0, 0.86 * sk + 0.3 * hk + o, (-1.0 * sk - 0.42 * hk) * SQ - o);
     }
-    /* o: clear of the scalp, so no hair shows on its inside */ at(PL.scalp, sk, 0, 0.86, -1.0);
+    at(PL.scalp, sk, 0, 0.86, -1.0);
     at(PL.earL, K(2, 0), 1.0, 0, 0.2);
     at(PL.earR, K(2, 0.3), -1.0, 0, 0.2);
     PL.nose.position.set(0, -0.05 * fk, (2.35 * fk + 0.6 * nk) * SQ);
@@ -363,7 +376,7 @@ async function start() {
     at(H.tongue, K(8, 0.8), 0, -0.66, 1.25);
     inside(WA, K, on, 0, hit);
   };
-  const openS = (K, on, drop, shock, hit) => {
+  const openS = (K, on, drop, shock) => {
     const P = ST.P;
     at(P.hair, K(1, 0), 0, tall ? 0.86 : 1.12, -1.15);
     at(P.earL, K(2, 0), 1.0, 0, 0.2);
@@ -378,14 +391,14 @@ async function start() {
       e.position.z += 1.25 * SQ * K(6, i * 0.4) + 0.22 * shock;
       e.scale.setScalar(1 + 0.16 * shock);
     });
-    inside(WS, K, on, drop, hit);
+    inside(WS, K, on, drop, 0);
   };
   const back = (x, k = 1.9) => {
     x = clamp(x, 0, 1) - 1;
     return 1 + (k + 1) * x * x * x + k * x * x;
   };
-  /* where the sunglasses are at time t: on him, off him, in the air, over my face, on my nose, up for the wink, down again */
-  const lift = (t) => EZ((t - UP) / 0.42) * (1 - EZ((t - DN) / 0.3));
+  /* where the sunglasses are at time t: on him, off him, in the air, over my face, on my nose, up for the wink */
+  const lift = (t) => EZ((t - UP) / 0.42);
   const shades = (t, k0, kf) => {
     const z = 2.35 * SQ;
     dS.position.set(0, (tall ? 0.8 : 1.15) * k0, z * k0);
@@ -394,12 +407,11 @@ async function start() {
       zz = 1 - Math.pow(1 - u, 3),
       yy = back(u, 1.5),
       li = lift(t),
-      nod = t > DN + 0.24 ? Math.exp(-(t - DN - 0.24) * 9) * Math.sin((t - DN - 0.24) * 26) * 0.018 : 0,
       hy = mix(0.5, tall ? 0.92 : 1.12, kf),
       hz = mix(0.86, 2.3 * SQ, kf);
     dA.position.set(
       FIT[0],
-      mix(hy + 0.03 * Math.sin(clock * 2.2), FIT[1], yy) + 0.335 * li + nod,
+      mix(hy + 0.03 * Math.sin(clock * 2.2), FIT[1], yy) + 0.335 * li,
       mix(hz, FIT[2], zz) + 0.035 * li,
     );
     dA.rotation.set(
@@ -429,7 +441,7 @@ async function start() {
   };
   /* fewer, cheaper hairs: the head is drawn smaller here than in the studio */
   const lod = (n) => {
-    H.hair.children.forEach((o, i) => {
+    H.hair.children.forEach((o) => {
       const g = o.geometry,
         full = (g.userData.n ??= g.instanceCount);
       g.instanceCount = Math.round(full * n);
@@ -446,18 +458,18 @@ async function start() {
     if (H.hshadow.geometry.attributes.position.count == (a + 1) * 2) H.hshadow.geometry.setIndex(id);
   }
   /* ---------- size and place on the page ---------- */
-  let BAND = 0,
-    W = 1,
+  let W = 1,
     Hh = 1,
     tall = false,
+    from = null,
     q = 1,
     pr = 1;
   const SZ = new T.Vector2();
   const size = () => {
     W = innerWidth;
     Hh = innerHeight;
-    tall = W / Hh < 1.2;
-    BAND = LY == 2 ? document.querySelector('.band').offsetHeight : 0;
+    from = opening(W, Hh);
+    tall = from.tall;
     SQ = tall ? 0.74 : 1;
     pr = Math.min(devicePixelRatio || 1, 2) * q;
     const cap = Math.sqrt((tall ? 2.4e6 : 4.4e6) / (W * Hh));
@@ -475,11 +487,10 @@ async function start() {
       }
     });
   };
-  document.body.prepend(r.domElement);
+  document.querySelector('.open').after(r.domElement);
   size();
   /* ---------- time ---------- */
   let t = 0,
-    dir = 1,
     rate = 1,
     wait = 1.2,
     last = 0,
@@ -496,10 +507,8 @@ async function start() {
     qf = 1,
     qm = 1,
     calm = 0,
-    man = false,
+    warm = true,
     shown = -1,
-    mood = 0,
-    side = 0,
     look = '',
     half = false,
     skipT = 0,
@@ -507,19 +516,17 @@ async function start() {
     seen = -9e9;
   const TOUCH = !matchMedia('(hover:hover)').matches;
   const life = makeLife(M.shapes);
-  life.set('calm');
   const btn = document.querySelector('button');
   const say = (me) => {
-    if (me === shown) return;
+    if (warm || me === shown) return;
     shown = me;
     root.classList.toggle('me', !!me);
   };
-  const curX = () => hx_,
-    curY = () => hy_;
+  /* what he makes of the link under the cursor */
   let face = '',
     faceT = 0,
     rx = 0,
-    off = 0; /* what he makes of the link under the cursor */
+    off = 0;
   const feel = (n) => {
     clearTimeout(off);
     const go = () => {
@@ -548,13 +555,10 @@ async function start() {
   };
   const pose = (dt) => {
     act(t);
-    const fw = 1;
+    /* start and length per layer. The skull and the scalp close first, while he looks away; the face comes last, over them */
     const kS = (l, w) => EZ((t - l * 0.13 - w * 0.16) / 1.05),
       kA = (l, w, x) => {
-        /* start and length per layer. The skull and the scalp close first, while he looks away; the face comes last, over them */ const [
-          a,
-          d,
-        ] = x
+        const [a, d] = x
           ? l == 5
             ? [4.03, 0.84]
             : [3.97, 0.8]
@@ -574,11 +578,10 @@ async function start() {
     const e = EZ((t - FA - 0.12) / (FB - FA - 0.12)),
       ux = clamp((t - FA + 0.22) / 0.95, 0, 1),
       dx = clamp((t - FB + 0.72) / 0.72, 0, 1),
-      up = mix(1 - (1 - ux) * (1 - ux), EZ(ux), fw),
-      down = mix(EZ(dx), dx * dx, fw),
+      up = EZ(ux),
+      down = dx * dx,
       hit = (p) => (p > 0 && p < 1 ? Math.sin(Math.PI * Math.sqrt(p)) * (1 - p) : 0),
-      hA = fw * hit((t - FB) / 0.3),
-      hS = (1 - fw) * hit((FA - 0.22 - t) / 0.3),
+      hA = hit((t - FB) / 0.3),
       c = EZ(t / 1.9) * (1 - EZ((t - 4.62) / 1.5)),
       seeS = e < 0.999,
       seeA = e > 0.001;
@@ -591,11 +594,10 @@ async function start() {
       shock = EZ((t - FA + 0.12) / 0.22);
     LOOSE.value = SM(0.05, 0.6, e < 0.5 ? kS(6, 0) : kA(6, 0));
     if (seeS) {
-      openS(kS, onS, drop, shock, hS);
+      openS(kS, onS, drop, shock);
       const m = 1 - c;
-      GS.position.y = -6.2 * SM(0, 0.27, e);
-      /* he sinks away and leaves the headline clear */ GS.rotation.y =
-        (hx_ * 0.16 + 0.03 * Math.sin(clock * 0.6)) * m;
+      GS.position.y = -6.2 * SM(0, 0.27, e); /* he sinks away and leaves the headline clear */
+      GS.rotation.y = (hx_ * 0.16 + 0.03 * Math.sin(clock * 0.6)) * m;
     }
     /* the brain: straight up out of the skull, over the pieces and toward you, down into the other head */
     const sp = Math.sin(Math.PI * e),
@@ -604,13 +606,13 @@ async function start() {
       .copy(right)
       .multiplyScalar(LX * e)
       .addScaledVector(toCam, 1.5 * sp + 0.35 * lift);
-    BR.position.y = 0.36 + 1.72 * lift - 0.06 * (hA + hS) + 0.02 * Math.sin(clock * 2) * c;
-    BR.position.z += -0.22 * (1 - 0);
+    BR.position.y = 0.36 + 1.72 * lift - 0.06 * hA + 0.02 * Math.sin(clock * 2) * c;
+    BR.position.z -= 0.22;
     const vel = (30 * e * e * (1 - e) * (1 - e)) / 1.9;
     BR.rotation.set(
       0.25 * lift * Math.cos(Math.PI * e),
       e * Math.PI * 2 + 0.1 * Math.sin(clock * 1.3) * c * (1 - e),
-      -0.28 * vel * Math.cos(Math.PI * e * 0),
+      -0.28 * vel,
     );
     const sq = 1 + 0.1 * vel,
       k0 = mix(0.95, 1, e);
@@ -622,7 +624,7 @@ async function start() {
       const o = life.step(dt),
         m = 1 - c;
       const shut = t < 6.02;
-      lid = man ? +shut : lid + (shut - lid) * (1 - Math.exp(-dt * rate * (shut ? 24 : 9)));
+      lid += (shut - lid) * (1 - Math.exp(-dt * rate * (shut ? 24 : 9)));
       for (const k of [0, 1]) o.w[k] = Math.max(o.w[k], lid * 0.98);
       {
         const w = EZ((t - WK) / 0.13) * (1 - EZ((t - WK - 0.44) / 0.2));
@@ -633,10 +635,11 @@ async function start() {
       rx += ((face && look == face ? 1 : 0) - rx) * (1 - Math.exp(-dt * 9));
       const fo = SM(WK + 0.55, WK + 1.0, t),
         keep = 1 - 0.78 * rx,
-        hx_ = curX() * keep,
-        hy_ = curY() * keep,
-        fx_ = clamp(hx_, -1.1, 0.9),
-        fy_ = clamp(hy_, -1, 1); /* he follows the cursor: lids and brows with the eyes */
+        /* he follows the cursor: lids and brows with the eyes */
+        lx = hx_ * keep,
+        ly = hy_ * keep,
+        fx_ = clamp(lx, -1.1, 0.9),
+        fy_ = clamp(ly, -1, 1);
       if (fo > 0) {
         const w = (n, k) => {
           const i = M.shapes.indexOf(n);
@@ -668,17 +671,17 @@ async function start() {
       }
       H.W.value.set(o.w);
       const hh = [
-        (o.h[0] + hx_ * (0.26 - fo * (tall ? 0.04 : LY == 1 ? 0.15 : 0.05))) * m,
-        (o.h[1] - hy_ * (0.1 + 0.05 * fo)) * m,
+        (o.h[0] + lx * (0.26 - fo * (tall ? 0.04 : 0.05))) * m,
+        (o.h[1] - ly * (0.1 + 0.05 * fo)) * m,
         (o.h[2] - 0.05 * fo * fx_) * m,
       ];
       TURN.value.set(...hh);
       H.NK.rotation.set(hh[1], hh[0], hh[2]);
       openA(kA, onA, hA);
-      const gx = clamp(o.g[0] * 0.6 + hx_ * (0.3 + 0.3 * fo) - hh[0] * 0.75 + cy0 * m, -0.53, 0.53),
-        gy = clamp(o.g[1] + hy_ * (0.16 + 0.16 * fo) + hh[1] * 0.75, -0.34, 0.34);
-      /* he looks up at the sunglasses until they land */ const wt =
-        SM(6.0, 6.2, t) * (1 - SM(ON + 0.18, ON + 0.36, t));
+      const gx = clamp(o.g[0] * 0.6 + lx * (0.3 + 0.3 * fo) - hh[0] * 0.75 + cy0 * m, -0.53, 0.53),
+        gy = clamp(o.g[1] + ly * (0.16 + 0.16 * fo) + hh[1] * 0.75, -0.34, 0.34);
+      /* he looks up at the sunglasses until they land */
+      const wt = SM(6.0, 6.2, t) * (1 - SM(ON + 0.18, ON + 0.36, t));
       H.eyes.forEach((q) => q.rotation.set(-gy - 0.3 * wt, gx, 0));
     }
     shades(t, kS(0, 0), onA || t < FB ? kA(4, 0) : 0);
@@ -694,38 +697,14 @@ async function start() {
     /* camera */
     const asp = W / Hh,
       sqr = tall ? 0 : 1 - SM(1.25, 1.6, asp),
-      mid = LY < 3 || tall,
-      sxC = mid ? 0.5 : clamp(0.7 - 0.02 * (asp - 1.6), 0.66, 0.72),
-      F1 = 1.466 + 0.36 * sqr,
-      sxO = tall
-        ? 0.41
-        : LY == 1
-          ? 0.4975 - (0.0795 * (1.466 / F1)) / asp
-          : LY < 3
-            ? 0.472
-            : mix(0.635, 0.55, sqr) + mix(0.015, 0.068, sqr) * SM(3.0, 4.2, t),
-      low = tall && Hh < 740,
-      B = BAND / Hh,
-      dC = tall
-        ? Math.max(low ? (LY == 1 ? 12.9 : 11.9) : 9.6, 5.3 / asp) *
-          (1 + 0.24 * SM(0.52, 0.76, asp) * (LY == 2 ? 0 : 1)) *
-          (LY == 2 ? 1 + 0.07 * SM(0.5, 0.75, asp) : 1)
-        : LY == 2
-          ? 8.9 / (1 - B * 0.8)
-          : 8.9 * (LY == 1 ? 1 + 0.34 * sqr : 1),
-      dO =
-        (tall ? Math.max(21, 11.8 / asp) * (low ? 1.08 : 1) : 17.2 * (1 + 0.25 * sqr)) *
-        (LY == 2
-          ? 1 / (1 - B * 0.75)
-          : LY == 1 && !tall
-            ? F1 * (1 + 0.08 * SM(3.2, 3.7, t) * (1 - SM(4.3, 5.0, t)))
-            : 1),
-      yC = LY == 2 ? 0.02 : tall ? (LY == 1 ? 0.1 : 0.3) : -0.1,
-      yO = LY == 2 ? 0.42 : tall ? 0.95 : 0.5,
+      sxO = tall ? 0.41 : mix(0.635, 0.55, sqr) + mix(0.015, 0.068, sqr) * SM(3.0, 4.2, t),
+      dO = tall ? Math.max(21, 11.8 / asp) * (from.low ? 1.08 : 1) : 17.2 * (1 + 0.25 * sqr),
+      yC = tall ? 0.3 : -0.1,
+      yO = tall ? 0.95 : 0.5,
       fov = mix(20, 27, e * (1 - c)),
       zoom = Math.tan(Math.PI / 18) / Math.tan((fov * Math.PI) / 360);
-    const cx = mix(sxC, sxO, c),
-      d = mix(dC, dO, c) * zoom,
+    const cx = mix(from.x, sxO, c),
+      d = mix(from.far, dO, c) * zoom,
       y = mix(yC, yO, c),
       yaw = mix(cy0, YAW, c),
       pit = mix(0.01, 0.1, c);
@@ -739,23 +718,12 @@ async function start() {
     cam.aspect = asp;
     cam.fov = fov;
     const X = (cx - 0.5) * W;
-    cam.setViewOffset(
-      W,
-      Hh,
-      -X,
-      LY == 2 ? BAND * 0.5 : tall ? -Hh * (LY == 1 ? 0.072 : low ? 0.05 : 0.02) : 0,
-      W,
-      Hh,
-    );
+    cam.setViewOffset(W, Hh, -X, -Hh * from.down, W, Hh);
     cam.updateMatrixWorld();
     wall.material.uniforms.e.value = mix(1.62, -0.62, e);
     wall.material.uniforms.c.value.set(cx, 0.56);
     wall.material.uniforms.as.value = asp;
-    const near = e < 0.5 ? 0 : 1;
-    if (near != side || !frames) {
-      side = near;
-    }
-    key.target.position.copy(side ? PA : v2.set(0, 0, 0));
+    key.target.position.copy(e < 0.5 ? v2.set(0, 0, 0) : PA);
     key.position.copy(key.target.position).addScaledVector(KP, 1.45);
     key.target.updateMatrixWorld();
     const R = mix(2.2, 4.2, c);
@@ -768,7 +736,7 @@ async function start() {
     if (seeS) GS.visible = FR.intersectsSphere(BS.set(v2.set(0, 0.1, 0), 3.6));
     if (seeA) GA.visible = FR.intersectsSphere(BS.set(v2.copy(PA).setY(0.1), 3.6));
     say(e > 0.3 ? 1 : 0);
-    fx(e, c, dt);
+    fx();
   };
   const NC = 90,
     chips = new T.InstancedMesh(new T.TetrahedronGeometry(0.05), ST.chip, NC),
@@ -832,10 +800,10 @@ async function start() {
     })(),
     gl = (x) => (x > 0 && x < 1 ? Math.sin(Math.PI * x) ** 1.5 : 0);
   const m4 = new T.Matrix4(),
-    fx = (e, c) => {
+    fx = () => {
       chips.visible = t > 0 && t < 2.6;
-      if (chips.visible)
-        (CH.forEach((o, i) => {
+      if (chips.visible) {
+        CH.forEach((o, i) => {
           const a = t - o.t,
             k = a > 0 ? o.s : 0;
           v.copy(o.p).addScaledVector(o.v, Math.max(a, 0));
@@ -843,14 +811,14 @@ async function start() {
           eu.set(o.r + a * 7, o.r * 2 + a * 5, 0);
           m4.compose(v, qc.setFromEuler(eu), v2.set(k, k, k));
           chips.setMatrixAt(i, m4);
-        }),
-          (chips.instanceMatrix.needsUpdate = true));
+        });
+        chips.instanceMatrix.needsUpdate = true;
+      }
       const u = wall.material.uniforms;
       u.ring.value = clamp((t - FB - 0.02) / 0.62, 0, 1);
       const g1 = (t - ON - 0.42) / 0.46,
         g2 = (t - WK - 0.1) / 0.5,
-        g3 = (t - DN - 0.28) / 0.46,
-        g = Math.max(gl(g1), gl(g2), gl(g3));
+        g = Math.max(gl(g1), gl(g2));
       star.visible = g > 0.01;
       if (star.visible) {
         if (gl(g2) == g && g2 < 1) {
@@ -863,7 +831,7 @@ async function start() {
           star.position.copy(SG.position).add(v);
         }
         star.scale.setScalar((gl(g2) == g ? 0.46 : 0.6) * g);
-        star.material.rotation = 0.5 * (g1 < 1 ? g1 : g3 < 1 ? g3 : g2);
+        star.material.rotation = g1 < 1 ? 0.5 * g1 : 0.178 + 1.087 * (t - 8.4);
       }
       snd.at(t);
     };
@@ -877,7 +845,6 @@ async function start() {
   let lid = 1,
     vel = 0;
   const frame = (ts) => {
-    if (man) return;
     const raw = (ts - (last || ts - 16)) / 1000,
       dt = Math.min(0.034, raw);
     last = ts;
@@ -892,7 +859,7 @@ async function start() {
       if (t > 6.0) rate = 1;
       if (wait > 0) wait -= dt;
       else {
-        vel += (dir * rate - vel) * (1 - Math.exp(-dt * 14));
+        vel += (rate - vel) * (1 - Math.exp(-dt * 14));
         t = clamp(t + dt * vel, 0, END);
       }
     } else {
@@ -925,9 +892,10 @@ async function start() {
       if (slow > 0.55 && q > 0.5) {
         a0 ||= av;
         if (q < 0.65 && av > 0.85 * a0) {
+          /* smaller did not help: the browser itself is capped, so keep it sharp */
           fit = false;
           q = qf = qm = 1;
-        } /* smaller did not help: the browser itself is capped, so keep it sharp */ else {
+        } else {
           q *= 0.86;
           if (moving) qf = q;
           else qm = q;
@@ -935,11 +903,11 @@ async function start() {
         slow = calm = 0;
         size();
       } else if (moving) calm = 0;
-      else if (q < qm && slow < 0.03 && ++calm > 40) {
+      /* at rest there is time to be sharp again */ else if (q < qm && slow < 0.03 && ++calm > 40) {
         q = Math.min(qm, q / 0.86);
         calm = 0;
         size();
-      } /* at rest there is time to be sharp again */
+      }
     }
     if (!root.classList.contains('ready')) root.classList.add('ready');
     requestAnimationFrame(frame);
@@ -975,14 +943,14 @@ async function start() {
       btn.lastElementChild.textContent = on ? 'Sound off' : 'Play with sound';
       btn.querySelector('path').setAttribute('d', on ? 'M3 3h14v14H3z' : 'M4 2.5v15l13-7.5z');
     },
-    snd = makeSound({ FA, FB, ON, UP, WK, DN, END }, () => label(false));
+    snd = makeSound({ FA, FB, ON, UP, WK }, () => label(false));
   btn.addEventListener('click', () => {
     const on = snd.toggle();
     label(on);
     if (on) again();
   });
   document.querySelectorAll('nav a').forEach((a, i) => {
-    const n = ['mail', 'work', 'write'][i % 3];
+    const n = ['mail', 'work', 'write'][i];
     a.addEventListener('pointerenter', () => feel(n));
     a.addEventListener('pointerleave', (e) =>
       e.pointerType == 'touch' ? setTimeout(feel, 900, '') : feel(''),
@@ -1009,7 +977,7 @@ async function start() {
     'pointermove',
     (e) => {
       seen = live = performance.now();
-      px = (e.clientX / innerWidth) * 2 - 1 - (tall || LY < 3 ? 0 : 0.36);
+      px = (e.clientX / innerWidth) * 2 - 1 - (tall ? 0 : 0.36);
       py = -((e.clientY / innerHeight) * 2 - 1);
     },
     { passive: true },
@@ -1033,32 +1001,14 @@ async function start() {
     key.shadow.needsUpdate = true;
     GA.visible = GS.visible = true;
     DR(s, cam);
+    await gap();
   }
   t = 0;
-  shown = -1;
+  warm = false;
   pose(0.016);
   requestAnimationFrame(frame);
 }
 if (root.classList.contains('live')) {
-  let k = 0;
-  for (const e of document.querySelectorAll('.q,.a')) {
-    k = 0;
-    const w = (n) => {
-      for (const c of [...n.childNodes])
-        if (c.nodeType == 3) {
-          const f = document.createDocumentFragment();
-          for (const x of c.textContent.split(/(\s+)/))
-            if (x.trim()) {
-              const i = document.createElement('i');
-              i.style.setProperty('--k', k++);
-              i.textContent = x;
-              f.append(i);
-            } else if (x) f.append(' ');
-          c.replaceWith(f);
-        } else w(c);
-    };
-    w(e);
-  }
   start().catch((e) => {
     console.error(e);
     root.classList.remove('live');

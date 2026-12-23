@@ -1,15 +1,11 @@
 // Aris's hair. makeHair({env,G,P,HP,i16,u32,pos,n,M,U,loop}) adds it to the head group G.
-// Head space: x = his left (viewer's right), y = up, z = forward. 1 unit = 12 cm. Strands and the shadow inside the hair come from hr.bin (gnm/packhair.py); brows and lashes from hd.bin.
+// Head space: x = his left (viewer's right), y = up, z = forward. 1 unit = 12 cm. Strands and the shadow inside the hair come from data/hair.bin; brows and lashes from data/head.bin.
 import * as T from 'three';
-import HR from './data/hair.bin';
 import HM from './data/hair.json';
-export async function loadHair(gun) {
-  const raw = await gun(HR);
-  return (k) => {
-    const [o, l] = HM.parts[k];
-    return raw.slice(o, o + l);
-  };
-}
+export const hairParts = (raw) => (k) => {
+  const [o, l] = HM.parts[k];
+  return raw.slice(o, o + l);
+};
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const HU = {
   rim: { value: new T.Vector3(0.64, 0.46, -0.61) },

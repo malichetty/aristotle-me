@@ -1,10 +1,8 @@
-// the marble Aristotle in seven solid pieces and his sunglasses, in the same space as Aris's head (gnm/st1.py)
+// the marble Aristotle in seven solid pieces and his sunglasses, in the same space as Aris's head
 import * as T from 'three';
-import ST from './data/statue.bin';
 import SM from './data/statue.json';
-export async function makeStatue(env, gun) {
-  const raw = await gun(ST),
-    G = new T.Group(),
+export function makeStatue(env, raw) {
+  const G = new T.Group(),
     P = {};
   const marble = new T.MeshPhysicalMaterial({
     color: '#d9dce2',

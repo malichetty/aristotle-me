@@ -1,6 +1,5 @@
 // what is inside the head: skull bones, jaw, rooted teeth, muscles, eye muscles, nose cartilage, brain. Shapes: BodyParts3D (CC BY 4.0) fitted to his face; face muscles are ours.
 import * as T from 'three';
-import IN from './data/inside.bin';
 import IM from './data/inside.json';
 const N3 = `vec3 h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=0.;for(int k=0;k<8;k++){vec3 o=vec3(k&1,(k>>1)&1,(k>>2)&1);vec3 w=mix(1.-f,f,o);a+=h3(i+o).x*w.x*w.y*w.z;}return a;}
@@ -28,9 +27,8 @@ function mat(env, o, col, nor) {
   };
   return m;
 }
-export async function makeInside(env, gun) {
-  const raw = await gun(IN),
-    out = {};
+export function makeInside(env, raw) {
+  const out = {};
   const M = {
     bone: mat(
       env,

@@ -1,0 +1,91 @@
+---
+export const prerender = true;
+
+import Shell from '../home/Shell.astro';
+import share from '../home/stills/share.jpg';
+---
+
+<Shell title="Credits · Aris" description="Borrowed parts." image={share.src}>
+  <meta name="robots" content="noindex" slot="head" />
+
+  <h1>Borrowed parts.</h1>
+  <dl>
+    <dt>Brain, bones, muscles and teeth</dt>
+    <dd>
+      <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database
+      Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/"
+        >CC Attribution 4.0 International</a
+      >. The parts here were joined, resized and recolored.
+    </dd>
+    <dt>Aristotle</dt>
+    <dd>
+      Shaped after a public domain photo of the <a
+        href="https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg">Altemps bust</a
+      > on Wikimedia Commons, with TripoSG (MIT).
+    </dd>
+    <dt>My face</dt>
+    <dd>Built on <a href="https://github.com/google/GNM">GNM</a>, Google’s head model (Apache 2.0).</dd>
+    <dt>Everything moving</dt>
+    <dd><a href="https://threejs.org">three.js</a> (MIT).</dd>
+    <dt>Letters</dt>
+    <dd>Bricolage Grotesque and DM Sans (SIL Open Font License).</dd>
+  </dl>
+  <a class="back" href="/" onclick="if(history.length>1){history.back();return false}">Back</a>
+</Shell>
+
+<style>
+  :global(html) {
+    background: var(--sky);
+  }
+  :global(body) {
+    color: var(--ink);
+    font: 400 18px/1.5 'DM Sans', sans-serif;
+    padding: max(clamp(28px, 8vh, 88px), env(safe-area-inset-top)) clamp(18px, 4.6vw, 76px)
+      clamp(28px, 8vh, 88px);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 {
+    margin-bottom: 0.55em;
+    font: 800 clamp(44px, 8vw, 104px) / 0.95 Bricolage, sans-serif;
+    letter-spacing: -0.04em;
+  }
+  dl {
+    max-width: 940px;
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 26px 32px;
+  }
+  dt {
+    font: 700 22px/1.25 Bricolage, sans-serif;
+    letter-spacing: -0.015em;
+  }
+  dd {
+    max-width: 60ch;
+    overflow-wrap: break-word;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .back {
+    display: inline-block;
+    margin-top: 56px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    padding: 11px 18px 12px;
+    text-decoration: none;
+  }
+  @media (max-width: 640px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    dd {
+      margin-bottom: 22px;
+    }
+    .back {
+      margin-top: 22px;
+    }
+  }
+</style>

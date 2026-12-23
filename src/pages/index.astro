@@ -1,49 +1,39 @@
 ---
 export const prerender = true;
 
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Hero from '@components/Hero.astro';
-import BlogCard from '@components/BlogCard.astro';
-import ProjectCard from '@components/ProjectCard.astro';
-import { getCollection } from 'astro:content';
-import { ArrowRight, Quote } from '@lucide/astro';
+import Shell from '../home/Shell.astro';
+import '../home/home.css';
+import { opening } from '../home/opening.js';
+import openWide from '../home/stills/open-wide.webp';
+import openTall from '../home/stills/open-tall.webp';
+import endWide from '../home/stills/end-wide.webp';
+import endMid from '../home/stills/end-mid.webp';
+import endTall from '../home/stills/end-tall.webp';
+import endPhone from '../home/stills/end-phone.webp';
+import share from '../home/stills/share.jpg';
 
-const testimonials = [
-  {
-    quote: 'He turns complex datasets into clear insights and builds automations that reduce manual work and improve efficiency. His work has directly supported our growth and operational improvements.',
-    name: 'Biswajit Pradhan',
-    role: 'CEO, Digital Domination',
-    image: '/images/testimonials/biswajit-pradhan.webp',
-  },
-  {
-    quote: 'Aristotle consistently delivers thoughtful, data-driven solutions and explains complex ideas with clarity and balance. Strategic, reliable, and a strong contributor on cross-functional initiatives.',
-    name: 'Fernando Ortiz, HCCP',
-    role: 'Regional Manager, Equity Management Partners',
-    image: '/images/testimonials/fernando-ortiz.webp',
-  },
-];
+const headlines = [
+  { who: 'him', lines: ['This is', 'Aristotle.'] },
+  { who: 'aris', lines: ['So am I.', 'Call me Aris.'] },
+].map(({ who, lines }) => {
+  let k = 0;
+  return { who, lines: lines.map((line) => line.split(' ').map((word) => ({ word, k: k++ }))) };
+});
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const latestPosts = allPosts
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
-
-const allProjects = await getCollection('projects');
-const featuredProjects = allProjects
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Aristotle Malichetty',
-  url: 'https://aristotle.me',
-  sameAs: [
-    'https://linkedin.com/in/aristotlem',
-    'https://github.com/aristotle-malichetty',
-    'https://x.com/aristotle_me',
-  ],
-  jobTitle: 'Marketing Analyst & Product Builder',
-};
+/* Runs before the first paint: turns the 3D on, unless the visitor asked for less motion, and says where the statue stands. */
+const start = `(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement, opening = ${opening}, place = () => {
+    const at = opening(innerWidth, innerHeight), set = (k, v) => root.style.setProperty(k, v + 'px');
+    set('--h', innerHeight);
+    set('--x', innerWidth * at.x);
+    set('--y', innerHeight * (0.5 + at.down));
+    set('--s', innerHeight / at.far);
+  };
+  root.classList.add('live');
+  place();
+  addEventListener('resize', place);
+})()`;
 
 const websiteLd = {
   '@context': 'https://schema.org',
@@ -53,178 +43,56 @@ const websiteLd = {
 };
 ---
 
-<BaseLayout
-  title="aristotle.me - Analytics, Products, and AI"
-  description="Aristotle Malichetty — marketing analyst, product builder, and developer who builds with AI."
->
-  <Hero />
+<Shell title="Aris" description="I’m Aristotle too. Call me Aris." image={share.src}>
+  <script is:inline set:html={start} slot="head" />
 
-  <!-- Latest Posts -->
-  {latestPosts.length > 0 && (
-    <section class="py-20 sm:py-24 section-alt">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex items-end justify-between mb-10">
-          <div>
-            <p class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)] mb-2">From the blog</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold">Latest Posts</h2>
-          </div>
-          <a
-            href="/blog"
-            aria-label="View all posts"
-            class="group hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] transition-colors"
-          >
-            View all
-            <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {latestPosts.map((post) => (
-            <BlogCard
-              slug={post.id}
-              title={post.data.title}
-              description={post.data.description}
-              date={post.data.date}
-              tags={post.data.tags}
-            />
-          ))}
-        </div>
-        <div class="mt-6 sm:hidden text-center">
-          <a
-            href="/blog"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent-hover)] underline underline-offset-2 decoration-1"
-          >
-            View all posts <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Featured Projects -->
-  {featuredProjects.length > 0 && (
-    <section class="py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex items-end justify-between mb-10">
-          <div>
-            <p class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)] mb-2">Things I've built</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold">Projects</h2>
-          </div>
-          <a
-            href="/projects"
-            aria-label="View all projects"
-            class="group hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] transition-colors"
-          >
-            View all
-            <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredProjects.map((project) => (
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              url={project.data.url}
-              github={project.data.github}
-              tags={project.data.tags}
-              status={project.data.status}
-            />
-          ))}
-        </div>
-        <div class="mt-6 sm:hidden text-center">
-          <a
-            href="/projects"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] underline underline-offset-2 decoration-1"
-          >
-            View all projects <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Testimonials -->
-  <section class="py-20 sm:py-24 section-alt">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <p class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)] mb-2">What people say</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold mb-3">Trusted by 40+ clients</h2>
-        <div class="flex items-center justify-center gap-1">
-          <span class="sr-only">5 out of 5 stars</span>
-          {[...Array(5)].map(() => (
-            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-          ))}
-          <span class="ml-1.5 text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">25+ reviews</span>
-        </div>
-      </div>
-      <div class="grid sm:grid-cols-5 gap-5">
-        {testimonials.map(({ quote, name, role, image }, i) => (
-          <div class:list={[
-            'relative rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]',
-            i === 0 ? 'sm:col-span-3 p-7 sm:p-10' : 'sm:col-span-2 p-7 sm:p-8',
-          ]}>
-            <Quote class:list={[
-              'absolute text-[var(--color-accent)]/15',
-              i === 0 ? 'w-10 h-10 top-7 right-7 sm:top-10 sm:right-10' : 'w-7 h-7 top-7 right-7 sm:top-8 sm:right-8',
-            ]} />
-            <p class:list={[
-              'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] leading-relaxed relative',
-              i === 0 ? 'text-base sm:text-lg mb-8' : 'text-sm sm:text-[15px] mb-6',
-            ]}>
-              {quote}
-            </p>
-            <div class="flex items-center gap-3">
-              {image ? (
-                <img
-                  src={image}
-                  alt={name}
-                  width="48"
-                  height="48"
-                  class:list={[
-                    'rounded-full object-cover',
-                    i === 0 ? 'w-12 h-12' : 'w-10 h-10',
-                  ]}
-                />
-              ) : (
-                <div class:list={[
-                  'rounded-full bg-[var(--color-accent)]/10 flex items-center justify-center',
-                  i === 0 ? 'w-12 h-12' : 'w-10 h-10',
-                ]}>
-                  <span class="text-sm font-bold text-[var(--color-accent)]">{name.split(' ').map(n => n[0]).join('').slice(0, 2)}</span>
-                </div>
-              )}
-              <div>
-                <p class="text-sm font-semibold">{name}</p>
-                <p class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">{role}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+  <picture aria-hidden="true">
+    <source media="(max-aspect-ratio: 60/100)" srcset={endPhone.src} />
+    <source media="(max-aspect-ratio: 120/100)" srcset={endTall.src} />
+    <source media="(max-aspect-ratio: 145/100)" srcset={endMid.src} />
+    <img class="still" alt="" loading="lazy" src={endWide.src} />
+  </picture>
+  <picture class="open" aria-hidden="true">
+    <source media="(max-aspect-ratio: 120/100)" srcset={openTall.src} />
+    <img alt="" fetchpriority="high" src={openWide.src} />
+  </picture>
+  <main>
+    <div class="side">
+      <h1>
+        {
+          headlines.map(({ who, lines }) => (
+            <span class={who}>
+              {lines.map((words, n) => (
+                <Fragment>
+                  {n > 0 && <br />}
+                  {words.map(({ word, k }) => (
+                    <Fragment>
+                      <i style={`--k:${k}`}>{word}</i>{' '}
+                    </Fragment>
+                  ))}
+                </Fragment>
+              ))}
+            </span>
+          ))
+        }
+      </h1>
+      <nav aria-label="Links">
+        <a href="mailto:mailaristotle@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/aristotlem">LinkedIn</a>
+        <a href="/blog">Writing</a>
+      </nav>
     </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-20 sm:py-24 relative overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[var(--color-accent)]/[0.03] dark:bg-[var(--color-accent)]/[0.06] blur-[80px]"></div>
+    <div class="foot">
+      <a href="/credits">Credits</a>
+      <button class="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"></path></svg>
+        <span>Play with sound</span>
+      </button>
     </div>
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mx-auto text-center py-12 sm:py-16 px-6 rounded-2xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]">
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Let's build something</h2>
-        <p class="text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] mb-8 leading-relaxed max-w-md mx-auto">
-          Have a project in mind or a problem that needs solving? Let's talk.
-        </p>
-        <a
-          href="/contact"
-          class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[var(--color-accent-solid)] text-white font-medium hover:bg-[var(--color-accent-solid-hover)] transition-all duration-200"
-        >
-          Get in Touch
-          <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-        </a>
-      </div>
-    </div>
-  </section>
+  </main>
 
-  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
-</BaseLayout>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)} />
+  <script>
+    import '../home/main.js';
+  </script>
+</Shell>

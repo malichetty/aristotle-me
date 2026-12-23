@@ -20,7 +20,7 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
   integrations: [react(), markdoc(), sitemap({
-    filter: (page) => !page.includes('/keystatic') && !page.includes('/admin'),
+    filter: (page) => !page.includes('/keystatic') && !page.includes('/admin') && !page.includes('/credits'),
   }), ...(isDev ? [keystatic()] : [])],
   vite: {
     plugins: [tailwindcss()],

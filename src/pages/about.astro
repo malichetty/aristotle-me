@@ -4,7 +4,7 @@ export const prerender = true;
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import arisHeadshot from '../assets/images/aris-headshot.png';
-import { Rocket, BarChart3, Brain, Newspaper, Cpu, ArrowRight } from '@lucide/astro';
+import { Rocket, BarChart3, Brain, Newspaper, Cpu, ArrowRight, Quote } from '@lucide/astro';
 
 const clients = [
   { name: 'ILOLA', href: 'https://ilolas.com/' },
@@ -12,6 +12,21 @@ const clients = [
   { name: 'Full Feedings', href: 'https://fullfeedings.com/' },
   { name: 'Imaging Director', href: 'https://www.imagingdirector.net/' },
   { name: 'Equity Management Partners', href: 'https://equitymanagementonline.com/' },
+];
+
+const quotes = [
+  {
+    quote: 'He turns complex datasets into clear insights and builds automations that reduce manual work and improve efficiency. His work has directly supported our growth and operational improvements.',
+    name: 'Biswajit Pradhan',
+    role: 'CEO, Digital Domination',
+    image: '/images/testimonials/biswajit-pradhan.webp',
+  },
+  {
+    quote: 'Aristotle consistently delivers thoughtful, data-driven solutions and explains complex ideas with clarity and balance. Strategic, reliable, and a strong contributor on cross-functional initiatives.',
+    name: 'Fernando Ortiz, HCCP',
+    role: 'Regional Manager, Equity Management Partners',
+    image: '/images/testimonials/fernando-ortiz.webp',
+  },
 ];
 
 const whatIDo = [
@@ -197,6 +212,21 @@ const techStackGroups = [
           >
             {name}
           </a>
+        ))}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5 mt-8">
+        {quotes.map(({ quote, name, role, image }) => (
+          <figure class="flex flex-col p-6 sm:p-7 rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]">
+            <Quote class="w-7 h-7 mb-4 text-[var(--color-accent)]/25" aria-hidden="true" />
+            <blockquote class="text-sm sm:text-[15px] text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] leading-relaxed mb-6">{quote}</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src={image} alt="" width="40" height="40" loading="lazy" class="w-10 h-10 rounded-full object-cover" />
+              <div>
+                <p class="text-sm font-semibold">{name}</p>
+                <p class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">{role}</p>
+              </div>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>

@@ -252,9 +252,9 @@ export function makeSound({ FA, FB, ON, UP, WK }, turned) {
       c.resume();
       started();
     },
-    /* the visitor pressed something, so now the browser may say yes */
+    /* the visitor pressed something, so now the browser may say yes (also when a phone call or another tab had stopped it) */
     press() {
-      if (want) c.resume();
+      if (want || on) c.resume();
     },
     mute() {
       if (!c) return;

@@ -4,7 +4,12 @@ export const prerender = true;
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import arisHeadshot from '../assets/images/aris-headshot.png';
-import { Rocket, BarChart3, Brain, Newspaper, Cpu, ArrowRight, Quote } from '@lucide/astro';
+import { Rocket, BarChart3, Brain, Newspaper, Cpu, ArrowRight, Quote, Mail, Linkedin } from '@lucide/astro';
+
+const reach = [
+  { icon: Mail, label: 'mailaristotle@gmail.com', href: 'mailto:mailaristotle@gmail.com' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/aristotlem' },
+];
 
 const clients = [
   { name: 'ILOLA', href: 'https://ilolas.com/' },
@@ -159,6 +164,18 @@ const techStackGroups = [
               <p>
                 M.S. in Business Analytics from the University of New Haven. I think in data and build in code. Most people do one or the other.
               </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mt-8">
+              {reach.map(({ icon: Icon, label, href }) => (
+                <a
+                  href={href}
+                  class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] transition-all duration-200"
+                >
+                  <Icon class="w-4 h-4 text-[var(--color-accent)]" aria-hidden="true" />
+                  {label}
+                </a>
+              ))}
             </div>
           </div>
 

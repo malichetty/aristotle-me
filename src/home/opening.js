@@ -3,7 +3,7 @@
 // index.astro also prints this function into the page, so it can't use anything from outside itself.
 export function opening(W, H) {
   const wide = W / H,
-    tall = wide < 1.2,
+    tall = wide <= 1.2,
     low = tall && H < 740,
     k = Math.max(0, Math.min(1, (wide - 0.52) / 0.24));
   return {

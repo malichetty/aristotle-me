@@ -16,7 +16,7 @@ body {
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
-  touch-action: none;
+  touch-action: pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -115,7 +115,9 @@ main {
 }
 
 /* Three headlines lie on top of each other: the statue's, the first one with Aris, and the one that stays.
-   Words leave and arrive one by one (--k). */
+   Words leave and arrive one by one (--k). The letters are solid: copies close behind each one make its side,
+   in a darker shade. How much of that side shows depends on where the word stands (--at, its middle in em)
+   seen from --eye, and on the cursor, which turns the whole block. */
 .words {
   display: grid;
   align-items: end;
@@ -124,27 +126,18 @@ main {
     800 min(7.6vw, 14.4vh) / 0.92 Bricolage,
     sans-serif;
   letter-spacing: -0.04em;
-  transform: perspective(10em) rotateY(calc(var(--mx) * 9deg)) rotateX(calc(var(--my) * -7deg))
-    translate(calc(var(--mx) * 0.02em), calc(var(--my) * 0.02em));
+  --eye: 6;
+  transform: perspective(8em) rotateY(calc(var(--mx) * 12deg)) rotateX(calc(var(--my) * -8deg))
+    translate(calc(var(--mx) * 0.05em), calc(var(--my) * -0.03em));
 }
 .words > * {
   grid-area: 1 / 1;
   font: inherit;
-  --edge: #4a6fc4;
-  text-shadow:
-    calc(var(--mx) * -0.0105em) calc(0.003em + var(--my) * 0.0092em) 0 var(--edge),
-    calc(var(--mx) * -0.021em) calc(0.006em + var(--my) * 0.0184em) 0 var(--edge),
-    calc(var(--mx) * -0.0315em) calc(0.009em + var(--my) * 0.0276em) 0 var(--edge),
-    calc(var(--mx) * -0.042em) calc(0.012em + var(--my) * 0.0368em) 0 var(--edge),
-    calc(var(--mx) * -0.0525em) calc(0.015em + var(--my) * 0.046em) 0 var(--edge),
-    calc(var(--mx) * -0.063em) calc(0.018em + var(--my) * 0.0552em) 0 var(--edge),
-    calc(var(--mx) * -0.0735em) calc(0.021em + var(--my) * 0.0644em) 0 var(--edge),
-    calc(var(--mx) * -0.084em) calc(0.024em + var(--my) * 0.0736em) 0 var(--edge),
-    calc(var(--mx) * -0.0945em) calc(0.027em + var(--my) * 0.0828em) 0 var(--edge),
-    calc(var(--mx) * -0.105em) calc(0.03em + var(--my) * 0.092em) 0 var(--edge);
+  --edge: #4a4d6c;
 }
 .words .him {
-  --edge: #a32a0a;
+  color: var(--cream);
+  --edge: #cfa994;
 }
 /* the widest one: a little smaller, or it runs into the back of his head as he turns */
 .words .answer {
@@ -160,6 +153,17 @@ main {
   display: inline-block;
   font-style: normal;
   white-space: pre;
+  --ex: calc((var(--eye) - var(--at)) * 0.0085em - var(--mx) * 0.02em);
+  --ey: calc(0.012em + var(--my) * 0.018em);
+  text-shadow:
+    calc(var(--ex) * 0.125) calc(var(--ey) * 0.125) 0 var(--edge),
+    calc(var(--ex) * 0.25) calc(var(--ey) * 0.25) 0 var(--edge),
+    calc(var(--ex) * 0.375) calc(var(--ey) * 0.375) 0 var(--edge),
+    calc(var(--ex) * 0.5) calc(var(--ey) * 0.5) 0 var(--edge),
+    calc(var(--ex) * 0.625) calc(var(--ey) * 0.625) 0 var(--edge),
+    calc(var(--ex) * 0.75) calc(var(--ey) * 0.75) 0 var(--edge),
+    calc(var(--ex) * 0.875) calc(var(--ey) * 0.875) 0 var(--edge),
+    var(--ex) var(--ey) 0 var(--edge);
   transition:
     transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.3s;
@@ -190,14 +194,27 @@ html:not(.live) :is(.him, .answer) {
 
 nav {
   display: flex;
-  gap: 8px;
+  gap: 13px;
+}
+/* blocks with a side, like the letters. A press pushes them in */
+nav a,
+.sound {
+  --deep: 1;
+  box-shadow:
+    calc(var(--deep) * 1px) calc(var(--deep) * 0.6px) 0 var(--edge),
+    calc(var(--deep) * 2px) calc(var(--deep) * 1.2px) 0 var(--edge),
+    calc(var(--deep) * 3px) calc(var(--deep) * 1.8px) 0 var(--edge),
+    calc(var(--deep) * 4px) calc(var(--deep) * 2.4px) 0 var(--edge),
+    calc(var(--deep) * 5px) calc(var(--deep) * 3px) 0 var(--edge);
+  transition: transform 0.12s;
 }
 nav a {
+  --edge: #8a2b14;
   display: flex;
   align-items: center;
   pointer-events: auto;
   background: var(--ink);
-  color: #fff;
+  color: var(--cream);
   font:
     700 18px/1.3 'DM Sans',
     sans-serif;
@@ -205,10 +222,9 @@ nav a {
   min-height: 46px;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.18s;
 }
 
-/* White, so it is found at once: at the top right, and bigger while the statue waits for it */
+/* Light, so it is found at once: at the top right, and bigger while the statue waits for it */
 .sound {
   position: fixed;
   top: max(clamp(18px, 4.2vh, 40px), env(safe-area-inset-top));
@@ -218,7 +234,8 @@ nav a {
   justify-content: center;
   gap: 9px;
   pointer-events: auto;
-  background: #fff;
+  background: var(--cream);
+  --edge: #cfa994;
   color: var(--ink);
   border: 0;
   font:
@@ -228,7 +245,13 @@ nav a {
   min-height: 46px;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.18s;
+}
+/* on the blue, and in the finished picture */
+:is(.me, html:not(.live)) nav a {
+  --edge: #4a4d6c;
+}
+.me .sound {
+  --edge: #8f9cc4;
 }
 .live .sound {
   display: flex;
@@ -279,12 +302,18 @@ nav a {
 @media (hover: hover) {
   nav a:hover,
   .sound:hover {
-    transform: translateY(-3px);
+    transform: translate(-2px, -2px);
+    --deep: 1.4;
   }
   .credits:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+}
+nav a:active,
+.sound:active {
+  transform: translate(3px, 2px);
+  --deep: 0.4;
 }
 @media (min-width: 1600px) and (min-height: 900px) {
   nav a {
@@ -303,7 +332,7 @@ nav a {
 }
 @media (max-height: 480px) and (min-aspect-ratio: 120/100) {
   nav {
-    gap: 6px;
+    gap: 10px;
   }
   nav a {
     font-size: 15px;
@@ -337,17 +366,18 @@ nav a {
   }
   .words {
     font-size: min(13.9vw, 8.2vh);
+    --eye: 3.3;
     margin-bottom: 0.4em;
   }
   .words .answer {
     font-size: 1em;
   }
   nav {
-    gap: 7px;
+    gap: 9px;
   }
   nav a {
     font-size: 17px;
-    padding: 12px 16px;
+    padding: 12px 15px;
   }
   .sound {
     top: calc(max(5vh, env(safe-area-inset-top)) - 12px);
@@ -391,13 +421,13 @@ nav a {
     transition: color 0.5s;
   }
 }
-@media (max-width: 379px) {
+@media (max-width: 389px) {
   nav {
-    gap: 5px;
+    gap: 2.4vw;
   }
   nav a {
-    font-size: 15px;
-    padding: 12px 11px;
+    font-size: clamp(14px, 4.4vw, 16px);
+    padding: 12px 3vw;
   }
   .sound {
     width: 44px;

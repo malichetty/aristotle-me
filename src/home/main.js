@@ -37,7 +37,17 @@ const HIM = '#ff4b1f',
   WK = 8.02;
 /* building the scene is heavy work. A gap between the parts lets a tap on a link through */
 const gap = () => new Promise((go) => setTimeout(go));
-let snd;
+let snd,
+  lost = false;
+/* no 3D, or no longer: the finished picture */
+const picture = () => {
+  lost = true;
+  snd?.mute();
+  root.classList.remove('live', 'ready', 'hold', 'me', 'rest', 'cut');
+  root.style.setProperty('--mx', 0);
+  root.style.setProperty('--my', 0);
+  document.querySelector('.stage')?.remove();
+};
 async function start() {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   r.shadowMap.enabled = true;
@@ -46,6 +56,7 @@ async function start() {
   r.toneMappingExposure = 1.205;
   r.autoClear = true;
   r.debug.checkShaderErrors = false; /* asking for errors waits for every program */
+  r.domElement.addEventListener('webglcontextlost', picture);
   const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(unpack));
   files.catch(() => {}); /* waited for further down */
   let t = 0,
@@ -499,6 +510,7 @@ async function start() {
     Hh = 1,
     tall = false,
     from = null,
+    look = '',
     q = 1,
     pr = 1;
   const SZ = new T.Vector2();
@@ -506,6 +518,7 @@ async function start() {
     W = innerWidth;
     Hh = innerHeight;
     from = opening(W, Hh);
+    if (tall != from.tall) look = ''; /* turned: his look at the words is another one there */
     tall = from.tall;
     SQ = tall ? 0.74 : 1;
     pr = Math.min(devicePixelRatio || 1, 2) * q;
@@ -524,6 +537,7 @@ async function start() {
       }
     });
   };
+  if (lost) return;
   document.querySelector('.open').after(r.domElement);
   size();
   /* ---------- time ---------- */
@@ -544,13 +558,11 @@ async function start() {
     calm = 0,
     hold = false,
     shown = -1,
-    look = '',
     half = false,
     skipT = 0,
     live = 0,
     seen = -9e9,
-    after = 0,
-    lost = false;
+    after = 0;
   const TOUCH = !matchMedia('(hover:hover)').matches;
   const life = makeLife(M.shapes);
   const say = (me) => {
@@ -695,12 +707,12 @@ async function start() {
           add = (n, k) => {
             o.w[M.shapes.indexOf(n)] += k * rx;
           };
-        if (look == 'mail') {
+        if (look == 'about') {
           const k = b((a - 0.1) / 0.24) + b((a - 0.42) / 0.24);
           add('browL', 0.26 * k);
           add('browR', 0.26 * k);
         }
-        if (look == 'work') o.h[1] += 0.075 * rx * b((a - 0.3) / 0.42);
+        if (look == 'wrapped') o.h[1] += 0.075 * rx * b((a - 0.3) / 0.42);
         if (look == 'write') {
           o.g[0] += 0.16 * rx * Math.sin(a * 1.5);
           o.g[1] += 0.05 * rx * Math.sin(a * 2.3);
@@ -957,7 +969,9 @@ async function start() {
     requestAnimationFrame(frame);
   };
   /* a tap while it plays: faster. A tap on me at the end: another wink */
+  const still = () => warm || t == 0;
   const poke = () => {
+    if (still()) return;
     if (t < END) {
       if (t < 6) {
         rate = 4;
@@ -965,10 +979,12 @@ async function start() {
       }
     } else t = WK - 0.08;
   };
+  let cut = 0;
   const again = () => {
     root.classList.add('cut');
     cutting = true;
-    setTimeout(() => {
+    clearTimeout(cut);
+    cut = setTimeout(() => {
       cutting = false;
       t = 0;
       vel = 0;
@@ -992,8 +1008,8 @@ async function start() {
     if (t > 0) again();
     else wait = Math.min(wait, 0.35);
   });
-  document.querySelectorAll('nav a').forEach((a, i) => {
-    const n = ['mail', 'work', 'write'][i];
+  document.querySelectorAll('nav a').forEach((a) => {
+    const n = a.dataset.face;
     a.addEventListener('pointerenter', () => feel(n));
     a.addEventListener('pointerleave', (e) =>
       e.pointerType == 'touch' ? setTimeout(feel, 900, '') : feel(''),
@@ -1004,8 +1020,8 @@ async function start() {
   /* while the page is still silent, the first press is for the sound. The ones after it are for the film */
   const press = (e) => {
     if (other(e)) return;
-    if (snd.waiting && !pressed && t < END) wait = Math.min(wait, 0.35);
-    else poke();
+    if (still()) wait = Math.min(wait, 0.35);
+    else if (pressed || !snd.waiting || t >= END) poke();
     pressed = true;
   };
   addEventListener('pointerdown', press);
@@ -1038,14 +1054,6 @@ async function start() {
     last = 0;
     snd.away(document.hidden);
   });
-  r.domElement.addEventListener('webglcontextlost', () => {
-    lost = true;
-    snd.mute();
-    root.classList.remove('live', 'ready', 'hold', 'me', 'rest');
-    root.style.setProperty('--mx', 0);
-    root.style.setProperty('--my', 0);
-    r.domElement.remove();
-  });
   /* the graphics card builds its programs on the side, without holding up the page */
   pose(0.016);
   await r.compileAsync(s, cam);
@@ -1067,8 +1075,6 @@ async function start() {
 if (root.classList.contains('live')) {
   start().catch((e) => {
     console.error(e);
-    snd?.mute();
-    root.classList.remove('live');
-    document.querySelector('.stage')?.remove();
+    picture();
   });
 }

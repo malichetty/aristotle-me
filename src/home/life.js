@@ -11,13 +11,13 @@ const LOOKS = {
     g: [0, 0],
     h: [0.09, -0.03, 0.115],
   },
-  /* the three links, one face each: glad you write, the work face, an easy smile turned toward the words */
-  mail: {
+  /* the three links, one face each: glad to see you, the work face, an easy smile turned toward the words */
+  about: {
     f: { browL: 0.72, browR: 0.78, wide: 0.26, smileL: 0.66, smileR: 0.58, cheeks: 0.5 },
     g: [0, 0],
     h: [0.05, -0.03, -0.085],
   },
-  work: {
+  wrapped: {
     f: { browR: 1.0, browL: -0.05, squint: 0.3, smileL: 0.3, smileR: 0.06, cheeks: 0.1, press: 0.34 },
     g: [0, -0.02],
     h: [-0.1, -0.045, 0.06],

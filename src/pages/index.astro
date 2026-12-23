@@ -25,6 +25,8 @@ const start = `(() => {
   root.classList.add('live');
   place();
   addEventListener('resize', place);
+  /* the 3D's code itself can't be fetched: the picture */
+  addEventListener('error', (e) => e.target.type == 'module' && root.classList.remove('live'), true);
 })()`;
 
 const websiteLd = {
@@ -52,21 +54,24 @@ const websiteLd = {
     <div class="side">
       <div class="words">
         <p class="him" aria-hidden="true">
-          <i style="--k:0">Looking</i> <i style="--k:1">for</i><br /><i style="--k:2">Aristotle?</i>
+          <i style="--k:0;--at:1.8">Looking</i> <i style="--k:1;--at:4.4">for</i><br />
+          <i style="--k:2;--at:2.1">Aristotle?</i>
         </p>
         <p class="answer" aria-hidden="true">
-          <i style="--k:0">You</i> <i style="--k:1">found</i><br />
-          <i style="--k:2">the</i> <i style="--k:3">other</i> <i style="--k:4">one.</i>
+          <i style="--k:0;--at:0.8">You</i> <i style="--k:1;--at:3">found</i><br />
+          <i style="--k:2;--at:0.7">the</i> <i style="--k:3;--at:2.7">other</i> <i style="--k:4;--at:4.9">one.</i>
         </p>
         <h1>
-          <i style="--k:0">I’m</i> <i style="--k:1">Aris.</i>
-          <span><i style="--k:2">Short</i> <i style="--k:3">for</i> <i style="--k:4">Aristotle.</i></span>
+          <i style="--k:0;--at:0.7">I’m</i> <i style="--k:1;--at:2.6">Aris.</i>
+          <span>
+            <i style="--k:2;--at:0.9">Short</i> <i style="--k:3;--at:2.3">for</i> <i style="--k:4;--at:4.3">Aristotle.</i>
+          </span>
         </h1>
       </div>
       <nav aria-label="Links">
-        <a href="mailto:mailaristotle@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/aristotlem">LinkedIn</a>
-        <a href="/blog">Writing</a>
+        <a href="/about" data-face="about">About</a>
+        <a href="/blog" data-face="write">Writing</a>
+        <a href="/work-wrapped" data-face="wrapped">Work Wrapped</a>
       </nav>
       <button class="sound" type="button">
         <svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"></path></svg>

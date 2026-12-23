@@ -5,6 +5,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Comment Moderation" description="Admin comment moderation dashboard">
+  <!-- The header sits on this -->
+  <div class="band"><div class="wrap pb-6"></div></div>
+
   <!-- Login Screen -->
   <div id="login-screen" class="min-h-[60vh] flex items-center justify-center px-4">
     <div class="w-full max-w-sm">
@@ -41,7 +44,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <h1 class="font-display text-2xl font-bold">Comments</h1>
         <span
           id="pending-badge"
-          class="hidden px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-white text-xs font-semibold"
+          class="hidden px-2 py-0.5 rounded-full bg-[var(--color-accent-solid)] text-white text-xs font-semibold"
         ></span>
       </div>
       <button

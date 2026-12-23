@@ -19,7 +19,7 @@ Done check: `/` on the preview link shows the finished page on desktop, tablet a
 
 Asked for on 2026-12-23: "Get this thing done and make it faster to load on website for anyone. And get the other pages done too. The about page, reading page and work grab page done. I already pushed an update for work grab page, you already have it, so you can update it. [...] And I don't think we need to have this image of [Aris] on every page, I don't know, but I give you the full permission".
 Goal: the homepage starts its film sooner on any connection and looks the same. About, Writing, Work Wrapped, Contact, a post's page and the not-found page get the homepage's look.
-Settled earlier the same day: Writing shows his face looking at the word; posts are a plain list with bigger titles and no tag buttons; the Projects page comes off, and its address goes to About; the two client quotes drawn big, without stars; his photo on About stays; dark mode keeps working.
+Settled earlier the same day: Writing shows his face looking at the word; posts are a plain list with bigger titles and no tag buttons; the Projects page comes off, and its address goes to About; the two client quotes drawn big under "What it’s like working with me", without stars (he saw it drawn); his photo on About stays; dark mode keeps working.
 Not doing: the words of the posts, of About and of Work Wrapped; the apps the Projects page linked to; new pages.
 Done check: every page in light and dark at phone, tablet and desktop sizes with nothing cut off or scrolling sideways; the Work Wrapped copy button, heart and cards, comments, share window and email copy work; `/projects` goes to About; the homepage's downloads and its time to the film are measured before and after.
 

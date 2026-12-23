@@ -83,6 +83,13 @@
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
+/* a button's ring sits outside it, so it takes the color of the page's text, not the button's */
+.press:focus-visible {
+  outline-color: var(--ink);
+}
+.dark main .press:not(.band *):focus-visible {
+  outline-color: var(--cream);
+}
 
 /* Remove outline-offset on inputs/textareas that already have border styling */
 input:focus-visible,
@@ -506,6 +513,12 @@ body {
   main > .band:first-child,
   main > article > .band {
     padding-top: 104px;
+  }
+
+  /* a page that is only a band fills the screen with it */
+  main:has(> .band:only-child) {
+    display: flex;
+    flex-direction: column;
   }
 
   .bar {

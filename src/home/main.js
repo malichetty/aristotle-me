@@ -2,7 +2,6 @@
 // He puts the sunglasses on, lifts them and winks. It plays once. Everything hangs on one number, time t.
 import * as T from 'three';
 import { opening } from './opening.js';
-import { unpack } from './unpack.js';
 import { makeHead, makeDraw, U, M, TURN, SHAVE, LOOSE } from './head.js';
 import { makePeel } from './peel.js';
 import { makeInside, SKINK } from './inside.js';
@@ -37,6 +36,24 @@ const HIM = '#ff4b1f',
   WK = 8.02;
 /* building the scene is heavy work. A gap between the parts lets a tap on a link through */
 const gap = () => new Promise((go) => setTimeout(go));
+/* one file of shapes: fetched here, so the page's preload counts, and unpacked in a worker */
+const load = async (url) => {
+  const w = new Worker(new URL('./unpack-worker.js', import.meta.url), { type: 'module' });
+  try {
+    const done = new Promise((go, fail) => {
+      w.onmessage = (e) => go(e.data);
+      w.onerror = w.onmessageerror = () => fail(new Error(`${url}: not unpacked`));
+    });
+    done.catch(() => {}); /* waited for below */
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    const packed = await res.arrayBuffer();
+    w.postMessage(packed, [packed]);
+    return await done;
+  } finally {
+    w.terminate();
+  }
+};
 let snd,
   lost = false;
 /* no 3D, or no longer: the finished picture */
@@ -57,7 +74,7 @@ async function start() {
   r.autoClear = true;
   r.debug.checkShaderErrors = false; /* asking for errors waits for every program */
   r.domElement.addEventListener('webglcontextlost', picture);
-  const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(unpack));
+  const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(load));
   files.catch(() => {}); /* waited for further down */
   let t = 0,
     wait = 1.2,

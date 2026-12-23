@@ -11,8 +11,13 @@ import endMid from '../home/stills/end-mid.webp';
 import endTall from '../home/stills/end-tall.webp';
 import endPhone from '../home/stills/end-phone.webp';
 import share from '../home/stills/share.jpg';
+import headURL from '../home/data/head.bin?url';
+import hairURL from '../home/data/hair.bin?url';
+import insideURL from '../home/data/inside.bin?url';
+import statueURL from '../home/data/statue.bin?url';
 
-/* Runs before the first paint: turns the 3D on, unless the visitor asked for less motion, and says where the statue stands. */
+/* Runs before the first paint: turns the 3D on, unless the visitor asked for less motion, and says where the statue stands.
+   It also asks for the 3D's shapes at once, behind the picture and the fonts, instead of after its code has run. */
 const start = `(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement, opening = ${opening}, place = () => {
@@ -25,8 +30,11 @@ const start = `(() => {
   root.classList.add('live');
   place();
   addEventListener('resize', place);
-  /* the 3D's code itself can't be fetched: the picture */
-  addEventListener('error', (e) => e.target.type == 'module' && root.classList.remove('live'), true);
+  if (window.WebGL2RenderingContext)
+    for (const href of ${JSON.stringify([headURL, hairURL, insideURL, statueURL])})
+      document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low', href }));
+  /* the 3D's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
+  addEventListener('error', (e) => e.target.type == 'module' && document.body?.contains(e.target) && root.classList.remove('live'), true);
 })()`;
 
 const websiteLd = {

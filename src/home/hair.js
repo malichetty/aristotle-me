@@ -23,7 +23,6 @@ export function makeHair({ env, G, P, HP, i16, u32, pos, n, M, U, loop }) {
     ky = HP('key'),
     rm = HP('rim'),
     tn = HP('tone'),
-    ly = HP('lay'),
     wd = HP('wd');
   const tx = new Float32Array(W * Hh * 4),
     ty = new Uint8Array(W * Hh * 4);
@@ -65,7 +64,7 @@ export function makeHair({ env, G, P, HP, i16, u32, pos, n, M, U, loop }) {
   const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < c; i++) {
     const a = i % SN;
-    at.set([a, ly[a] / 255, rn(), wd[a] / 255], i * 4);
+    at.set([a, 0, rn(), wd[a] / 255], i * 4);
     const k = i < SN ? 0 : sp;
     of.set([(rn() - 0.5) * k, (rn() - 0.5) * k, (rn() - 0.5) * k, tn[a] / 255], i * 4);
   }

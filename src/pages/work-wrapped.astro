@@ -1,0 +1,258 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { Check, Copy, Heart } from '@lucide/astro';
+import skill from '../wrapped/skill.txt?raw';
+import chefOverview from '../assets/images/wrapped/chef-overview.webp';
+import chefForm from '../assets/images/wrapped/chef-form.webp';
+import chefBins from '../assets/images/wrapped/chef-bins.webp';
+import chefQuote from '../assets/images/wrapped/chef-quote.webp';
+import receptionist from '../assets/images/wrapped/receptionist.webp';
+import eventOrganizer from '../assets/images/wrapped/event-organizer.webp';
+import teacher from '../assets/images/wrapped/teacher.webp';
+
+const steps = [
+  {
+    title: 'Paste it where you work',
+    text: 'ChatGPT, Claude or any AI you use. If your email, notes or GitHub are connected there, it can look through them for things you forgot.',
+  },
+  {
+    title: 'Share whatever you want',
+    text: 'Projects, something you built, people you helped, what annoyed you, who deserves credit. Type it or hit the mic, as messy as you like. The small stuff is what makes it yours.',
+  },
+  {
+    title: 'Get your cards and a post',
+    text: 'Post one card or all of them. Tell it what’s wrong and it fixes it. Nothing gets posted until you post it.',
+  },
+];
+
+// All of these people are invented
+const set = [
+  { image: chefForm, alt: 'I wrote the new menu on the insurance form, with a drawing of the form that says no fryer, no freezer' },
+  { image: chefBins, alt: 'I count the bins. I’m sad like that. 5 bins a week before, 1 bin a week now' },
+  { image: chefQuote, alt: 'I stopped shouting. I mean mostly. A trainee said: Chef, you haven’t shouted since August' },
+];
+const examples = [
+  { image: receptionist, job: 'Receptionist at a vet’s', alt: 'I moved the chairs one lunchtime. A vet asked: why is it quiet, is something wrong? Below it, two cats in covered carriers' },
+  { image: eventOrganizer, job: 'Event organizer', alt: 'In Spanish: we took the scholarship fair to three towns. A mother said: I didn’t know this was for us' },
+  { image: teacher, job: 'Teacher', alt: 'Our reading club met 44 times, with a chart of the sessions in each month' },
+];
+
+const secondary = 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]';
+const border = 'border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]';
+---
+
+<BaseLayout
+  title="Work Wrapped"
+  description="Your year at work, in a few pictures. Copy one skill into ChatGPT or Claude and get a set of cards and a LinkedIn post that sounds like you."
+  image="/og/work-wrapped.png"
+>
+  <section class="py-12 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-[1fr_360px] gap-12 md:gap-16 items-center">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
+          <span class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)]">Work Wrapped</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-5 text-balance">Your year at work, in a few pictures.</h1>
+        <p class:list={['text-lg leading-relaxed mb-8', secondary]}>
+          Tell ChatGPT or Claude about your year, the messy version. You get back a set of cards to share and a LinkedIn post that sounds like you.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" id="copy-skill" class="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-[var(--color-accent-solid)] text-white text-lg font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors cursor-pointer">
+            <Copy class="w-5 h-5 group-data-[copied]:hidden" />
+            <Check class="w-5 h-5 hidden group-data-[copied]:block" />
+            <span id="copy-label" aria-live="polite">Copy the skill</span>
+          </button>
+          <button type="button" id="like" hidden aria-pressed="false" class:list={['group inline-flex items-center justify-center gap-2 px-5 py-4 rounded-lg text-lg font-medium hover:border-[var(--color-accent)] transition-colors cursor-pointer [&[hidden]]:hidden', border]}>
+            <Heart class="w-5 h-5 transition-transform group-active:scale-125 group-aria-pressed:fill-[#e11d48] group-aria-pressed:text-[#e11d48]" />
+            <span id="like-label" aria-live="polite">Like it</span>
+          </button>
+        </div>
+        <p class:list={['mt-3 text-sm', secondary]}>Free, no sign-up. What you tell your AI never comes to this site.</p>
+      </div>
+
+      <figure class="max-w-sm w-full mx-auto">
+        <Image
+          src={chefOverview}
+          alt="Example card from a made-up chef: 11 dishes instead of 34, 19 days shut by a fire, 2 college kids taken on, 40 students at a talk, and what changed after the fire."
+          class="w-full h-auto rounded-xl shadow-xl"
+          widths={[360, 720, 1080]}
+          sizes="(min-width: 768px) 360px, 384px"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 section-alt">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display text-2xl font-bold mb-8">How it works</h2>
+      <ol class="grid md:grid-cols-3 gap-8">
+        {steps.map(({ title, text }, i) => (
+          <li>
+            <span class="font-display text-2xl font-bold text-[var(--color-accent)]" aria-hidden="true">{i + 1}</span>
+            <h3 class="font-display font-semibold mt-2 mb-1">{title}</h3>
+            <p class:list={['leading-relaxed', secondary]}>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display text-2xl font-bold mb-2">Your whole year first, then one card for each thing that mattered</h2>
+      <p class:list={['mb-8', secondary]}>The chef’s first card is at the top of this page. These are three of the others.</p>
+      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
+        {set.map(({ image, alt }) => (
+          <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
+            <Image src={image} alt={`Example card. ${alt}`} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 320px, 78vw" />
+          </figure>
+        ))}
+      </div>
+
+      <h2 class="font-display text-2xl font-bold mt-16 mb-2">It works for any job</h2>
+      <p class:list={['mb-8', secondary]}>And in your own language. Everyone on this page is made up.</p>
+      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
+        {examples.map(({ image, job, alt }) => (
+          <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
+            <Image src={image} alt={`Example card. ${alt}`} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 320px, 78vw" />
+            <figcaption class:list={['mt-3 text-sm', secondary]}>{job}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <details id="skill-details" class:list={['rounded-xl bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]', border]}>
+        <summary class="px-5 py-4 font-medium cursor-pointer">Read the skill first</summary>
+        <p id="copy-blocked" hidden class="px-5 pb-3 font-medium">Your browser blocked the copy. The skill is selected here, so copy it yourself.</p>
+        <pre id="skill-text" tabindex="0" class="max-h-96 overflow-auto whitespace-pre-wrap break-words px-5 pb-5 text-xs leading-relaxed font-mono">{skill}</pre>
+      </details>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const button = document.getElementById('copy-skill');
+    const label = document.getElementById('copy-label');
+    const text = document.getElementById('skill-text');
+    const details = document.getElementById('skill-details') as HTMLDetailsElement | null;
+    const blocked = document.getElementById('copy-blocked');
+    if (!button || !label || !text || !details || !blocked) return;
+
+    const send = (action: string) =>
+      fetch('/api/work-wrapped', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+        keepalive: true,
+      });
+
+    // Each browser counts once, so the totals are close to people, not clicks.
+    // A cookie, not localStorage: other open tabs can read a localStorage change late.
+    // On path=/ because the site changes pages without a reload, and the browser picks readable cookies by the first page.
+    const saved = (key: string) => document.cookie.split('; ').includes(`${key}=1`);
+    const mark = (key: string, seconds: number) => {
+      document.cookie = `${key}=1; path=/; max-age=${seconds}; samesite=lax`;
+    };
+    const save = (key: string) => mark(key, 60 * 60 * 24 * 365);
+    const forget = (key: string) => mark(key, 0);
+
+    // One at a time across every open tab, so two tabs pressed together still count once
+    const inTurn = <T,>(key: string, run: () => Promise<T>) =>
+      new Promise<T>((resolve, reject) => {
+        const go = () => run().then(resolve, reject);
+        if (navigator.locks) navigator.locks.request(key, go).catch(go);
+        else go();
+      });
+
+    // Resolves with the new totals, or nothing when this browser was already counted
+    const counted = new Set<string>();
+    const countOnce = (action: 'like' | 'copy') => {
+      const key = `work-wrapped-${action}`;
+      return inTurn(key, async () => {
+        if (counted.has(key) || saved(key)) return;
+        // Saved first: if this tab closes now, its request still arrives, so no other tab may send it again
+        save(key);
+        try {
+          const response = await send(action);
+          if (!response.ok) throw new Error(String(response.status));
+          counted.add(key);
+          return response.json().catch(() => undefined);
+        } catch (error) {
+          forget(key);
+          throw error;
+        }
+      });
+    };
+
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+      countOnce('copy').catch(() => {});
+      try {
+        await navigator.clipboard.writeText(text.textContent ?? '');
+        blocked.hidden = true;
+        button.dataset.copied = '';
+        label.textContent = 'Copied, paste it in any AI';
+      } catch {
+        details.open = true;
+        blocked.hidden = false;
+        getSelection()?.selectAllChildren(text);
+        blocked.scrollIntoView({ block: 'center' });
+        label.textContent = 'Selected below, copy it';
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        delete button.dataset.copied;
+        label.textContent = 'Copy the skill';
+      }, 4000);
+    });
+
+    const like = document.getElementById('like') as HTMLButtonElement | null;
+    const likeLabel = document.getElementById('like-label');
+    if (!like || !likeLabel) return;
+    let likes = 0;
+    let liked = saved('work-wrapped-like');
+    let sending = false;
+    const show = () => {
+      const total = likes.toLocaleString('en-US');
+      like.setAttribute('aria-pressed', String(liked));
+      like.setAttribute('aria-label', likes > 0 ? `Like Work Wrapped, ${total} so far` : 'Like it');
+      likeLabel.textContent = likes > 0 ? total : 'Like it';
+    };
+
+    // The heart appears only when the count can be saved
+    fetch('/api/work-wrapped')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((totals) => {
+        likes = totals.likes;
+        show();
+        like.hidden = false;
+      })
+      .catch(() => {});
+
+    // One-way: pressing a filled heart does nothing
+    like.addEventListener('click', async () => {
+      if (liked || sending) return;
+      sending = true;
+      try {
+        likes = (await countOnce('like'))?.likes ?? likes + 1;
+        liked = true;
+        show();
+      } catch {
+        likeLabel.textContent = 'Try again';
+        like.setAttribute('aria-label', 'Try again');
+      } finally {
+        sending = false;
+      }
+    });
+  });
+</script>

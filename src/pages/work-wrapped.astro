@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import '@fontsource-variable/caveat';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Heart, Linkedin } from '@lucide/astro';
 import skill from '../wrapped/skill.txt?raw';
 import arisOverview from '../assets/images/wrapped/aris-overview.webp';
@@ -22,11 +23,11 @@ const linkedinPost = '';
 
 const steps = [
   {
-    title: 'Paste it where you work',
-    text: 'ChatGPT, Claude or any AI you use. If your email, notes or GitHub are connected there, it can look through them for things you forgot.',
+    title: 'Paste the prompt',
+    text: 'ChatGPT, Claude, Codex, Claude Code or any AI you use. If your email, notes or GitHub are connected there, it can look through them for things you forgot.',
   },
   {
-    title: 'Share whatever you want',
+    title: 'Tell it about your year',
     text: 'Projects, something you built, people you helped, what annoyed you, who deserves credit. Type it or hit the mic, as messy as you like. The small stuff is what makes it yours.',
   },
   {
@@ -59,26 +60,23 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
 <BaseLayout
   title="Work Wrapped"
-  description="Your year at work, in a few pictures. Copy one skill into ChatGPT or Claude and get a set of cards and a LinkedIn post that sounds like you."
+  description="Your year at work, in a few pictures. Paste one prompt into your AI or coding agent and get a set of cards and a LinkedIn post that sounds like you."
   image="/og/work-wrapped.png"
 >
   <section class="py-12 sm:py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_400px] gap-10 md:gap-14 items-center">
       <div>
-        <div class="flex items-center gap-3 mb-4">
-          <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
-          <span class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)]">Work Wrapped</span>
-        </div>
-        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-5 text-balance">Your year at work, in a few pictures.</h1>
+        <p class="mb-5"><span class="inline-block -rotate-2 rounded-md px-3 py-2 bg-[var(--color-accent-solid)] text-white font-display text-xl sm:text-2xl leading-none font-bold">Work Wrapped 2026</span></p>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-5 text-balance">You did more this year than you remember.</h1>
         <p class:list={['text-lg leading-relaxed mb-8', secondary]}>
-          Tell ChatGPT or Claude about your year, the messy version. You get back a set of cards to share and a LinkedIn post that sounds like you.
+          Paste one prompt into your AI or coding agent and tell it about your year. You get your Work Wrapped: a set of cards to share and a LinkedIn post that sounds like you.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3">
-          <button type="button" id="copy-skill" class="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-[var(--color-accent-solid)] text-white text-lg font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors cursor-pointer">
+          <button type="button" id="copy-skill" data-copy class="group inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-[var(--color-accent-solid)] text-white text-lg font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors cursor-pointer">
             <Copy class="w-5 h-5 group-data-[copied]:hidden" />
             <Check class="w-5 h-5 hidden group-data-[copied]:block" />
-            <span id="copy-label" aria-live="polite">Copy the skill</span>
+            <span id="copy-label" data-copy-label aria-live="polite">Copy the prompt</span>
           </button>
           <button type="button" id="like" hidden aria-pressed="false" class:list={['group inline-flex items-center justify-center gap-2 px-5 py-4 rounded-lg text-lg font-medium hover:border-[var(--color-accent)] transition-colors cursor-pointer [&[hidden]]:hidden', border]}>
             <Heart class="w-5 h-5 transition-transform group-active:scale-125 group-aria-pressed:fill-[#e11d48] group-aria-pressed:text-[#e11d48]" />
@@ -90,6 +88,12 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
       <!-- One card at a time, like an Instagram post -->
       <div id="cards" role="group" aria-roledescription="carousel" aria-label="Aristotle Malichetty’s Work Wrapped, 5 cards" class="w-full max-w-[400px] mx-auto">
+        <p class="flex justify-center items-end gap-2 mb-2 pr-6">
+          <svg viewBox="0 0 48 44" class="w-11 h-10 translate-y-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M45 6C27 5 13 16 10 39M3 30l7 10 10-7" />
+          </svg>
+          <span class="-rotate-3 -translate-y-2 text-3xl leading-none font-bold" style="font-family: 'Caveat Variable', cursive">this one's mine</span>
+        </p>
         <div class="relative">
           <ul id="card-row" tabindex="0" aria-label="Cards" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl shadow-xl cursor-pointer select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mine.map(({ image, alt }) => (
@@ -140,7 +144,7 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
   <section class="py-16 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <h2 class="font-display text-2xl font-bold mb-2">Built for tech people. Works for everyone else too.</h2>
-      <p class:list={['mb-8', secondary]}>These people are made up. The skill drew the cards.</p>
+      <p class:list={['mb-8', secondary]}>These people are made up. The same prompt made their cards.</p>
       <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 sm:overflow-visible">
         {examples.map(({ image, job, alt }) => (
           <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
@@ -154,9 +158,18 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
   <section class="pb-16 sm:pb-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-10 text-center">
+        <h2 class="font-display text-3xl font-bold mb-2">Your turn.</h2>
+        <p class:list={['mb-6 text-lg', secondary]}>One prompt, and whatever you remember about your year.</p>
+        <button type="button" data-copy class="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-4 rounded-lg bg-[var(--color-accent-solid)] text-white text-lg font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors cursor-pointer">
+          <Copy class="w-5 h-5 group-data-[copied]:hidden" />
+          <Check class="w-5 h-5 hidden group-data-[copied]:block" />
+          <span data-copy-label aria-live="polite">Copy the prompt</span>
+        </button>
+      </div>
       <details id="skill-details" class:list={['rounded-xl bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]', border]}>
-        <summary class="px-5 py-4 font-medium cursor-pointer">Read the skill first</summary>
-        <p id="copy-blocked" hidden class="px-5 pb-3 font-medium">Your browser blocked the copy. The skill is selected here, so copy it yourself.</p>
+        <summary class="px-5 py-4 font-medium cursor-pointer">Read the whole prompt first</summary>
+        <p id="copy-blocked" hidden class="px-5 pb-3 font-medium">Your browser blocked the copy. The prompt is selected here, so copy it yourself.</p>
         <pre id="skill-text" tabindex="0" class="max-h-96 overflow-auto whitespace-pre-wrap break-words px-5 pb-5 text-xs leading-relaxed font-mono">{skill}</pre>
       </details>
     </div>
@@ -165,12 +178,11 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    const button = document.getElementById('copy-skill');
-    const label = document.getElementById('copy-label');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
     const text = document.getElementById('skill-text');
     const details = document.getElementById('skill-details') as HTMLDetailsElement | null;
     const blocked = document.getElementById('copy-blocked');
-    if (!button || !label || !text || !details || !blocked) return;
+    if (!buttons.length || !text || !details || !blocked) return;
 
     const send = (action: string) =>
       fetch('/api/work-wrapped', {
@@ -218,27 +230,30 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
       });
     };
 
-    let reset: number | undefined;
-    button.addEventListener('click', async () => {
-      countOnce('copy').catch(() => {});
-      try {
-        await navigator.clipboard.writeText(text.textContent ?? '');
-        blocked.hidden = true;
-        button.dataset.copied = '';
-        label.textContent = 'Copied, paste it in any AI';
-      } catch {
-        details.open = true;
-        blocked.hidden = false;
-        getSelection()?.selectAllChildren(text);
-        blocked.scrollIntoView({ block: 'center' });
-        label.textContent = 'Selected below, copy it';
-      }
-      clearTimeout(reset);
-      reset = window.setTimeout(() => {
-        delete button.dataset.copied;
-        label.textContent = 'Copy the skill';
-      }, 4000);
-    });
+    for (const button of buttons) {
+      const label = button.querySelector('[data-copy-label]')!;
+      let reset: number | undefined;
+      button.addEventListener('click', async () => {
+        countOnce('copy').catch(() => {});
+        try {
+          await navigator.clipboard.writeText(text.textContent ?? '');
+          blocked.hidden = true;
+          button.dataset.copied = '';
+          label.textContent = 'Copied. Paste it into your AI';
+        } catch {
+          details.open = true;
+          blocked.hidden = false;
+          getSelection()?.selectAllChildren(text);
+          blocked.scrollIntoView({ block: 'center' });
+          label.textContent = 'Selected below, copy it';
+        }
+        clearTimeout(reset);
+        reset = window.setTimeout(() => {
+          delete button.dataset.copied;
+          label.textContent = 'Copy the prompt';
+        }, 4000);
+      });
+    }
 
     const like = document.getElementById('like') as HTMLButtonElement | null;
     const likeLabel = document.getElementById('like-label');

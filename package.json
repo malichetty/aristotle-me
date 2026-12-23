@@ -15,6 +15,7 @@
     "@astrojs/rss": "^4.0.15",
     "@astrojs/sitemap": "^3.7.0",
     "@fontsource-variable/bricolage-grotesque": "^5.2.10",
+    "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@keystatic/astro": "^5.0.6",

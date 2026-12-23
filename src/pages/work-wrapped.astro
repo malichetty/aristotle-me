@@ -62,8 +62,8 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
   description="Your year at work, in a few pictures. Copy one skill into ChatGPT or Claude and get a set of cards and a LinkedIn post that sounds like you."
   image="/og/work-wrapped.png"
 >
-  <section class="py-12 sm:py-16 overflow-x-clip">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-8 md:gap-10 items-center">
+  <section class="py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_400px] gap-10 md:gap-14 items-center">
       <div>
         <div class="flex items-center gap-3 mb-4">
           <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
@@ -88,30 +88,35 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
         <p class:list={['mt-3 text-sm', secondary]}>Free, no sign-up. What you tell your AI never comes to this site.</p>
       </div>
 
-      <!-- On a wide screen the row of cards runs to the edge of the window -->
-      <div id="cards" role="group" aria-roledescription="carousel" aria-label="Aristotle Malichetty’s Work Wrapped, 5 cards" class="-mx-4 sm:mx-0 md:-ml-6 md:mr-[calc((min(100vw,64rem)-100vw)/2-1.5rem)]">
-        <ul id="card-row" tabindex="0" aria-label="Cards" class="flex gap-4 overflow-x-auto snap-x snap-mandatory py-6 px-[9%] md:pl-6 md:pr-[calc(100%-364px)] md:scroll-pl-6 md:[mask-image:linear-gradient(to_right,transparent,black_24px)] cursor-grab select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {mine.map(({ image, alt }) => (
-            <li class="shrink-0 w-full md:w-[340px] snap-center md:snap-start">
-              <Image src={image} alt={alt} draggable="false" class="w-full h-auto rounded-2xl shadow-lg" widths={[340, 680, 1080]} sizes="(min-width: 768px) 340px, 82vw" loading="eager" />
-            </li>
-          ))}
-        </ul>
-        <div class="flex items-center gap-3 px-4 sm:px-0 md:px-6 md:max-w-[388px]">
-          <p class="mr-auto">
-            <span class="block font-medium whitespace-nowrap">Aristotle Malichetty</span>
-            <a href={linkedinPost || 'https://linkedin.com/in/aristotlem'} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 whitespace-nowrap font-medium text-[#1e40af] dark:text-[var(--color-accent)] hover:underline">
-              <Linkedin class="w-4 h-4" />
-              {linkedinPost ? 'Read my post' : 'Find me on LinkedIn'}
-              <ArrowUpRight class="w-4 h-4" />
-            </a>
-          </p>
-          <span id="card-count" aria-live="polite" class:list={['text-sm tabular-nums whitespace-nowrap', secondary]}>1 of {mine.length}</span>
-          <div class="flex gap-2">
-            <button type="button" id="card-back" aria-label="Previous card" class:list={['w-11 h-11 inline-flex items-center justify-center rounded-full hover:border-[var(--color-accent)] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default', border]}><ArrowLeft class="w-5 h-5" /></button>
-            <button type="button" id="card-next" aria-label="Next card" class:list={['w-11 h-11 inline-flex items-center justify-center rounded-full hover:border-[var(--color-accent)] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default', border]}><ArrowRight class="w-5 h-5" /></button>
-          </div>
+      <!-- One card at a time, like an Instagram post -->
+      <div id="cards" role="group" aria-roledescription="carousel" aria-label="Aristotle Malichetty’s Work Wrapped, 5 cards" class="w-full max-w-[400px] mx-auto">
+        <div class="relative">
+          <ul id="card-row" tabindex="0" aria-label="Cards" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl shadow-xl cursor-pointer select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {mine.map(({ image, alt }) => (
+              <li class="shrink-0 w-full snap-center snap-always">
+                <Image src={image} alt={alt} draggable="false" class="w-full h-auto" widths={[400, 800, 1080]} sizes="(min-width: 432px) 400px, 92vw" loading="eager" />
+              </li>
+            ))}
+          </ul>
+          <button type="button" id="card-back" aria-label="Previous card" class="absolute top-1/2 -translate-y-1/2 -left-3 sm:-left-5 w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-full bg-white text-stone-900 border border-stone-200 shadow-md hover:bg-stone-100 transition cursor-pointer disabled:opacity-0 disabled:pointer-events-none"><ArrowLeft class="w-5 h-5" /></button>
+          <button type="button" id="card-next" aria-label="Next card" class="absolute top-1/2 -translate-y-1/2 -right-3 sm:-right-5 w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-full bg-white text-stone-900 border border-stone-200 shadow-md hover:bg-stone-100 transition cursor-pointer disabled:opacity-0 disabled:pointer-events-none"><ArrowRight class="w-5 h-5" /></button>
         </div>
+        <span id="card-count" aria-live="polite" class="sr-only">1 of {mine.length}</span>
+        <div id="card-dots" class="flex justify-center mt-3">
+          {mine.map((_, i) => (
+            <button type="button" aria-label={`Card ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} class="group p-2 cursor-pointer">
+              <span class="block w-2 h-2 rounded-full bg-stone-300 dark:bg-stone-600 group-hover:bg-stone-400 group-aria-[current=true]:bg-[var(--color-accent)] group-aria-[current=true]:scale-125 transition"></span>
+            </button>
+          ))}
+        </div>
+        <p class="mt-2 flex flex-wrap justify-center items-center gap-x-3">
+          <span class="font-medium whitespace-nowrap">Aristotle Malichetty</span>
+          <a href={linkedinPost || 'https://linkedin.com/in/aristotlem'} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 whitespace-nowrap font-medium text-[#1e40af] dark:text-[var(--color-accent)] hover:underline">
+            <Linkedin class="w-4 h-4" />
+            {linkedinPost ? 'Read my post' : 'Find me on LinkedIn'}
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -276,7 +281,7 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 </script>
 
 <script>
-  // The carousel: swipe, drag with a mouse, press the arrows, or click a card at the side
+  // The slideshow: swipe, drag with a mouse, press an arrow or a dot, or click the card for the next one
   document.addEventListener('astro:page-load', () => {
     const row = document.getElementById('card-row');
     const count = document.getElementById('card-count');
@@ -284,6 +289,7 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
     const next = document.getElementById('card-next') as HTMLButtonElement | null;
     if (!row || !count || !back || !next) return;
     const cards = [...row.children] as HTMLElement[];
+    const dots = [...document.querySelectorAll('#card-dots button')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const spot = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
     const nearest = () => cards.reduce((best, _, i) => (Math.abs(spot(i) - row.scrollLeft) < Math.abs(spot(best) - row.scrollLeft) ? i : best), 0);
@@ -294,10 +300,12 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
       if (count.textContent !== words) count.textContent = words;
       back.disabled = i === 0;
       next.disabled = i === cards.length - 1;
+      dots.forEach((dot, j) => (j === i ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
     };
     row.addEventListener('scroll', show, { passive: true });
     back.addEventListener('click', () => go(nearest() - 1));
     next.addEventListener('click', () => go(nearest() + 1));
+    dots.forEach((dot, j) => dot.addEventListener('click', () => go(j)));
     row.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
@@ -306,8 +314,14 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
     // Touch already swipes by itself, so this is only for a mouse
     let from: { x: number; left: number; card: number } | null = null;
+    let dragged = false;
+    row.addEventListener('click', () => {
+      if (!dragged) go(nearest() + 1);
+      dragged = false;
+    });
     row.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragged = false;
       from = { x: e.clientX, left: row.scrollLeft, card: nearest() };
       row.setPointerCapture(e.pointerId);
       row.style.scrollSnapType = 'none';
@@ -319,13 +333,13 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
     const drop = (e: PointerEvent) => {
       if (!from) return;
       const moved = e.clientX - from.x;
-      const pressed = cards.findIndex((c) => e.clientX >= c.getBoundingClientRect().left && e.clientX <= c.getBoundingClientRect().right);
       const near = nearest();
-      // A short flick still turns one card, and a plain click goes to the card under it
-      const target = Math.abs(moved) < 6 ? (pressed < 0 ? near : pressed) : near === from.card && Math.abs(moved) > 40 ? near - Math.sign(moved) : near;
+      dragged = Math.abs(moved) >= 6;
+      // A short flick still turns one card. A plain click is handled above
+      const target = near === from.card && Math.abs(moved) > 40 ? near - Math.sign(moved) : near;
       from = null;
       row.style.cursor = '';
-      go(target);
+      if (dragged) go(target);
       setTimeout(() => { if (!from) row.style.scrollSnapType = ''; }, calm.matches ? 0 : 500);
     };
     row.addEventListener('pointerup', drop);

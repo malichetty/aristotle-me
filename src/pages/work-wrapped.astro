@@ -22,18 +22,18 @@ import teacher from '../assets/images/wrapped/example-teacher.webp';
 const linkedinPost = '';
 
 const steps = [
-  {
-    title: 'Paste the prompt',
-    text: 'ChatGPT, Claude, Codex, Claude Code or any AI you use. If your email, notes or GitHub are connected there, it can look through them for things you forgot.',
-  },
-  {
-    title: 'Tell it about your year',
-    text: 'Projects, something you built, people you helped, what annoyed you, who deserves credit. Type it or hit the mic, as messy as you like. The small stuff is what makes it yours.',
-  },
-  {
-    title: 'Get your cards and a post',
-    text: 'Post one card or all of them. Tell it what’s wrong and it fixes it. Nothing gets posted until you post it.',
-  },
+  { title: 'Paste the prompt and hit send', text: 'ChatGPT, Claude, Codex, Claude Code or any AI you use.' },
+  { title: 'It asks about your year', text: 'Send your LinkedIn and what you worked on. Type it or hit the mic, messy is fine.' },
+  { title: 'Give it more than feels necessary', text: 'A rough draft, old posts, real examples. Connect your email, notes or GitHub and it finds what you forgot.' },
+  { title: 'Tell it what sounds off', text: 'Say “too long” or “I’d never say that” and it fixes it. Nothing gets posted until you post it.' },
+];
+
+// What Aris gave the AI for the cards at the top
+const gaveMine = [
+  'a rough draft of my post',
+  'my work and the clients we onboarded',
+  'my GitHub and the projects I coded',
+  'notes on what didn’t sound like me',
 ];
 
 // Aris's own cards, in the order they were posted
@@ -128,16 +128,32 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
   <section class="py-16 sm:py-20 section-alt">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="font-display text-2xl font-bold mb-8">How it works</h2>
-      <ol class="grid md:grid-cols-3 gap-8">
-        {steps.map(({ title, text }, i) => (
-          <li>
-            <span class="font-display text-2xl font-bold text-[var(--color-accent)]" aria-hidden="true">{i + 1}</span>
-            <h3 class="font-display font-semibold mt-2 mb-1">{title}</h3>
-            <p class:list={['leading-relaxed', secondary]}>{text}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_400px] gap-12 md:gap-14 items-center">
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-8">How it works</h2>
+        <ol class="space-y-6">
+          {steps.map(({ title, text }, i) => (
+            <li class="flex gap-5">
+              <span class="font-display text-2xl leading-7 font-bold w-5 shrink-0 text-[var(--color-accent)]" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="font-display text-lg leading-7 font-semibold">{title}</h3>
+                <p class:list={['leading-relaxed', secondary]}>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        </div>
+        <!-- Paper stays light in dark mode, like the cards -->
+        <div class="rotate-1 rounded-md bg-[#f4f1e8] text-[#17153b] shadow-lg px-7 py-7 text-[1.65rem] leading-tight font-semibold" style="font-family: 'Caveat Variable', cursive">
+          <h3 class="text-4xl leading-none font-bold mb-4" style="font-family: inherit">What I gave mine</h3>
+          <ul class="space-y-2.5">
+            {gaveMine.map((item) => (
+              <li class="flex gap-3"><Check class="w-5 h-5 mt-1.5 shrink-0 text-[#2b3ff0]" aria-hidden="true" />{item}</li>
+            ))}
+          </ul>
+          <p class="mt-5 font-bold text-[#2b3ff0]">The more you give it, the more it sounds like you.</p>
+        </div>
+      </div>
     </div>
   </section>
 

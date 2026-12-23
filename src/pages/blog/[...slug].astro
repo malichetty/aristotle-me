@@ -164,7 +164,7 @@ const breadcrumbLd = {
             <nav
               id="toc-card"
               aria-label="Table of contents"
-              class="w-[232px] 2xl:w-[300px] max-h-[calc(100vh-7rem)] overflow-y-auto pb-4 pr-4"
+              class="w-[240px] 2xl:w-[308px] -ml-2 max-h-[calc(100vh-7rem)] overflow-y-auto pb-4 pl-2 pr-4"
             >
               <p class="pl-[15px] mb-2.5 font-display text-lg font-bold">
                 Contents
@@ -244,7 +244,7 @@ const breadcrumbLd = {
     <!-- Modal card -->
     <div
       id="share-card"
-      class="relative w-full max-w-md mx-4 bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] dark:border-2 dark:border-[var(--cream)] p-6 scale-95 transition-transform duration-200"
+      class="relative w-full max-w-md max-h-[100dvh] overflow-y-auto mx-4 bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] dark:border-2 dark:border-[var(--cream)] p-6 scale-95 transition-transform duration-200"
     >
       <!-- Header -->
       <div class="flex items-center justify-between mb-5">
@@ -255,8 +255,8 @@ const breadcrumbLd = {
         </button>
       </div>
 
-      <!-- Post preview card -->
-      <div class="mb-6">
+      <!-- Post preview card, left out where the screen is too short for it (a phone on its side) -->
+      <div class="mb-6 [@media(max-height:500px)]:hidden">
         <img src={ogImage} alt={post.data.title} width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low" class="w-full object-cover" />
       </div>
 
@@ -510,7 +510,7 @@ const breadcrumbLd = {
       // Where the keyboard goes back to
       let opener: HTMLElement | null = null;
 
-      function openModal() {
+      function openModal(e: Event) {
         modal!.classList.remove('pointer-events-none', 'opacity-0');
         modal!.classList.add('opacity-100');
         modal!.setAttribute('aria-hidden', 'false');
@@ -518,7 +518,7 @@ const breadcrumbLd = {
         card!.classList.remove('scale-95');
         card!.classList.add('scale-100');
         document.body.style.overflow = 'hidden';
-        opener = document.activeElement as HTMLElement | null;
+        opener = e.currentTarget as HTMLElement;
         copyBtn?.focus();
       }
 
@@ -543,12 +543,14 @@ const breadcrumbLd = {
         }
       });
 
+      let copied: ReturnType<typeof setTimeout>;
       copyBtn?.addEventListener('click', async () => {
         await navigator.clipboard.writeText(window.location.href);
         const label = copyBtn.querySelector('span');
         if (label) {
           label.textContent = 'Copied';
-          setTimeout(() => (label.textContent = 'Copy link'), 2000);
+          clearTimeout(copied);
+          copied = setTimeout(() => (label.textContent = 'Copy link'), 2000);
         }
       });
     }

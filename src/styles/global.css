@@ -445,8 +445,10 @@ body {
   transition: color 0.15s ease;
 }
 
-.like-btn:hover {
-  color: var(--color-accent);
+@media (hover: hover) {
+  .like-btn:hover .like-icon {
+    transform: scale(1.2);
+  }
 }
 
 .like-btn.liked {
@@ -658,8 +660,10 @@ body {
       transform: translate(-2px, -2px);
       --deep: 1.4;
     }
-    :is(.dark, html) main .press:not(.band *):hover {
+    :is(.dark, html) main .press:not(.band *):hover:not(:active) {
       transform: none;
+    }
+    :is(.dark, html) main .press:not(.band *, :disabled, [aria-disabled='true']):hover {
       background: var(--sky);
       color: var(--ink);
     }
@@ -679,7 +683,7 @@ body {
   .press:is(:disabled, [aria-disabled='true']) {
     --deep: 0;
     transform: none;
-    opacity: 0.45;
+    opacity: 0.6;
     cursor: not-allowed;
   }
 

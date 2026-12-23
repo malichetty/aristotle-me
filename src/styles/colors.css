@@ -1,0 +1,7 @@
+/* The site's colors. The homepage (src/home/base.css) and every other page (global.css) both read these */
+:root {
+  --ink: #190704;
+  --cream: #fff3e4;
+  --wall: #ff4b1f;
+  --sky: #a8c6ff;
+}

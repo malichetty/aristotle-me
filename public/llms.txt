@@ -12,8 +12,8 @@ He uses Claude Code and Cursor daily to ship software.
 
 ## Pages
 - [About](https://aristotle.me/about): Bio, skills, clients, current projects, and tech stack.
-- [Blog](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
-- [Projects](https://aristotle.me/projects): Open-source tools, APIs, and apps Aris has built.
+- [Writing](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
+- [Work Wrapped](https://aristotle.me/work-wrapped): One prompt that turns your year at work into a set of cards and a LinkedIn post.
 - [Contact](https://aristotle.me/contact): How to reach Aris.
 
 ## Optional

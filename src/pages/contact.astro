@@ -2,33 +2,28 @@
 export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { Mail, Linkedin, Github, ArrowUpRight } from '@lucide/astro';
 
 const contacts = [
   {
-    icon: Mail,
     label: 'Email',
     value: 'mailaristotle@gmail.com',
-    href: '#copy-email',
+    href: 'mailto:mailaristotle@gmail.com',
     copyEmail: 'mailaristotle@gmail.com',
     description: 'The fastest way to talk about working together.',
   },
   {
-    icon: Linkedin,
     label: 'LinkedIn',
     value: 'linkedin.com/in/aristotlem',
     href: 'https://linkedin.com/in/aristotlem',
     description: 'Connect with me professionally. I post about analytics and building in public.',
   },
   {
-    icon: null,
     label: 'X / Twitter',
     value: '@aristotle_me',
     href: 'https://x.com/aristotle_me',
     description: 'Where I share quick thoughts, project updates, and AI experiments.',
   },
   {
-    icon: Github,
     label: 'GitHub',
     value: 'github.com/aristotle-malichetty',
     href: 'https://github.com/aristotle-malichetty',
@@ -42,44 +37,28 @@ const contacts = [
   description="Get in touch — email, LinkedIn, Twitter, or GitHub."
   image="/og/contact.png"
 >
-  <section class="py-16 sm:py-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="stagger">
-        <div class="mb-12">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
-            <span class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)]">Contact</span>
-          </div>
-          <h1 class="font-display text-4xl font-bold mb-4">Get in touch</h1>
-          <p class="text-lg text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">
-            Have a question, project idea, or just want to say hi? Pick your preferred channel.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-          {contacts.map(({ icon: Icon, label, value, href, description, copyEmail }) => (
-            <a
-              href={href}
-              target={copyEmail ? undefined : '_blank'}
-              rel={copyEmail ? undefined : 'noopener noreferrer'}
-              data-copy-email={copyEmail || undefined}
-              class="group p-5 sm:p-6 rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)] hover:border-[var(--color-accent)]/40 hover:shadow-[0_4px_20px_rgba(59,130,246,0.06)] dark:hover:shadow-[0_4px_20px_rgba(59,130,246,0.08)] transition-all duration-300"
-            >
-              <div class="flex items-start justify-between mb-4">
-                <div class="w-10 h-10 rounded-lg bg-[var(--color-accent)]/10 flex items-center justify-center">
-                  {Icon ? <Icon class="w-5 h-5 text-[var(--color-accent)]" /> : <svg class="w-5 h-5 text-[var(--color-accent)]" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>}
-                </div>
-                <ArrowUpRight class="w-4 h-4 text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </div>
-              <h2 class="font-display font-semibold mb-1 text-base">{label}</h2>
-              <p class="text-sm text-[var(--color-accent)] mb-2 font-medium">{value}</p>
-              <p class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] leading-relaxed">
-                {description}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
+  <section class="band">
+    <div class="wrap pt-10 sm:pt-20 pb-12 sm:pb-14">
+      <h1 class="big text-[clamp(56px,10.3vw,150px)]!">Get in touch</h1>
+      <p class="mt-6 text-lg sm:text-xl max-w-xl">Have a question, project idea, or just want to say hi? Pick your preferred channel.</p>
     </div>
+  </section>
+
+  <section class="wrap py-4 sm:py-6">
+    {contacts.map(({ label, value, href, description, copyEmail }) => (
+      <a
+        href={href}
+        target={copyEmail ? undefined : '_blank'}
+        rel={copyEmail ? undefined : 'noopener noreferrer'}
+        data-copy-email={copyEmail}
+        class="row"
+      >
+        <h2>{label}</h2>
+        <div>
+          <p class="row-title wrap-anywhere" data-copy-label>{value}</p>
+          <p class="mt-2 text-lg max-w-[640px]">{description}</p>
+        </div>
+      </a>
+    ))}
   </section>
 </BaseLayout>

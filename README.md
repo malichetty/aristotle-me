@@ -69,7 +69,7 @@ Dev server runs at `localhost:4321`. Keystatic admin UI is at `localhost:4321/ke
 
 ```
 src/
-├── components/     # Astro components (Header, Footer, cards, etc.)
+├── components/     # Astro components (Header, Footer, comments, etc.)
 ├── home/           # The 3D homepage: scene, data, still pictures
 ├── content/        # Markdoc content managed by Keystatic
 │   ├── blog/       # Blog posts (.mdoc)
@@ -78,8 +78,8 @@ src/
 ├── pages/          # File-based routing
 │   ├── admin/      # Admin dashboard (comment moderation)
 │   ├── api/        # API routes (comments, likes, admin)
-│   ├── blog/       # Blog listing + individual posts
-│   └── projects/   # Projects listing
+│   ├── blog/       # Writing: the list + individual posts
+│   └── og/         # Share pictures
 ├── styles/         # Global CSS + Tailwind
 └── utils/          # Helpers (comments)
 ```
@@ -89,7 +89,7 @@ src/
 Content is managed via Keystatic at `/keystatic` in dev mode. Blog posts and projects are stored as `.mdoc` (Markdoc) files in `src/content/`.
 
 - **Blog posts** have: title, description, date, tags, draft flag, featured flag
-- **Projects** have: title, description, URLs, tags, status (live/building/idea), sort order
+- **Projects** have: title, description, URLs, tags, status (live/building/idea), sort order. No page shows them right now
 
 ## Comment System
 

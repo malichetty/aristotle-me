@@ -12,8 +12,16 @@ Sound, asked for on 2026-12-23: "can we have the sound on by default? And they c
 Letters, asked for on 2026-12-23: no shadow effect ("it makes it hard to read"), but solid 3D letters like the pink paper page he liked. On the red not a true white, so cream; on the blue black. The buttons are blocks in the same style.
 Links, asked for on 2026-12-23: "instead of email and LinkedIn, we should have about, writing and whatever we want to have. Another one. Because about should have the email and LinkedIn." The third one is Work Wrapped, the builder's pick.
 Credits, asked for on 2026-12-23: as small as it can be. The license needs it where visitors can reach it, so it stays as a tiny link to `/credits`.
-Not doing: any change to the face, hair, shirt or motion; the other pages; Cloudflare settings.
-Done check: `/` on the preview link shows the finished page on desktop, tablet and phone sizes; motion off, no JavaScript and a lost graphics card show the still picture; About, Writing and Work Wrapped work with their faces; the two quotes, the email address and LinkedIn are on About; Blog, Projects, Contact and the other pages are unchanged apart from the PDF project; no test switches in the shipped code.
+Not doing: any change to the face, hair, shirt or motion; the words of his posts; Cloudflare settings.
+Done check: `/` on the preview link shows the finished page on desktop, tablet and phone sizes; motion off, no JavaScript and a lost graphics card show the still picture; About, Writing and Work Wrapped work with their faces; the two quotes, the email address and LinkedIn are on About; the other pages carry the look (below); no test switches in the shipped code.
+
+## The other pages, and faster loading
+
+Asked for on 2026-12-23: "Get this thing done and make it faster to load on website for anyone. And get the other pages done too. The about page, reading page and work grab page done. I already pushed an update for work grab page, you already have it, so you can update it. [...] And I don't think we need to have this image of [Aris] on every page, I don't know, but I give you the full permission".
+Goal: the homepage starts its film sooner on any connection and looks the same. About, Writing, Work Wrapped, Contact, a post's page and the not-found page get the homepage's look.
+Settled earlier the same day: Writing shows his face looking at the word; posts are a plain list with bigger titles and no tag buttons; the Projects page comes off, and its address goes to About; the two client quotes drawn big, without stars; his photo on About stays; dark mode keeps working.
+Not doing: the words of the posts, of About and of Work Wrapped; the apps the Projects page linked to; new pages.
+Done check: every page in light and dark at phone, tablet and desktop sizes with nothing cut off or scrolling sideways; the Work Wrapped copy button, heart and cards, comments, share window and email copy work; `/projects` goes to About; the homepage's downloads and its time to the film are measured before and after.
 
 ## Earlier in the same PR
 

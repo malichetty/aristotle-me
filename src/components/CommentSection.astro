@@ -10,7 +10,7 @@ const { slug, turnstileSiteKey } = Astro.props;
 <section id="comments" class="mt-12 pt-8 border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
   <!-- Header -->
   <div class="flex items-center gap-3 mb-8">
-    <h2 class="font-display text-xl font-bold tracking-tight">Discussion</h2>
+    <h2 class="row-title">Discussion</h2>
     <span
       id="comment-count"
       class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]"
@@ -70,7 +70,7 @@ const { slug, turnstileSiteKey } = Astro.props;
     <!-- Submit button -->
     <button
       type="submit"
-      class="comment-submit-btn px-5 py-2.5 rounded-lg bg-[var(--color-accent-solid)] text-white text-sm font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      class="comment-submit-btn press"
     >
       Post Comment
     </button>
@@ -272,7 +272,7 @@ const { slug, turnstileSiteKey } = Astro.props;
           ></textarea>
           <div class="reply-turnstile mb-2"></div>
           <div class="flex items-center gap-2">
-            <button type="button" class="reply-submit px-4 py-2 rounded-lg bg-[var(--color-accent-solid)] text-white text-xs font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reply</button>
+            <button type="button" class="reply-submit press">Reply</button>
             <p class="reply-error hidden text-xs text-[var(--color-error)]"></p>
             <p class="reply-success hidden text-xs text-[var(--color-success)]">Reply submitted, awaiting moderation.</p>
           </div>

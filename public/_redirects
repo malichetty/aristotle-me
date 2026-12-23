@@ -2,3 +2,5 @@
 /wrapped/ /work-wrapped 301
 /workwrapped /work-wrapped 301
 /workwrapped/ /work-wrapped 301
+/projects /about 302
+/projects/ /about 302

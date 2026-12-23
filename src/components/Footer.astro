@@ -1,87 +1,109 @@
 ---
-import { Github, Linkedin, Mail } from '@lucide/astro';
-
 const year = new Date().getFullYear();
 
-const socialLinks = [
-  { href: 'https://github.com/aristotle-malichetty', label: 'GitHub', icon: Github },
-  { href: 'https://linkedin.com/in/aristotlem', label: 'LinkedIn', icon: Linkedin },
-  { href: 'https://x.com/aristotle_me', label: 'X', icon: null },
-  { href: 'mailto:mailaristotle@gmail.com', label: 'Email', icon: Mail },
+const links = [
+  { href: 'mailto:mailaristotle@gmail.com', label: 'Email' },
+  { href: 'https://linkedin.com/in/aristotlem', label: 'LinkedIn' },
+  { href: 'https://github.com/aristotle-malichetty', label: 'GitHub' },
+  { href: 'https://x.com/aristotle_me', label: 'X' },
 ];
 ---
 
-<footer class="border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] mt-20">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
       <div>
-        <a href="/" class="font-display text-lg font-bold tracking-tight hover:text-[var(--color-accent)] transition-colors">
-          aristotle<span class="text-[var(--color-accent)]">.</span>me
-        </a>
-        <p class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] mt-1">
-          Analytics, products, and AI.
-        </p>
+        <a href="/" class="name">aristotle.me</a>
+        <p>Analytics, products, and AI.</p>
       </div>
-      <div class="flex items-center gap-4">
-        {socialLinks.map(({ href, label, icon: Icon }) => (
-          <a
-            href={href}
-            target={href.startsWith('mailto') ? undefined : '_blank'}
-            rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-            aria-label={label}
-            data-copy-email={href.startsWith('mailto') ? href.replace('mailto:', '') : undefined}
-            class="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-all duration-200 relative"
-          >
-            {Icon ? <Icon class="w-[18px] h-[18px]" /> : <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>}
-          </a>
-        ))}
-      </div>
+      <ul>
+        {links.map(({ href, label }) => {
+          const mail = href.startsWith('mailto:');
+          return (
+            <li>
+              <a
+                href={href}
+                target={mail ? undefined : '_blank'}
+                rel={mail ? undefined : 'noopener noreferrer'}
+                data-copy-email={mail ? href.replace('mailto:', '') : undefined}
+              >{label}</a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
-    <div class="mt-8 pt-6 border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
-      <p class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">
-        &copy; {year} Aristotle Malichetty. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] underline underline-offset-2 decoration-1 hover:decoration-2 transition-colors">Astro</a> using Claude Code.
-      </p>
-    </div>
+    <p class="small">
+      &copy; {year} Aristotle Malichetty. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> using Claude Code.
+    </p>
   </div>
 </footer>
 
+<style>
+  .foot {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 56px 0 32px;
+  }
+  :global(.dark) .foot {
+    border-top: 2px solid var(--cream);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 28px 48px;
+  }
+  .name {
+    font: 800 clamp(36px, 5vw, 64px) / 0.96 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .top p {
+    margin-top: 10px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+  }
+  li a {
+    position: relative;
+    display: block;
+    padding: 10px 0;
+    font-weight: 700;
+  }
+  li a:hover,
+  .small a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  .small {
+    margin-top: 40px;
+    font-size: 13px;
+  }
+</style>
+
 <script>
-  document.querySelectorAll('[data-copy-email]').forEach(el => {
-    el.addEventListener('click', async (e) => {
-      e.preventDefault();
-      const email = el.getAttribute('data-copy-email');
-      if (!email) return;
-
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        return;
-      }
-
-      // Contact page card — swap the email text
-      const valueP = el.querySelector('p');
-      if (valueP && valueP.textContent?.includes('@')) {
-        const original = valueP.textContent;
-        const originalColor = valueP.style.color;
-        valueP.textContent = 'Email copied!';
-        valueP.style.color = 'var(--color-success)';
-        setTimeout(() => {
-          valueP.textContent = original;
-          valueP.style.color = originalColor;
-        }, 2000);
-        return;
-      }
-
-      // Footer icon — show tooltip
-      const existing = el.querySelector('.copy-tooltip');
-      if (existing) existing.remove();
-
-      const tooltip = document.createElement('span');
-      tooltip.textContent = 'Copied!';
-      tooltip.className = 'copy-tooltip';
-      tooltip.style.cssText = 'position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:0.65rem;background:var(--color-accent);color:white;padding:2px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;margin-bottom:4px;';
-      el.appendChild(tooltip);
-      setTimeout(() => tooltip.remove(), 2000);
-    });
+  // Pressing an email address copies it. Listening on the document keeps it working after a page change without a reload
+  document.addEventListener('click', async (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-copy-email]');
+    if (!el || !navigator.clipboard) return;
+    e.preventDefault();
+    // the Contact page shows the address itself, the footer only the word Email
+    const label = el.querySelector<HTMLElement>('[data-copy-label]') ?? el;
+    if (label.dataset.was) return;
+    try {
+      await navigator.clipboard.writeText(el.dataset.copyEmail!);
+    } catch {
+      location.href = `mailto:${el.dataset.copyEmail}`;
+      return;
+    }
+    label.dataset.was = label.textContent ?? '';
+    label.textContent = 'Copied';
+    setTimeout(() => {
+      label.textContent = label.dataset.was!;
+      delete label.dataset.was;
+    }, 2000);
   });
 </script>

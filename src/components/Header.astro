@@ -1,98 +1,28 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { Menu, X } from '@lucide/astro';
 
-const navLinks = [
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
+interface Props {
+  band?: 'sky' | 'red';
+}
+const { band = 'sky' } = Astro.props;
+
+const links = [
   { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Writing' },
+  { href: '/work-wrapped', label: 'Work Wrapped' },
   { href: '/contact', label: 'Contact' },
 ];
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-surface-light)]/80 dark:bg-[var(--color-surface-dark)]/80 backdrop-blur-md">
-  <nav aria-label="Main" class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="font-display text-xl font-bold tracking-tight hover:text-[var(--color-accent)] transition-colors">
-      aristotle<span class="text-[var(--color-accent)]">.</span>me
-    </a>
-
-    <!-- Desktop nav -->
-    <div class="hidden md:flex items-center gap-1">
-      {navLinks.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={[
-            'relative px-3 py-2 text-sm font-medium transition-colors',
-            currentPath.startsWith(href)
-              ? 'text-[var(--color-text-primary-light)] dark:text-[var(--color-text-primary-dark)]'
-              : 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-text-primary-light)] dark:hover:text-[var(--color-text-primary-dark)]',
-          ]}
-        >
-          {label}
-          {currentPath.startsWith(href) && (
-            <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--color-accent)] rounded-full"></span>
-          )}
-        </a>
-      ))}
-      <div class="ml-3 pl-3 border-l border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
-        <ThemeToggle />
-      </div>
-    </div>
-
-    <!-- Mobile controls -->
-    <div class="flex md:hidden items-center gap-2">
-      <ThemeToggle />
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="flex items-center justify-center w-11 h-11 rounded-lg border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)] cursor-pointer"
-      >
-        <Menu id="menu-open-icon" class="w-[18px] h-[18px]" />
-        <X id="menu-close-icon" class="w-[18px] h-[18px] hidden" />
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)]">
-    <div class="px-4 py-3 space-y-1">
-      {navLinks.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={[
-            'block px-3 py-2 text-sm font-medium rounded-lg transition-colors',
-            currentPath.startsWith(href)
-              ? 'text-[var(--color-accent-hover)] bg-[var(--color-accent)]/10'
-              : 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-text-primary-light)] dark:hover:text-[var(--color-text-primary-dark)] hover:bg-[var(--color-card-light)] dark:hover:bg-[var(--color-card-dark)]',
-          ]}
-        >
-          {label}
-        </a>
-      ))}
-    </div>
+<header class:list={['bar', { red: band === 'red' }]}>
+  <div class="wrap">
+    <a href="/" class="name">aristotle.me</a>
+    <nav aria-label="Main" class="links">
+      {links.map(({ href, label }) => <a href={href} class="press" aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <ThemeToggle />
   </div>
 </header>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const openIcon = document.getElementById('menu-open-icon');
-    const closeIcon = document.getElementById('menu-close-icon');
-    if (!btn || !menu || !openIcon || !closeIcon) return;
-
-    btn.addEventListener('click', () => {
-      const isOpen = !menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
-      openIcon.classList.toggle('hidden');
-      closeIcon.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isOpen));
-    });
-  });
-</script>

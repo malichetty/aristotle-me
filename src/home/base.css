@@ -1,3 +1,4 @@
+@import '../styles/colors.css';
 @font-face {
   font-family: Bricolage;
   src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
@@ -13,10 +14,6 @@
 }
 
 :root {
-  --ink: #190704;
-  --cream: #fff3e4;
-  --wall: #ff4b1f;
-  --sky: #a8c6ff;
   /* where the cursor is, -1 to 1. The headline leans with it (set in main.js) */
   --mx: 0;
   --my: 0;

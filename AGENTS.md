@@ -31,13 +31,15 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
-- `src/pages/about.astro` — bio, skills, clients and their quotes, current work, tech stack
+- `src/pages/about.astro` — bio, email and LinkedIn, skills, clients and their quotes, current work, tech stack
+- `src/pages/blog/index.astro` — "Writing": his face looking at the word, then the posts as a plain list
+- `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/pages/contact.astro` — contact channels
-- `src/components/ProjectCard.astro` — project card with status dot (green=live, amber=building)
-- `src/components/BlogCard.astro` — blog post card
+- `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
+- `src/styles/colors.css` — the four colors every page uses, the homepage included
 - `src/content.config.ts` — Astro content collection schemas
 - `keystatic.config.ts` — Keystatic CMS schema
-- `src/styles/global.css` — design tokens as CSS variables, dark/light theme
+- `src/styles/global.css` — the look of every page but the homepage: tokens, dark mode, bands, letters, buttons
 
 ## Homepage
 
@@ -53,17 +55,20 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 ## Content
 
 - Blog posts: `src/content/blog/*.mdoc`
-- Projects: `src/content/projects/*.mdoc`
+- Projects: `src/content/projects/*.mdoc`. No page shows them: Aris took the Projects page off on 2026-12-23, and `/projects` goes to About (`public/_redirects`)
 - Draft posts have `draft: true` — filtered out of listings in code, but kept in repo for CMS access
 
 ## Design Conventions
 
-- CSS variables for theming (`--color-accent`, `--color-text-primary-light`, etc.) defined in `global.css`
-- Dark mode supported via `dark:` Tailwind variants
-- Font: Bricolage Grotesque (display/headings), DM Sans (body), JetBrains Mono (code)
-- Accent color is blue (`--color-accent`)
-- Cards use `rounded-xl` borders with elevated background
-- Section labels: small uppercase tracking-wide accent-colored text above headings
+The other pages follow the homepage. The pieces are in `global.css`:
+
+- `.band` is a flat block of blue or (`.band.red`) red. Each page opens with one, and the header sits on it. Cream letters on red, ink on blue; small text is ink on both, because cream on the red is too faint
+- `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
+- `.press` is a black block with a side that pushes in. `.light` is the cream one, `.large` the bigger one
+- Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
+- Dark mode turns the page to ink and keeps the bands' colors
+- Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
+- The 3D head is on the homepage and, as a picture, at the top of Writing. Nowhere else
 - Icons from `@lucide/astro`
 
 ## Voice & Copy Style

@@ -348,6 +348,16 @@ nav a:active,
     gap: 7px;
   }
 }
+/* the smallest phones held sideways: the links stop before his face */
+@media (max-height: 480px) and (min-aspect-ratio: 120/100) and (max-width: 639px) {
+  nav {
+    gap: 8px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 9px 9px 10px;
+  }
+}
 /* a tablet held sideways: his glasses come closer to the words */
 @media (min-aspect-ratio: 120/100) and (max-aspect-ratio: 145/100) {
   .words {

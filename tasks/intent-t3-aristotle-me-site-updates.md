@@ -23,6 +23,14 @@ Settled earlier the same day: Writing shows his face looking at the word; posts 
 Not doing: the words of the posts, of About and of Work Wrapped; the apps the Projects page linked to; new pages.
 Done check: every page in light and dark at phone, tablet and desktop sizes with nothing cut off or scrolling sideways; the Work Wrapped copy button, heart and cards, comments, share window and email copy work; `/projects` goes to About; the homepage's downloads and its time to the film are measured before and after.
 
+## Colors and components
+
+Asked for on 2026-12-23, with a picture of black text on Work Wrapped's orange: "is very hard to read. I think you really need to look into our design system and have a better colours for everything." And with a picture of the card arrows: "look into every fucking thing, every fucking components, colors, text colour, everything and try to see everything is good."
+Goal: every text, button, arrow, dot, link, form box, badge, icon and line on every page is easy to read and belongs to one system, in light and dark.
+Settled by the builder, under his "full permission": the orange holds only a huge cream headline, the logo and buttons. Work Wrapped's top and the end of Writing are blue. The card arrows are block buttons under the card, beside the dots.
+Not doing: the cards' own pictures and colors, the homepage's face, motion and words.
+Done check: every text and background pair measured in light and dark with a stricter score than the usual formula (APCA); every part looked at in use, open and pressed; the visitor run passes.
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

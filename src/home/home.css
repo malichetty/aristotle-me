@@ -298,6 +298,11 @@ nav a {
   font-size: 11px;
   padding: 14px;
   text-decoration: none;
+  transition: color 0.4s;
+}
+/* small dark letters can't be read on the orange */
+.live:not(.me) .credits {
+  color: var(--cream);
 }
 
 @media (hover: hover) {

@@ -9,11 +9,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   description="The page you're looking for doesn't exist."
   band="red"
 >
-  <section class="band red flex-1">
-    <div class="wrap pt-10 sm:pt-20 pb-24 sm:pb-36">
+  <section class="band red">
+    <div class="wrap pt-10 sm:pt-20 pb-14 sm:pb-24">
       <h1 class="big text-[clamp(56px,10.3vw,150px)]!">Page not found</h1>
-      <p class="mt-6 mb-9 text-lg sm:text-xl max-w-xl">The page you're looking for doesn't exist or has been moved.</p>
-      <a href="/" class="press large">Back to Home</a>
     </div>
+  </section>
+  <section class="wrap py-12 sm:py-16">
+    <p class="mb-9 text-lg sm:text-xl max-w-xl">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="/" class="press large">Back to Home</a>
   </section>
 </BaseLayout>

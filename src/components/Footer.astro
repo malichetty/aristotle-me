@@ -44,7 +44,8 @@ const links = [
     color: var(--cream);
     padding: 56px 0 32px;
   }
-  :global(.dark) .foot {
+  /* on a dark page a line parts them, unless a block of color already does */
+  :global(.dark main:not(:has(> .band:last-child)) + .foot) {
     border-top: 2px solid var(--cream);
   }
   .top {

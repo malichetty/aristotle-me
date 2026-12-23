@@ -28,7 +28,8 @@ Done check: every page in light and dark at phone, tablet and desktop sizes with
 Asked for on 2026-12-23, with a picture of black text on Work Wrapped's orange: "is very hard to read. I think you really need to look into our design system and have a better colours for everything." And with a picture of the card arrows: "look into every fucking thing, every fucking components, colors, text colour, everything and try to see everything is good."
 Goal: every text, button, arrow, dot, link, form box, badge, icon and line on every page is easy to read and belongs to one system, in light and dark.
 Settled by the builder, under his "full permission": the orange holds only a huge cream headline, the logo and buttons. Work Wrapped's top and the end of Writing are blue. The card arrows are block buttons under the card, beside the dots.
-Not doing: the cards' own pictures and colors, the homepage's face, motion and words.
+Then, with a picture of the share window's buttons: "why these have this shade of red colour only over there? I mean, it looks like an AI slop for those pages." So orange is a whole field or nothing, buttons on plain pages are flat, and the share window has words in its buttons.
+Not doing: the cards' own pictures and colors, the homepage's face, motion and words. The Astro update he asked for in the same message is its own job: it moves the hosting.
 Done check: every text and background pair measured in light and dark with a stricter score than the usual formula (APCA); every part looked at in use, open and pressed; the visitor run passes.
 
 ## Earlier in the same PR

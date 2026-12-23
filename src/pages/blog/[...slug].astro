@@ -5,7 +5,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import CommentSection from '@components/CommentSection.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, Link, Share2, MessageCircle, X as XIcon, Mail, List, Github, Linkedin } from '@lucide/astro';
+import { ArrowLeft, Link, Share2, MessageCircle, X as XIcon, List } from '@lucide/astro';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
@@ -164,7 +164,7 @@ const breadcrumbLd = {
             <nav
               id="toc-card"
               aria-label="Table of contents"
-              class="w-[232px] 2xl:w-[300px] max-h-[calc(100vh-7rem)] overflow-y-auto py-4 pl-2 pr-4 bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)]"
+              class="w-[232px] 2xl:w-[300px] max-h-[calc(100vh-7rem)] overflow-y-auto pb-4 pr-4"
             >
               <p class="pl-[15px] mb-2.5 font-display text-lg font-bold">
                 Contents
@@ -202,16 +202,14 @@ const breadcrumbLd = {
           <div>
             <p class="font-bold">Written by <a href="/about" class="hover:underline underline-offset-4 decoration-2">Aristotle Malichetty</a></p>
             <p class="soft text-[15px]">Analytics and code. I build what the problem needs.</p>
+            <p class="mt-1.5 flex gap-5 text-[15px]">
+              <a href="https://x.com/aristotle_me" target="_blank" rel="noopener noreferrer" class="word inline-flex items-center">X</a>
+              <a href="https://linkedin.com/in/aristotlem" target="_blank" rel="noopener noreferrer" class="word inline-flex items-center">LinkedIn</a>
+              <a href="https://github.com/aristotle-malichetty" target="_blank" rel="noopener noreferrer" class="word inline-flex items-center">GitHub</a>
+            </p>
           </div>
         </div>
-        <div class="flex gap-3">
-          <a href="https://x.com/aristotle_me" target="_blank" rel="noopener noreferrer" class="press icon" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://linkedin.com/in/aristotlem" target="_blank" rel="noopener noreferrer" class="press icon" aria-label="LinkedIn"><Linkedin /></a>
-          <a href="https://github.com/aristotle-malichetty" target="_blank" rel="noopener noreferrer" class="press icon" aria-label="GitHub"><Github /></a>
-          <button type="button" data-share-trigger class="press icon" aria-label="Share this post"><Share2 /></button>
-        </div>
+        <button type="button" data-share-trigger class="press" aria-label="Share this post"><Share2 />Share</button>
       </div>
 
       <!-- Comments -->
@@ -252,7 +250,7 @@ const breadcrumbLd = {
       <div class="flex items-center justify-between mb-5">
         <h2 id="share-modal-title" class="row-title text-[26px]!">Share this post</h2>
         <p id="share-modal-desc" class="sr-only">Copy a link or share via X, email, or LinkedIn.</p>
-        <button id="share-close" class="press icon" aria-label="Close">
+        <button id="share-close" class="close -mr-3" aria-label="Close">
           <XIcon />
         </button>
       </div>
@@ -263,54 +261,31 @@ const breadcrumbLd = {
       </div>
 
       <!-- Share options -->
-      <div class="grid grid-cols-4 gap-2">
-        <!-- Copy link -->
-        <button id="share-copy-link" class="flex flex-col items-center gap-3 group font-bold text-[15px] cursor-pointer">
-          <span class="press icon">
-            <Link class="w-5 h-5" />
-          </span>
-          <span class="group-hover:underline underline-offset-4 decoration-2">Copy link</span>
-        </button>
-
-        <!-- X / Twitter -->
+      <button type="button" id="share-copy-link" class="press large w-full"><Link /><span aria-live="polite">Copy link</span></button>
+      <div class="grid sm:grid-cols-3 gap-2 mt-2">
         <a
           href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(postUrl)}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex flex-col items-center gap-3 group font-bold text-[15px] cursor-pointer"
+          class="press blue px-2!"
+          aria-label="Share on X"
         >
-          <span class="press icon">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </span>
-          <span class="group-hover:underline underline-offset-4 decoration-2">X</span>
+          X
         </a>
-
-        <!-- Email -->
         <a
           href={`mailto:?subject=${encodeURIComponent(post.data.title)}&body=${encodeURIComponent(`Check out this post: ${postUrl}`)}`}
-          class="flex flex-col items-center gap-3 group font-bold text-[15px] cursor-pointer"
+          class="press blue px-2!"
         >
-          <span class="press icon">
-            <Mail class="w-5 h-5" />
-          </span>
-          <span class="group-hover:underline underline-offset-4 decoration-2">Email</span>
+          Email
         </a>
-
-        <!-- LinkedIn -->
         <a
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex flex-col items-center gap-3 group font-bold text-[15px] cursor-pointer"
+          class="press blue px-2!"
+          aria-label="Share on LinkedIn"
         >
-          <span class="press icon">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-          </span>
-          <span class="group-hover:underline underline-offset-4 decoration-2">LinkedIn</span>
+          LinkedIn
         </a>
       </div>
     </div>
@@ -353,7 +328,7 @@ const breadcrumbLd = {
             <p class="row-title text-[26px]!">
               Contents
             </p>
-            <button id="mobile-toc-close" class="press icon" aria-label="Close">
+            <button id="mobile-toc-close" class="close -mr-2" aria-label="Close">
               <XIcon />
             </button>
           </div>
@@ -532,6 +507,9 @@ const breadcrumbLd = {
 
       if (!modal || !card) return;
 
+      // Where the keyboard goes back to
+      let opener: HTMLElement | null = null;
+
       function openModal() {
         modal!.classList.remove('pointer-events-none', 'opacity-0');
         modal!.classList.add('opacity-100');
@@ -540,6 +518,8 @@ const breadcrumbLd = {
         card!.classList.remove('scale-95');
         card!.classList.add('scale-100');
         document.body.style.overflow = 'hidden';
+        opener = document.activeElement as HTMLElement | null;
+        copyBtn?.focus();
       }
 
       function closeModal() {
@@ -550,6 +530,7 @@ const breadcrumbLd = {
         card!.classList.add('scale-95');
         card!.classList.remove('scale-100');
         document.body.style.overflow = '';
+        opener?.focus({ preventScroll: true });
       }
 
       triggers.forEach((btn) => btn.addEventListener('click', openModal));
@@ -564,14 +545,10 @@ const breadcrumbLd = {
 
       copyBtn?.addEventListener('click', async () => {
         await navigator.clipboard.writeText(window.location.href);
-        const label = copyBtn.querySelector('span:last-child');
+        const label = copyBtn.querySelector('span');
         if (label) {
-          label.textContent = 'Copied!';
-          label.style.color = 'var(--color-success)';
-          setTimeout(() => {
-            label.textContent = 'Copy link';
-            label.style.color = '';
-          }, 2000);
+          label.textContent = 'Copied';
+          setTimeout(() => (label.textContent = 'Copy link'), 2000);
         }
       });
     }

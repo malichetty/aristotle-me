@@ -64,8 +64,9 @@ The other pages follow the homepage. The pieces are in `global.css`:
 
 - `.band` is a flat block of blue or (`.band.red`) orange. Each page opens with one, and the header sits on it. The orange holds only a huge cream headline, the logo and buttons, never a sentence: black on it passes the contrast formula and Aris still found it hard to read. Anything to read sits on blue, cream or white (ink letters) or on ink (cream letters)
 - `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
-- `.press` is a black block with a side that pushes in; every button is one, arrows and close signs too (`.icon`). `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
-- `.field` is a form box, `.word` a word you can press, `.soft` the quieter text
+- `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
+- `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
+- Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - Dark mode turns the page to ink and keeps the bands' colors
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)

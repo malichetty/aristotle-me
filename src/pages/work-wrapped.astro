@@ -3,15 +3,19 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import { Check, Copy, Heart } from '@lucide/astro';
+import { ArrowUpRight, Check, Copy, Heart, Linkedin } from '@lucide/astro';
 import skill from '../wrapped/skill.txt?raw';
+import arisOverview from '../assets/images/wrapped/aris-overview.webp';
+import arisAiVisibility from '../assets/images/wrapped/aris-ai-visibility.webp';
+import arisAudits from '../assets/images/wrapped/aris-audits.webp';
+import arisRadar from '../assets/images/wrapped/aris-radar.webp';
+import arisDashboards from '../assets/images/wrapped/aris-dashboards.webp';
 import chefOverview from '../assets/images/wrapped/chef-overview.webp';
-import chefForm from '../assets/images/wrapped/chef-form.webp';
-import chefBins from '../assets/images/wrapped/chef-bins.webp';
-import chefQuote from '../assets/images/wrapped/chef-quote.webp';
 import receptionist from '../assets/images/wrapped/receptionist.webp';
 import eventOrganizer from '../assets/images/wrapped/event-organizer.webp';
-import teacher from '../assets/images/wrapped/teacher.webp';
+
+// Paste the link to Aris's Work Wrapped post here once it's up. Until then the button opens the profile.
+const linkedinPost = '';
 
 const steps = [
   {
@@ -28,16 +32,18 @@ const steps = [
   },
 ];
 
-// All of these people are invented
-const set = [
-  { image: chefForm, alt: 'I wrote the new menu on the insurance form, with a drawing of the form that says no fryer, no freezer' },
-  { image: chefBins, alt: 'I count the bins. I’m sad like that. 5 bins a week before, 1 bin a week now' },
-  { image: chefQuote, alt: 'I stopped shouting. I mean mostly. A trainee said: Chef, you haven’t shouted since August' },
+// Aris's own cards. The first one, the whole year, sits at the top of the page
+const mine = [
+  { image: arisAiVisibility, alt: 'We show pharma brands what AI says about them, with a drawing of an AI chat that names your brand' },
+  { image: arisAudits, alt: 'They always turned into something. 36 free AI audits we did this year' },
+  { image: arisRadar, alt: 'Our CEO had the idea. We built the software. His own GPT, next to a drawing of our business radar' },
+  { image: arisDashboards, alt: 'We built dashboards to escape the drag and drop, with a cursor dragging a chart into place' },
 ];
+// All of these people are invented
 const examples = [
+  { image: chefOverview, job: 'Chef', alt: '11 dishes instead of 34, 19 days shut by a fire, 2 college kids taken on, 40 students at a talk, and what changed after the fire' },
   { image: receptionist, job: 'Receptionist at a vet’s', alt: 'I moved the chairs one lunchtime. A vet asked: why is it quiet, is something wrong? Below it, two cats in covered carriers' },
   { image: eventOrganizer, job: 'Event organizer', alt: 'In Spanish: we took the scholarship fair to three towns. A mother said: I didn’t know this was for us' },
-  { image: teacher, job: 'Teacher', alt: 'Our reading club met 44 times, with a chart of the sessions in each month' },
 ];
 
 const secondary = 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]';
@@ -77,14 +83,37 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
       <figure class="max-w-sm w-full mx-auto">
         <Image
-          src={chefOverview}
-          alt="Example card from a made-up chef: 11 dishes instead of 34, 19 days shut by a fire, 2 college kids taken on, 40 students at a talk, and what changed after the fire."
+          src={arisOverview}
+          alt="Aristotle Malichetty’s 2026: 4 products I helped build, a chart of GitHub contributions rising to 7,053 in December, 36 free AI audits, 6 brands onboarded, and 100+ skills, agents, plugins and MCPs."
           class="w-full h-auto rounded-xl shadow-xl"
           widths={[360, 720, 1080]}
           sizes="(min-width: 768px) 360px, 384px"
           loading="eager"
         />
       </figure>
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-2">I made mine first</h2>
+          <p class={secondary}>I’m Aris. The first card is my whole year. Each one after it shows one thing.</p>
+        </div>
+        <a href={linkedinPost || 'https://linkedin.com/in/aristotlem'} target="_blank" rel="noopener noreferrer" class:list={['shrink-0 self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium hover:border-[var(--color-accent)] transition-colors', border]}>
+          <Linkedin class="w-5 h-5" />
+          {linkedinPost ? 'Read my post on LinkedIn' : 'Find me on LinkedIn'}
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
+      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible">
+        {mine.map(({ image, alt }) => (
+          <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
+            <Image src={image} alt={alt} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 240px, 78vw" />
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -105,18 +134,8 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
   <section class="py-16 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="font-display text-2xl font-bold mb-2">Your whole year first, then one card for each thing that mattered</h2>
-      <p class:list={['mb-8', secondary]}>The chef’s first card is at the top of this page. These are three of the others.</p>
-      <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
-        {set.map(({ image, alt }) => (
-          <figure class="shrink-0 w-[78%] snap-center sm:w-auto">
-            <Image src={image} alt={`Example card. ${alt}`} class="w-full h-auto rounded-xl" widths={[320, 640, 1080]} sizes="(min-width: 640px) 320px, 78vw" />
-          </figure>
-        ))}
-      </div>
-
-      <h2 class="font-display text-2xl font-bold mt-16 mb-2">It works for any job</h2>
-      <p class:list={['mb-8', secondary]}>And in your own language. Everyone on this page is made up.</p>
+      <h2 class="font-display text-2xl font-bold mb-2">It works for any job</h2>
+      <p class:list={['mb-8', secondary]}>And in your own language. These three people are made up.</p>
       <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
         {examples.map(({ image, job, alt }) => (
           <figure class="shrink-0 w-[78%] snap-center sm:w-auto">

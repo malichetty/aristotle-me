@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import '@fontsource-variable/caveat';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Heart, Linkedin } from '@lucide/astro';
 import skill from '../wrapped/skill.txt?raw';
 import arisOverview from '../assets/images/wrapped/aris-overview.webp';
@@ -90,6 +91,12 @@ const border = 'border border-[var(--color-border-light)] dark:border-[var(--col
 
       <!-- One card at a time, like an Instagram post -->
       <div id="cards" role="group" aria-roledescription="carousel" aria-label="Aristotle Malichetty’s Work Wrapped, 5 cards" class="w-full max-w-[400px] mx-auto">
+        <p class="flex justify-center items-end gap-2 mb-2 pr-6">
+          <svg viewBox="0 0 48 44" class="w-11 h-10 translate-y-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M45 6C27 5 13 16 10 39M3 30l7 10 10-7" />
+          </svg>
+          <span class="-rotate-3 -translate-y-2 text-3xl leading-none font-bold" style="font-family: 'Caveat Variable', cursive">this one's mine</span>
+        </p>
         <div class="relative">
           <ul id="card-row" tabindex="0" aria-label="Cards" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl shadow-xl cursor-pointer select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mine.map(({ image, alt }) => (

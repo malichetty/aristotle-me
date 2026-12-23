@@ -22,7 +22,7 @@ import { ArrowRight, ChevronRight } from '@lucide/astro';
         Marketing analyst who codes. I find what works, build what's missing, and automate the rest.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-5 mb-10">
+      <div class="flex flex-wrap items-center justify-center gap-5">
         <a
           href="/projects"
           class="group inline-flex items-center gap-2.5 px-8 py-4 rounded-lg bg-[var(--color-accent-solid)] text-white text-lg font-medium hover:bg-[var(--color-accent-solid-hover)] transition-all duration-200"
@@ -38,57 +38,6 @@ import { ArrowRight, ChevronRight } from '@lucide/astro';
           <ChevronRight class="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
-
-      <!-- Status ticker -->
-      <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)]">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-status-live)] opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--color-status-live)]"></span>
-        </span>
-        <span class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">
-          Currently building
-          <span id="hero-ticker" class="font-medium text-[var(--color-text-primary-light)] dark:text-[var(--color-text-primary-dark)]">a B2B lead gen SaaS</span>
-        </span>
-      </div>
     </div>
   </div>
 </section>
-
-<style>
-  @keyframes hero-ticker-fade {
-    0%, 100% { opacity: 1; }
-    45% { opacity: 1; }
-    50% { opacity: 0; }
-    55% { opacity: 0; }
-    60% { opacity: 1; }
-  }
-</style>
-
-<script>
-  function initHeroTicker() {
-    const el = document.getElementById('hero-ticker');
-    if (!el) return;
-
-    const items = [
-      'a B2B lead gen SaaS',
-      'a newsletter',
-      'JobOS — land more interviews',
-      'data APIs',
-      'this website',
-    ];
-    let idx = 0;
-
-    setInterval(() => {
-      el.style.transition = 'opacity 0.4s ease';
-      el.style.opacity = '0';
-      setTimeout(() => {
-        idx = (idx + 1) % items.length;
-        el.textContent = items[idx];
-        el.style.opacity = '1';
-      }, 400);
-    }, 3000);
-  }
-
-  initHeroTicker();
-  document.addEventListener('astro:after-swap', initHeroTicker);
-</script>

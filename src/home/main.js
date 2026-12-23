@@ -986,7 +986,8 @@ async function start() {
     requestAnimationFrame(frame);
   };
   /* a tap while it plays: faster. A tap on me at the end: another wink */
-  const still = () => warm || t == 0;
+  /* half a second in still counts as waiting, so a double click on the button doesn't rush the film */
+  const still = () => warm || t < 0.5;
   const poke = () => {
     if (still()) return;
     if (t < END) {
@@ -1043,10 +1044,17 @@ async function start() {
   };
   addEventListener('pointerdown', press);
   addEventListener('keydown', press);
+  /* a scroll that began while he waited doesn't rush it either */
+  let rolled = 0,
+    early = false;
   addEventListener(
     'wheel',
     () => {
-      if (t < END) poke();
+      const now = performance.now();
+      if (still()) early = true;
+      else if (now - rolled > 200) early = false;
+      rolled = now;
+      if (t < END && !early) poke();
     },
     { passive: true },
   );

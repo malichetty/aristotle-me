@@ -393,10 +393,15 @@ export function model(io, size, enc) {
 }
 
 /* a file: its unpacked size, the size of the coded part, the number of contexts, how often each value comes up in
-   each context, the coded part, and the low bits of the big numbers */
+   each context, the coded part, the low bits of the big numbers, and a checksum */
 export function unpack(u) {
-  const v = new DataView(u.buffer, u.byteOffset),
-    size = v.getUint32(0, true),
+  const v = new DataView(u.buffer, u.byteOffset);
+  /* the last 4 bytes are a checksum. A damaged copy stops here, and the page shows the still picture */
+  const end = u.length - 4;
+  let sum = 2166136261;
+  for (let i = 0; i < end; i++) sum = Math.imul(sum ^ u[i], 16777619);
+  if (sum >>> 0 !== v.getUint32(end, true)) throw new Error('damaged file');
+  const size = v.getUint32(0, true),
     coded = v.getUint32(4, true),
     nc = v.getUint32(8, true),
     sym = new Uint8Array(nc << 12),

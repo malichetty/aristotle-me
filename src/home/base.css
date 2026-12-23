@@ -17,13 +17,9 @@
   --cream: #fff3e4;
   --wall: #ff4b1f;
   --sky: #a8c6ff;
-  --tint: var(--wall);
   /* where the cursor is, -1 to 1. The headline leans with it (set in main.js) */
   --mx: 0;
   --my: 0;
-}
-.me {
-  --tint: var(--sky);
 }
 * {
   box-sizing: border-box;

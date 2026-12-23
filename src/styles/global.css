@@ -16,8 +16,6 @@
   --color-surface-alt-dark: #26100a;
   --color-card-light: #fff3e4;
   --color-card-dark: #26100a;
-  --color-card-elevated-light: #ffffff;
-  --color-card-elevated-dark: #26100a;
   --color-text-primary-light: #190704;
   --color-text-primary-dark: #fff3e4;
   --color-text-secondary-light: #5f4a43;
@@ -25,7 +23,6 @@
   --color-border-light: #c9b5a6;
   --color-border-dark: #6b4e43;
   --color-accent-solid: #c4300c;
-  --color-accent-solid-hover: #a02507;
   --color-success: #0b6b35;
   --color-error: #b3141b;
 
@@ -91,11 +88,6 @@
   outline-color: var(--cream);
 }
 
-/* a field has a line of its own, so its ring lies on that line */
-input:focus-visible,
-textarea:focus-visible {
-  outline-offset: -2px;
-}
 
 /* Reduced motion — respect user preference */
 @media (prefers-reduced-motion: reduce) {
@@ -668,7 +660,7 @@ body {
     transform: translate(3px, 2px);
     --deep: 0.4;
   }
-  .press:disabled {
+  .press:is(:disabled, [aria-disabled='true']) {
     --deep: 0;
     transform: none;
     opacity: 0.45;

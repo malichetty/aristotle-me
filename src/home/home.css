@@ -298,11 +298,12 @@ nav a {
   font-size: 11px;
   padding: 14px;
   text-decoration: none;
-  transition: color 0.4s;
+  transition: opacity 0.4s, visibility 0.4s;
 }
-/* small dark letters can't be read on the orange */
+/* letters this small can't be read on the orange, so it waits for the blue, where the film comes to rest */
 .live:not(.me) .credits {
-  color: var(--cream);
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (hover: hover) {

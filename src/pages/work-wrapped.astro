@@ -335,33 +335,51 @@ const examples = [
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const spot = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
     const nearest = () => cards.reduce((best, _, i) => (Math.abs(spot(i) - row.scrollLeft) < Math.abs(spot(best) - row.scrollLeft) ? i : best), 0);
-    const go = (i: number) => row.scrollTo({ left: spot(Math.min(Math.max(i, 0), cards.length - 1)), behavior: calm.matches ? 'auto' : 'smooth' });
+    let from: { x: number; left: number; card: number } | null = null; // a mouse drag
+    // Where a slide that is still moving will end, so a second quick press counts from there
+    let goal: number | null = null;
+    let settling = 0;
+    const settle = () => {
+      clearTimeout(settling);
+      settling = window.setTimeout(() => {
+        goal = null;
+        // A drag turns snapping off. Back on before the slide ends, it would pull the card back
+        if (!from) row.style.scrollSnapType = '';
+      }, 250);
+    };
+    const go = (i: number) => {
+      goal = Math.min(Math.max(i, 0), cards.length - 1);
+      row.scrollTo({ left: spot(goal), behavior: calm.matches ? 'auto' : 'smooth' });
+      settle();
+    };
+    const step = (by: number) => go((goal ?? nearest()) + by);
     const show = () => {
       const i = nearest();
       const words = `${i + 1} of ${cards.length}`;
       if (count.textContent !== words) count.textContent = words;
-      back.disabled = i === 0;
-      next.disabled = i === cards.length - 1;
+      // Not `disabled`, which would drop the keyboard's place
+      back.setAttribute('aria-disabled', String(i === 0));
+      next.setAttribute('aria-disabled', String(i === cards.length - 1));
       dots.forEach((dot, j) => (j === i ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
     };
-    row.addEventListener('scroll', show, { passive: true });
-    back.addEventListener('click', () => go(nearest() - 1));
-    next.addEventListener('click', () => go(nearest() + 1));
+    row.addEventListener('scroll', () => { show(); settle(); }, { passive: true });
+    back.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
     dots.forEach((dot, j) => dot.addEventListener('click', () => go(j)));
     row.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      go(nearest() + (e.key === 'ArrowRight' ? 1 : -1));
+      step(e.key === 'ArrowRight' ? 1 : -1);
     });
 
     // Touch already swipes by itself, so this is only for a mouse
-    let from: { x: number; left: number; card: number } | null = null;
     let dragged = false;
     row.addEventListener('click', () => {
-      if (!dragged) go(nearest() + 1);
+      if (!dragged) step(1);
       dragged = false;
     });
     row.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') goal = null;
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       dragged = false;
       from = { x: e.clientX, left: row.scrollLeft, card: nearest() };
@@ -382,7 +400,7 @@ const examples = [
       from = null;
       row.style.cursor = '';
       if (dragged) go(target);
-      setTimeout(() => { if (!from) row.style.scrollSnapType = ''; }, calm.matches ? 0 : 500);
+      else settle();
     };
     row.addEventListener('pointerup', drop);
     row.addEventListener('pointercancel', drop);

@@ -164,7 +164,7 @@ const breadcrumbLd = {
             <nav
               id="toc-card"
               aria-label="Table of contents"
-              class="w-[232px] py-4 pl-2 pr-4 bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)]"
+              class="w-[232px] 2xl:w-[300px] max-h-[calc(100vh-7rem)] overflow-y-auto py-4 pl-2 pr-4 bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)]"
             >
               <p class="pl-[15px] mb-2.5 font-display text-lg font-bold">
                 Contents
@@ -176,7 +176,7 @@ const breadcrumbLd = {
                       href={`#${heading.slug}`}
                       data-toc-link={heading.slug}
                       class:list={[
-                        'toc-link block text-sm leading-relaxed py-0.5 truncate transition-colors duration-200',
+                        'toc-link block text-sm leading-snug py-[3px] transition-colors duration-200',
                         heading.depth === 3 && 'pl-6!',
                       ]}
                     >
@@ -367,7 +367,7 @@ const breadcrumbLd = {
                     href={`#${heading.slug}`}
                     data-toc-link={heading.slug}
                     class:list={[
-                      'toc-link block leading-relaxed py-2 truncate transition-colors duration-200',
+                      'toc-link block leading-snug py-2.5 transition-colors duration-200',
                       heading.depth === 3 && 'pl-7!',
                     ]}
                   >
@@ -399,6 +399,9 @@ const breadcrumbLd = {
         tocLinks.forEach((link) => {
           if (link.getAttribute('data-toc-link') === id) {
             link.classList.add('active');
+            // On a short screen the card scrolls, so it follows along
+            const card = link.closest<HTMLElement>('#toc-card');
+            if (card) card.scrollTop = (link as HTMLElement).offsetTop - card.clientHeight / 2;
           } else {
             link.classList.remove('active');
           }

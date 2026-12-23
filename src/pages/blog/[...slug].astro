@@ -149,7 +149,7 @@ const breadcrumbLd = {
             <!-- Minimize toggle (dash indicators) -->
             <button
               id="toc-toggle"
-              class="flex flex-col items-center gap-[11px] py-3 pr-3 group shrink-0"
+              class="relative z-10 flex flex-col items-center gap-[11px] py-3 pr-3 group shrink-0"
               title="Toggle contents"
               aria-label="Toggle table of contents"
               aria-expanded="true"
@@ -256,7 +256,7 @@ const breadcrumbLd = {
       </div>
 
       <!-- Post preview card, left out where the screen is too short for it (a phone on its side) -->
-      <div class="mb-6 [@media(max-height:500px)]:hidden">
+      <div class="mb-6 [@media(max-height:480px)]:hidden">
         <img src={ogImage} alt={post.data.title} width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low" class="w-full object-cover" />
       </div>
 

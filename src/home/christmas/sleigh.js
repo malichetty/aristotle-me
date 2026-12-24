@@ -99,13 +99,18 @@ export const him = (g, step, up) => {
     to = (a, b) => a + (b - a) * k,
     wave = Math.sin(step * Math.PI * 2) * k,
     elbow = [to(102, 123), to(99, 84)],
-    hand = [to(114, 131 + 11 * wave), to(101, 55 + 2 * Math.abs(wave))];
+    hand = [to(114, 130 + 11 * wave), to(101, 55 + 2 * Math.abs(wave))];
   g.save();
   g.translate(0, rock(step));
   g.lineCap = g.lineJoin = 'round';
   line(g, RED, 13, `M${to(92, 101)} 88Q${elbow} ${to(110, hand[0] - 1)} ${to(101, 68)}`);
+  /* the raised mitten has an edge, or it is gone before the moon */
+  const thumb = k > 0.5 && `M${hand}L${hand[0] - 7} ${hand[1] - 3}`,
+    edge = 1.9 * k;
+  dot(g, '#a81d06', ...hand, 6.5 + edge);
+  if (thumb) line(g, '#a81d06', 5 + 2 * edge, thumb);
   dot(g, CREAM, ...hand, 6.5);
-  if (k > 0.5) line(g, CREAM, 5, `M${hand}L${hand[0] - 7} ${hand[1] - 3}`);
+  if (thumb) line(g, CREAM, 5, thumb);
   if (k < 0.3) {
     dot(g, '#e8a77e', 95, 62, 14);
     shape(g, CREAM, 'M84 62C84 80 92 90 104 90C112 86 114 74 111 64C104 70 95 69 90 60Z');

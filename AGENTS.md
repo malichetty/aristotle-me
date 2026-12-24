@@ -45,6 +45,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - A visitor sees a recorded film first (`play.js`, `films/`), because a phone needs many seconds to build the 3D. When the film is over, `main.js` builds the live Aris behind its last picture and takes over. Don't make anyone wait for the 3D again: Aris saw it hang on his iPhone.
 - `main.js` holds the whole scene and runs it off one number, the time `t` (its moments are in `times.js`). `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- Order, set by Aris: the words first, the links last, after "I'm Aris. Short for Aristotle." (about 10 seconds in). Whoever has seen them in this visit gets them at once (`back`), and the keyboard finds them at any time. The sunglasses stay on his head after the wink: over his eyes they hide his reactions.
 - After any change to the scene, the camera or the clock, record the film again (`scripts/record-film.mjs`) and check that its last picture and the live Aris still match.
 - Aris approved the head, hair, shirt, motion and words picture by picture. Don't change them on your own initiative. The letters are solid, with a thin darker side and no shadow; `--at` in `index.astro` is each word's middle, so measure it again when the words or their font change. Copy rules for this page: never his full name, no job title, numbers or project lists.
 - `src/home/data/*.bin` and `stills/*.webp` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
@@ -69,7 +70,7 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
 - `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
 - `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
-- `Built.astro` makes a headline build itself once, from a drawing to solid letters, on About and Writing. It is CSS only, so it plays without a script and stands still with motion off
+- Big words come in letter by letter, once, and no two headlines the same way (Aris: "everything should not have the same kind of animation"). `Built.astro`: About goes from a drawing to solid letters, Writing is typed. The homepage has its own three (`src/home/Letters.astro`, `home.css`): the first line falls, the second flies in, the last flips up and "Aris" grows into "Aristotle". All CSS, and still with motion off
 - `.marker` is a marker over a few words: cream on blue, blue on cream or black. A few words on a page, never a whole sentence
 - The footer is one small line on the page's own background: a second dark block ran into About in dark mode
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text

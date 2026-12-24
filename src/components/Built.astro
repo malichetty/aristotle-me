@@ -1,24 +1,18 @@
 ---
-/* A headline that builds itself once: a drawing first, then each letter turns solid. All CSS (`.built` in global.css),
-   so it needs no script. The sentence is here twice: the plain one is for screen readers and for copying, the letters are
-   only for the eye.
-   `step` is the time between two letters, in milliseconds. */
+/* A headline that comes in once, letter by letter, when the page opens. `drawn` (About): a drawing first, then each letter
+   turns solid. `typed` (Writing): typed, with a cursor. All CSS (`.built` in global.css), so it needs no script. The sentence
+   is here twice: the plain one is for screen readers and for copying, the letters are only for the eye. */
+import { cut } from '../lib/letters';
 interface Props {
   text: string;
-  step?: number;
+  how: 'drawn' | 'typed';
 }
-const { text, step = 34 } = Astro.props;
-
-/* the space the font puts between two letters is lost when each stands alone: these pairs get it back (in em) */
-const pairs: Record<string, number> = { Wr: -0.015, se: 0.006, ee: 0.006, 'k,': 0.01 };
+const { text, how } = Astro.props;
 
 let n = 0;
 const words = text.split(' ').map((word) =>
-  [...word].map((letter, i) => {
-    const gap = pairs[(word[i - 1] ?? '') + letter];
-    return { letter, style: `--n:${n++}${gap ? `;margin-left:${gap}em` : ''}` };
-  }),
+  cut(word).map(({ letter, gap }) => ({ letter, style: `--n:${n++}${gap ? `;margin-left:${gap}em` : ''}` })),
 );
 ---
 
-<span class="sr-only">{text}</span><span class="built" aria-hidden="true" style={`--step:${step}ms`}>{words.map((word, i) => <Fragment>{i > 0 && ' '}<span>{word.map(({ letter, style }) => <i data-l={letter} style={style}>{letter}</i>)}</span></Fragment>)}</span>
+<span class="sr-only">{text}</span><span class:list={['built', how]} aria-hidden="true">{words.map((word, i) => <Fragment>{i > 0 && ' '}<span>{word.map(({ letter, style }) => <i data-l={letter} style={style}>{letter}</i>)}</span></Fragment>)}</span>

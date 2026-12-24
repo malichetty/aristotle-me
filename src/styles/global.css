@@ -578,7 +578,7 @@ body {
     --side: #8a2b14;
   }
 
-  /* a headline that builds itself (Built.astro). Each letter is the finished one, with its drawing on top until its turn */
+  /* a headline that comes in letter by letter (Built.astro) */
   .built {
     -webkit-user-select: none;
     user-select: none;
@@ -593,10 +593,11 @@ body {
     font-style: normal;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .built i {
-      animation: build 0.42s calc(0.4s + var(--n) * var(--step)) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    /* drawn: each letter is the finished one, with its drawing on top until its turn */
+    .drawn i {
+      animation: build 0.42s calc(0.4s + var(--n) * 34ms) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
     }
-    .built i::before {
+    .drawn i::before {
       content: attr(data-l);
       position: absolute;
       inset: 0 auto auto 0;
@@ -605,11 +606,26 @@ body {
       paint-order: stroke fill;
       text-shadow: none;
       opacity: 0;
-      animation: drawing 0.04s calc(0.4s + var(--n) * var(--step)) backwards;
+      animation: drawing 0.04s calc(0.4s + var(--n) * 34ms) backwards;
     }
-    .red .built i::before {
-      color: var(--wall);
-      -webkit-text-stroke-color: var(--cream);
+    /* typed: a letter is there at once, with the cursor behind it until the next one. After the last it blinks, then goes */
+    .typed i {
+      --at: calc(0.25s + var(--n) * 0.13s + sin(var(--n) * 2rad) * 0.035s);
+      animation: key 0.12s var(--at) backwards;
+    }
+    .typed i::after {
+      content: '';
+      position: absolute;
+      left: calc(100% + 0.03em);
+      bottom: 0.17em;
+      width: 0.07em;
+      height: 0.76em;
+      background: currentColor;
+      opacity: 0;
+      animation: cursor 0.13s var(--at);
+    }
+    .typed i:last-child::after {
+      animation: blink 0.5s var(--at) steps(1) 4;
     }
   }
   @keyframes build {
@@ -622,6 +638,29 @@ body {
     }
     45% {
       transform: translate(-0.03em, -0.09em);
+    }
+  }
+  @keyframes key {
+    from {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+    1% {
+      opacity: 1;
+    }
+  }
+  @keyframes cursor {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes blink {
+    from {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
     }
   }
   @keyframes drawing {

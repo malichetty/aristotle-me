@@ -4,7 +4,8 @@
    real   the live 3D is, over the film's last picture
    hold   still silent, and the sound button is big
    me     it has become Aris
-   rest   a few seconds later, the headline that stays
+   rest   after the wink: the headline that stays, then the links
+   back   the links have been seen in this visit, so they don't wait
    cut    a quick fade while it starts over */
 html,
 body {
@@ -133,7 +134,7 @@ main {
 }
 
 /* Three headlines lie on top of each other: the statue's, the first one with Aris, and the one that stays.
-   Words leave and arrive one by one (--k). The letters are solid: copies close behind each one make its side,
+   The letters are solid: copies close behind each one make its side,
    in a darker shade. How much of that side shows depends on where the word stands (--at, its middle in em)
    seen from --eye, and on the cursor, which turns the whole block. */
 .words {
@@ -161,7 +162,7 @@ main {
 .words .answer {
   font-size: 0.93em;
 }
-.words span {
+.words .small {
   display: block;
   margin-top: 0.1em;
   font-size: 0.66em;
@@ -182,29 +183,107 @@ main {
     calc(var(--ex) * 0.75) calc(var(--ey) * 0.75) 0 var(--edge),
     calc(var(--ex) * 0.875) calc(var(--ey) * 0.875) 0 var(--edge),
     var(--ex) var(--ey) 0 var(--edge);
-  transition:
-    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.3s;
-  transition-delay: calc(0.17s + var(--k) * 24ms);
 }
-/* not there yet, waiting below */
+/* before its time, and gone again: a word leaves upwards, one after the other */
+.live.me .him i,
 .live:not(.me) .answer i,
+.live.rest .answer i,
 .live:not(.rest) h1 i {
   opacity: 0;
-  transform: translateY(0.5em);
-}
-/* gone, upwards */
-.live.me .him i,
-.live.rest .answer i {
-  opacity: 0;
   transform: translateY(-0.4em);
-}
-.live:not(.me) .answer i,
-.live:not(.rest) h1 i,
-.live.me .him i,
-.live.rest .answer i {
-  transition-duration: 0.3s, 0.15s;
+  transition:
+    transform 0.3s,
+    opacity 0.15s;
   transition-delay: calc(var(--k) * 7ms);
+}
+/* Letters come in one by one (--n), each headline in its own way */
+.words b {
+  display: inline-block;
+  font: inherit;
+}
+/* the statue's: they fall, heavy, and bounce */
+.live:not(.me) .him b {
+  animation: fall 0.7s calc(0.08s + var(--n) * 42ms) backwards;
+}
+/* the second line from just under the first, not through it */
+.him br ~ i {
+  --from: -0.62em;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--from, -2.4em)) rotate(calc(sin(var(--n) * 2.4rad) * 13deg));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  72% {
+    transform: translateY(-0.15em) rotate(calc(sin(var(--n) * 2.4rad) * -3deg));
+    animation-timing-function: ease-in;
+  }
+}
+/* the first one with Aris: they fly in from close by, turning, as his brain does */
+.live.me:not(.rest) .answer b {
+  animation: fly 0.62s calc(0.12s + var(--n) * 42ms) cubic-bezier(0.2, 1.25, 0.4, 1) backwards;
+}
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: perspective(3em) translate(0.5em, -0.7em) translateZ(1.7em) rotateY(-95deg) rotateX(35deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(3em);
+  }
+}
+/* the one that stays: they flip up. "Short for Aris" stops there, then the rest of the name slides out of it */
+.live.rest h1 b {
+  transform-origin: 50% 88%;
+  animation: flip 0.5s calc(0.12s + var(--n) * 26ms) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes flip {
+  0% {
+    opacity: 0;
+    transform: perspective(3em) rotateX(-100deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(3em);
+  }
+}
+.live.rest h1 .tail {
+  animation: out 0.45s 0.95s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+@keyframes out {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--m) * -0.5em));
+  }
+  12% {
+    opacity: 1;
+  }
+}
+/* the headline for screen readers and for copying: whole, not in letters */
+.plain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.seen {
+  -webkit-user-select: none;
+  user-select: none;
 }
 html:not(.live) :is(.him, .answer) {
   display: none;
@@ -213,6 +292,23 @@ html:not(.live) :is(.him, .answer) {
 nav {
   display: flex;
   gap: 13px;
+}
+/* The links come last, one by one, after the headline. Until then the keyboard and a screen reader still find them */
+.live:not(.rest, .back) nav:not(:focus-within) a {
+  opacity: 0;
+  pointer-events: none;
+}
+.live.rest:not(.back) nav a {
+  animation: pop 0.45s calc(1.05s + var(--k) * 0.12s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.9em) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
 }
 /* blocks with a side, like the letters. A press pushes them in */
 nav a,
@@ -433,6 +529,10 @@ nav a:active,
   }
   .live:not(.hold) .sound .speaker {
     display: block;
+  }
+  /* the bar stands where the links will be */
+  .hold:not(.back) nav {
+    position: absolute;
   }
   .hold .sound {
     position: static;

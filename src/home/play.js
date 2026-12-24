@@ -21,7 +21,6 @@ let snd,
   pressed = false,
   hold = false,
   plain = false /* the format every browser plays */,
-  rested = 0,
   left = 8 /* seconds of patience until the film shows */,
   woken = -9e9 /* when a press last started the film */,
   last = 0;
@@ -117,9 +116,14 @@ const frame = (ts) => {
     if (h != hold) root.classList.toggle('hold', (hold = h));
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
+    /* after the wink the second headline makes way for the one that stays, and the links follow it */
+    if (t > WK + 0.75 && !root.classList.contains('rest')) {
+      on('rest');
+      try {
+        sessionStorage.seen = 1;
+      } catch {} /* storage can be blocked */
+    }
     if (over) {
-      /* the second headline makes way for the one that stays, 3 seconds after the wink */
-      if ((rested += Math.min(raw, 1)) > 2.41) on('rest');
       if (real) {
         real.frame(ts, dt, raw);
         if (!root.classList.contains('real')) on('real');
@@ -157,9 +161,10 @@ const again = async () => {
     ]);
     if (id != turn || lost) return;
     over = false;
-    rested = 0;
     snd.rewind();
     real?.straight();
+    /* whoever has seen the links keeps them */
+    if (root.classList.contains('rest')) on('back');
     off('real', 'rest', 'me', 'cut');
     cutting = false;
     await after(0.3);

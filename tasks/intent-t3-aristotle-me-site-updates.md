@@ -7,7 +7,7 @@ Goal: `/` is one screen, the 3D page Aris picked ("layout 3"): Aristotle in marb
 Problem: the old homepage read like a resume and the new page only existed as a mockup.
 Said to him as: "One screen, just this. Blog, Projects, About and Contact stay at their addresses, and your two client quotes move to About. You get a preview link for your phone first, then you merge."
 Also his: the PDF signature project comes off the site.
-Words, his pick on 2026-12-23: "Looking for / Aristotle?", then "You found / the other one.", then 3 seconds after the wink "I’m Aris. / Short for Aristotle.", which stays.
+Words, his pick on 2026-12-23: "Looking for / Aristotle?", then "You found / the other one.", then after the wink "I’m Aris. / Short for Aristotle.", which stays.
 Sound, asked for on 2026-12-23: "can we have the sound on by default? And they can close it off if they want to", and a button "somewhere they can see it". Browsers block sound until a visitor presses something, so the statue waits 3 seconds for that press. He has seen this drawn and has not yet said yes to the exact behavior.
 Letters, asked for on 2026-12-23: no shadow effect ("it makes it hard to read"), but solid 3D letters like the pink paper page he liked. On the red not a true white, so cream; on the blue black. The buttons are blocks in the same style.
 Links, asked for on 2026-12-23: "instead of email and LinkedIn, we should have about, writing and whatever we want to have. Another one. Because about should have the email and LinkedIn." The third one is Work Wrapped, the builder's pick.
@@ -75,6 +75,11 @@ Done check: the gaps between letters measured on five pages at four sizes, befor
 He said, on 2026-12-23: "on desktop okay but on mobile it all looks like a bunch of text, anything we can do make testimonials look good?" and "can we do some kinda animation or something to this text and also writing text and any colors". From moving drawings he picked two blocks of color with one short line each, and "Yes, build it" for the headline that goes from a drawing to solid letters on About and Writing. He turned down the first quote line: AI can turn complex data into clear insights too, "we need to differentiate ourselves". The lines are still the clients' own words.
 
 Then, about the text: "I also wanted to need to show you some personality of me." So it says "You can call me Aris", that he writes poems and songs in nature and watches UFC on weekends, and it asks "You watch UFC? Which fighter are you?" instead of "Try one".
+
+## The homepage: words first, then the links
+
+He said, on 2026-12-23: "looking for Aristotle? shouldn't start with buttons, it should come after i'm aris short for Aristotle and then button", "letters coming to screen one by one", and "once i wink, should i wear glasses or have them on my head?" From a moving drawing he kept the sunglasses on his head and took the links at about 10 seconds. On the letters: "everything should not have the same kind of animation", so each headline has its own, on Writing too.
+Not doing: the film, the 3D, his face, the words themselves.
 
 ## Earlier in the same PR
 

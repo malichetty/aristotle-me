@@ -36,7 +36,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
-- `src/styles/colors.css` — the four colors every page uses, the homepage included
+- `src/styles/colors.css` — the four colors every page uses, the homepage included, and night blue for dark mode
 - `src/content.config.ts` — Astro content collection schemas
 - `keystatic.config.ts` — Keystatic CMS schema
 - `src/styles/global.css` — the look of every page but the homepage: tokens, dark mode, bands, letters, buttons
@@ -78,7 +78,7 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
 - Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
-- Dark mode turns the page to ink and keeps the bands' colors
+- Dark mode turns the page to ink and the blue bands to night blue (`--night`), with cream letters and cream buttons; the orange stays. Aris picked it on 2026-12-24: the bands kept their light blue before, About and Work Wrapped open on a whole screen of it, and the switch "did nothing". On the night, blue means "you are here" and the second button. The homepage has no dark mode
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
 - The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
 - Icons from `@lucide/astro`

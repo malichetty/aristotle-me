@@ -82,7 +82,8 @@
 .press:focus-visible {
   outline-color: var(--ink);
 }
-.dark main .press:not(.band *):focus-visible {
+.dark main .press:not(.band *):focus-visible,
+.dark :is(.band, .bar):not(.red) .press:focus-visible {
   outline-color: var(--cream);
 }
 
@@ -483,6 +484,14 @@ body {
     color: var(--cream);
     --edge: #8a2b14;
   }
+  /* dark mode: About and Work Wrapped open on a whole screen of blue. If it stayed light, the switch would seem to do nothing */
+  .dark .band:not(.red) {
+    background: var(--night);
+  }
+  .dark :is(.band, .bar):not(.red) {
+    color: var(--cream);
+    --edge: #40528f;
+  }
   /* the first one sits behind the header */
   main > .band:first-child,
   main > article > .band {
@@ -577,6 +586,9 @@ body {
     color: var(--cream);
     --side: #8a2b14;
   }
+  .dark .band:not(.red) .big {
+    --side: #40528f;
+  }
 
   /* a headline that comes in letter by letter (Built.astro) */
   .built {
@@ -607,6 +619,10 @@ body {
       text-shadow: none;
       opacity: 0;
       animation: drawing 0.04s calc(0.4s + var(--n) * 34ms) backwards;
+    }
+    .dark .drawn i::before {
+      color: var(--night);
+      -webkit-text-stroke-color: var(--cream);
     }
     /* typed: a letter is there at once, with the cursor behind it until the next one. After the last it blinks, then goes */
     .typed i {
@@ -756,9 +772,14 @@ body {
   }
   .press.light,
   .press[aria-current],
-  .dark main .press:not(.band *) {
+  .dark main .press:not(.band *),
+  .dark :is(.band, .bar):not(.red) .press {
     background: var(--cream);
     color: var(--ink);
+  }
+  /* on the night the main button is cream, so "you are here" and the second button are blue */
+  .dark :is(.band, .bar):not(.red) .press:is(.light, [aria-current]) {
+    background: var(--sky);
   }
   /* the choices beside the main button, on a plain page */
   :is(.dark, html) main .press.blue {

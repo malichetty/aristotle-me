@@ -35,4 +35,8 @@ const { words } = Astro.props;
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
+  // the computer or phone changes while the page is open: follow it, unless the visitor chose here
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) document.documentElement.classList.toggle('dark', e.matches);
+  });
 </script>

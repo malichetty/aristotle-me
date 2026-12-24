@@ -692,6 +692,23 @@ body {
     cursor: not-allowed;
   }
 
+  /* a note in his handwriting with an arrow, one on a page at most. The page imports the font (Caveat) */
+  .note-hand {
+    display: flex;
+    gap: 10px;
+    font: 700 30px/1 'Caveat Variable', cursive;
+  }
+  .note-hand svg {
+    flex: none;
+    width: 44px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   /* small text beside the main text */
   .soft {
     color: var(--color-text-secondary-light);

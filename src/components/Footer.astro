@@ -9,58 +9,37 @@ const links = [
 ];
 ---
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <a href="/" class="name">aristotle.me</a>
-        <p>Analytics, products, and AI.</p>
-      </div>
-      <ul>
-        {links.map(({ href, label }) => {
-          const mail = href.startsWith('mailto:');
-          return (
-            <li>
-              <a
-                href={href}
-                target={mail ? undefined : '_blank'}
-                rel={mail ? undefined : 'noopener noreferrer'}
-                data-copy-email={mail ? href.replace('mailto:', '') : undefined}
-              >{label}</a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-    <p class="small">
-      &copy; {year} Aristotle Malichetty. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> using Claude Code.
-    </p>
-  </div>
+<footer class="wrap foot">
+  <p>&copy; {year} Aristotle Malichetty</p>
+  <ul>
+    {
+      links.map(({ href, label }) => {
+        const mail = href.startsWith('mailto:');
+        return (
+          <li>
+            <a
+              href={href}
+              target={mail ? undefined : '_blank'}
+              rel={mail ? undefined : 'noopener noreferrer'}
+              data-copy-email={mail ? href.replace('mailto:', '') : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
 </footer>
 
 <style>
   .foot {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 56px 0 32px;
-  }
-  /* on a dark page a line parts them, unless a block of color already does */
-  :global(.dark main:not(:has(> .band:last-of-type)) + .foot) {
-    border-top: 2px solid var(--cream);
-  }
-  .top {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-items: end;
-    gap: 28px 48px;
-  }
-  .name {
-    font: 800 clamp(36px, 5vw, 64px) / 0.96 var(--font-display);
-    letter-spacing: -0.04em;
-  }
-  .top p {
-    margin-top: 10px;
+    gap: 2px 32px;
+    padding-block: 20px;
   }
   ul {
     display: flex;
@@ -68,20 +47,14 @@ const links = [
     margin-inline: -13px;
   }
   li a {
-    position: relative;
     display: block;
     padding: 10px 13px;
     font-weight: 700;
   }
-  li a:hover,
-  .small a {
+  li a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 2px;
-  }
-  .small {
-    margin-top: 40px;
-    font-size: 13px;
   }
 </style>
 

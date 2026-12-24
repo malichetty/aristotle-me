@@ -50,6 +50,15 @@ And: "try to write the about section a little better. Don't have that fucking go
 Not doing: a live 3D face on About, because nothing may wait.
 Done check: every size from 320 to 1920 with nothing cut off or overlapping; "Copy email" copies the address and says so; `/contact` lands on About; no photo of him is left on the site.
 
+## About and Writing with more life, and a slim footer
+
+Asked for on 2026-12-23: "Do we really need that face over everywhere?", then "they are looking a little bland somehow", with Writing "a little blunt" and About "too much of a AI s looks like a slop", and "do something about the readability and font size". On the footer: its background is too like About's, "or do we really need" it at all.
+Settled the same day from drawings: "Homepage only" for the face, and "All of it, Writing orange" for the rest.
+What a person sees: About has the same words, bigger and in two parts, one button with a handwritten "this one, for example", plain links to LinkedIn, X and GitHub, and quotes that open with their best line. Writing is the word across the whole width on orange, then big post titles with a handwritten "start here" on the first. The footer is one line: his name and four links.
+This replaces the face and the four buttons in the section above.
+Not doing: the words of About and of the posts.
+Done check: every size from 320 to 1920, light and dark, with nothing cut off or overlapping; "Copy email" works on About and in the footer.
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

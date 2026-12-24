@@ -31,8 +31,8 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
-- `src/pages/about.astro` — one screen: the 3D head, a few lines, "Copy email", LinkedIn, X and GitHub (names, no addresses), then two client quotes. Keep it this short: Aris had the skills, clients, current work and tools taken off
-- `src/pages/blog/index.astro` — "Writing": his face looking at the word, then the posts as a plain list
+- `src/pages/about.astro` — one screen: a few lines, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes. Keep it this short: Aris had the skills, clients, current work and tools taken off
+- `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then the posts with big titles
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
@@ -68,12 +68,14 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - `.band` is a flat block of blue or (`.band.red`) orange. Each page opens with one, and the header sits on it. The orange holds only a huge cream headline, the logo and buttons, never a sentence: black on it passes the contrast formula and Aris still found it hard to read. Anything to read sits on blue, cream or white (ink letters) or on ink (cream letters)
 - `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
 - `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
+- `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
+- The footer is one small line on the page's own background: a second dark block ran into About in dark mode
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
 - Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - Dark mode turns the page to ink and keeps the bands' colors
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
-- The 3D head is on the homepage and, as a picture, at the top of About and Writing. Nowhere else, and no photo of him anywhere
+- The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
 - Icons from `@lucide/astro`
 
 ## Voice & Copy Style

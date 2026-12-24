@@ -205,12 +205,14 @@ const examples = [
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  // At once too: on a first visit astro:page-load waits for the last picture, and on a weak signal the buttons were dead until then
+  const setUp = () => {
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
     const text = document.getElementById('skill-text');
     const details = document.getElementById('skill-details') as HTMLDetailsElement | null;
     const blocked = document.getElementById('copy-blocked');
-    if (!buttons.length || !text || !details || !blocked) return;
+    if (!buttons.length || !text || !details || !blocked || text.dataset.ready) return;
+    text.dataset.ready = 'true';
 
     const send = (action: string) =>
       fetch('/api/work-wrapped', {
@@ -321,17 +323,21 @@ const examples = [
         sending = false;
       }
     });
-  });
+  };
+  setUp();
+  document.addEventListener('astro:page-load', setUp);
 </script>
 
 <script>
-  // The slideshow: swipe, drag with a mouse, press an arrow or a dot, or click the card for the next one
-  document.addEventListener('astro:page-load', () => {
+  // The slideshow: swipe, drag with a mouse, press an arrow or a dot, or click the card for the next one.
+  // Set up at once too, like the buttons above
+  const setUp = () => {
     const row = document.getElementById('card-row');
     const count = document.getElementById('card-count');
     const back = document.getElementById('card-back') as HTMLButtonElement | null;
     const next = document.getElementById('card-next') as HTMLButtonElement | null;
-    if (!row || !count || !back || !next) return;
+    if (!row || !count || !back || !next || row.dataset.ready) return;
+    row.dataset.ready = 'true';
     const cards = [...row.children] as HTMLElement[];
     const dots = [...document.querySelectorAll('#card-dots button')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -409,5 +415,7 @@ const examples = [
     row.addEventListener('pointerup', drop);
     row.addEventListener('pointercancel', drop);
     show();
-  });
+  };
+  setUp();
+  document.addEventListener('astro:page-load', setUp);
 </script>

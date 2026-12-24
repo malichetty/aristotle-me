@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import '@fontsource-variable/caveat';
+import Built from '@components/Built.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -27,7 +28,7 @@ const posts = allPosts
 >
   <section class="band red top">
     <div class="wrap">
-      <h1 class="big">Writing</h1>
+      <h1 class="big"><Built text="Writing" step={110} /></h1>
     </div>
   </section>
 

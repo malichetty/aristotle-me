@@ -578,6 +578,71 @@ body {
     --side: #8a2b14;
   }
 
+  /* a headline that builds itself (Built.astro). Each letter is the finished one, with its drawing on top until its turn */
+  .built > span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .built i {
+    position: relative;
+    display: inline-block;
+    font-style: normal;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .built i {
+      animation: build 0.42s calc(0.4s + var(--n) * var(--step)) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    }
+    .built i::before {
+      content: attr(data-l);
+      position: absolute;
+      inset: 0 auto auto 0;
+      color: var(--sky);
+      -webkit-text-stroke: 0.045em var(--ink);
+      paint-order: stroke fill;
+      text-shadow: none;
+      opacity: 0;
+      animation: drawing 0.12s calc(0.4s + var(--n) * var(--step)) backwards;
+    }
+    .red .built i::before {
+      color: var(--wall);
+      -webkit-text-stroke-color: var(--cream);
+    }
+  }
+  @keyframes build {
+    from {
+      color: transparent;
+      text-shadow: none;
+    }
+    10% {
+      color: inherit;
+    }
+    45% {
+      transform: translate(-0.03em, -0.09em);
+    }
+  }
+  @keyframes drawing {
+    from {
+      opacity: 1;
+    }
+  }
+
+  /* a marker over a few words. `.wait` holds it back until the words are on the screen (About) */
+  .marker {
+    margin-inline: -0.1em;
+    padding-inline: 0.1em;
+    background: linear-gradient(var(--mark, var(--sky)) 0 0) no-repeat 0 60% / 100% 82%;
+    color: var(--ink);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background-size 0.7s 0.3s cubic-bezier(0.6, 0, 0.2, 1),
+      color 0.3s 0.45s;
+  }
+  .marker.wait {
+    background-size: 0% 82%;
+    color: inherit;
+  }
+
   .title {
     font: 800 clamp(36px, 5vw, 64px) / 0.96 var(--font-display);
     letter-spacing: -0.04em;

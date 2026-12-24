@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import '@fontsource-variable/caveat';
+import Built from '@components/Built.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 
 const email = 'mailaristotle@gmail.com';
@@ -11,17 +12,24 @@ const elsewhere = [
   { label: 'GitHub', href: 'https://github.com/aristotle-malichetty' },
 ];
 
+/* their own words, cut to one line each. Never reword them: a line has to stand in what they wrote, in full:
+   Biswajit: "He turns complex datasets into clear insights and builds automations that reduce manual work and improve
+   efficiency. His work has directly supported our growth and operational improvements."
+   Fernando: "Aristotle consistently delivers thoughtful, data-driven solutions and explains complex ideas with clarity
+   and balance. Strategic, reliable, and a strong contributor on cross-functional initiatives." */
 const quotes = [
   {
-    lead: 'He turns complex datasets into clear insights and builds automations that reduce manual work and improve efficiency.',
-    quote: 'His work has directly supported our growth and operational improvements.',
+    before: 'His work has directly supported ',
+    marked: 'our growth.',
+    after: '',
     name: 'Biswajit Pradhan',
     role: 'CEO, Digital Domination',
     image: '/images/testimonials/biswajit-pradhan.webp',
   },
   {
-    lead: 'Aristotle consistently delivers thoughtful, data-driven solutions and explains complex ideas with clarity and balance.',
-    quote: 'Strategic, reliable, and a strong contributor on cross-functional initiatives.',
+    before: 'Strategic, ',
+    marked: 'reliable,',
+    after: ' and a strong contributor.',
     name: 'Fernando Ortiz, HCCP',
     role: 'Regional Manager, Equity Management Partners',
     image: '/images/testimonials/fernando-ortiz.webp',
@@ -60,9 +68,9 @@ const profilePageLd = {
 >
   <section class="band top">
     <div class="wrap">
-      <h1 class="big">I see how things should work, then I build them.</h1>
+      <h1 class="big"><Built text="I see how things should work, then I build them." /></h1>
       <div class="says">
-        <p>I'm <strong>Aristotle Malichetty</strong>. Call me Aris. I went from marketing and analytics to building products, APIs and AI agents.</p>
+        <p>I'm <strong>Aristotle Malichetty</strong>. Call me Aris. I went from marketing and analytics to building <mark class="marker">products, APIs and AI agents.</mark></p>
         <p>Try one: <a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
       </div>
       <div class="reach">
@@ -86,30 +94,51 @@ const profilePageLd = {
     </div>
   </section>
 
-  <section class="wrap py-16 sm:py-24">
-    <h2 class="title mb-11">What it’s like<br />working with me</h2>
-    <div class="quotes">
-      {
-        quotes.map(({ lead, quote, name, role, image }) => (
-          <figure>
-            <blockquote>
-              <strong>{lead}</strong> {quote}
-            </blockquote>
-            <figcaption>
-              <img src={image} alt="" width="52" height="52" loading="lazy" />
-              <span>
-                <strong>{name}</strong>
-                <br />
-                {role}
-              </span>
-            </figcaption>
-          </figure>
-        ))
-      }
-    </div>
+  <section class="said">
+    {
+      quotes.map(({ before, marked, after, name, role, image }, i) => (
+        <div>
+          <div class="wrap">
+            {i === 0 && <h2>What it’s like working with me</h2>}
+            <figure>
+              <blockquote>
+                “{before}<mark class="marker">{marked}</mark>{after}”
+              </blockquote>
+              <figcaption>
+                <img src={image} alt="" width="52" height="52" loading="lazy" />
+                <span>
+                  <strong>{name}</strong>
+                  <br />
+                  {role}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      ))
+    }
   </section>
 
   <script type="application/ld+json" set:html={JSON.stringify(profilePageLd)} />
+
+  <script>
+    /* the marker runs over a quote when it comes on the screen. Without this script it is simply there */
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.remove('wait');
+          seen.unobserve(target);
+        }
+      },
+      { rootMargin: '0px 0px -18% 0px' },
+    );
+    for (const words of document.querySelectorAll('.said .marker')) {
+      if (words.getBoundingClientRect().top < innerHeight) continue;
+      words.classList.add('wait');
+      seen.observe(words);
+    }
+  </script>
 </BaseLayout>
 
 <style>
@@ -179,37 +208,56 @@ const profilePageLd = {
     }
   }
 
-  .quotes {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 52px clamp(40px, 7vw, 110px);
+  /* on the blue the marker is cream, and it runs once the headline is built */
+  .says .marker {
+    --mark: var(--cream);
+    animation: mark 0.7s 1.8s cubic-bezier(0.6, 0, 0.2, 1) backwards;
   }
-  .quotes blockquote {
-    font-size: 20px;
-    line-height: 1.6;
+  @keyframes mark {
+    from {
+      background-size: 0% 82%;
+    }
   }
-  .quotes blockquote strong {
-    display: block;
-    margin-bottom: 14px;
-    font: 700 clamp(24px, 2.1vw, 30px) / 1.22 var(--font-display);
-    letter-spacing: -0.02em;
+  @media (prefers-reduced-motion: reduce) {
+    .says .marker {
+      animation: none;
+    }
   }
-  .quotes figcaption {
+
+  /* one line from each client, on a color of its own. Cream comes last, so the black one never touches the footer */
+  .said > div {
+    padding-block: clamp(46px, 6.4vw, 92px) clamp(44px, 6vw, 86px);
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .said > div:first-child {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .said h2 {
+    margin-bottom: clamp(24px, 2.6vw, 38px);
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .said blockquote {
+    max-width: 12.5em;
+    font: 800 clamp(40px, 7vw, 104px) / 1.02 var(--font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .said figcaption {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 24px;
+    margin-top: clamp(24px, 2.8vw, 40px);
+    font-size: clamp(16px, 1.4vw, 20px);
     line-height: 1.35;
   }
-  .quotes img {
+  .said img {
     width: 52px;
     height: 52px;
     border-radius: 50%;
     object-fit: cover;
-  }
-  @media (max-width: 760px) {
-    .quotes {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

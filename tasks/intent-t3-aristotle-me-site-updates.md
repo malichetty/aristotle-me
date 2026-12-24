@@ -70,6 +70,10 @@ What a person sees: the headline starts at about the same height on About, Writi
 Not doing: the homepage, sizes of letters, words, colors.
 Done check: the gaps between letters measured on five pages at four sizes, before and after.
 
+## About on a phone, and the big words
+
+He said, on 2026-12-23: "on desktop okay but on mobile it all looks like a bunch of text, anything we can do make testimonials look good?" and "can we do some kinda animation or something to this text and also writing text and any colors". From moving drawings he picked two blocks of color with one short line each, and "Yes, build it" for the headline that goes from a drawing to solid letters on About and Writing. He turned down the first quote line: AI can turn complex data into clear insights too, "we need to differentiate ourselves". The lines are still the clients' own words.
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

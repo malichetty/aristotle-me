@@ -31,7 +31,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
-- `src/pages/about.astro` — one screen: three short sentences and his quiz in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes. Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients, current work and tools taken off
+- `src/pages/about.astro` — one screen: three short sentences and his quiz in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes, one short line each on a block of color (black, then cream). The lines are the clients' own words cut short, never reworded, and say what an AI can't claim about itself: Aris turned down "complex datasets into clear insights". Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients, current work and tools taken off
 - `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then the posts with big titles
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
@@ -69,6 +69,8 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
 - `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
 - `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
+- `Built.astro` makes a headline build itself once, from a drawing to solid letters, on About and Writing. It is CSS only, so it plays without a script and stands still with motion off
+- `.marker` is a marker over a few words: cream on blue, blue on cream or black. A few words on a page, never a whole sentence
 - The footer is one small line on the page's own background: a second dark block ran into About in dark mode
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
 - Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there

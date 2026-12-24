@@ -12,6 +12,7 @@ import { SHOTS } from './film.js';
 import { vertexShader, fragmentShader, outlines } from './sky.js';
 import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
+import { flying } from './christmas/season.js';
 /* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
 const FILM = import.meta.env.DEV && location.search == '?film';
 const V3 = T.Vector3,
@@ -138,6 +139,9 @@ export async function live({ snd, shapes, look: eye, picture }) {
   sky.frustumCulled = false;
   sky.renderOrder = -10;
   s.add(sky);
+  /* only in December, so nobody else fetches him, and never in the film */
+  const santa = !FILM && flying() ? await import('./christmas/santa.js').then((m) => m.makeSanta()).catch(() => null) : null;
+  if (santa) s.add(santa.all);
   const right = new V3(Math.cos(YAW), 0, -Math.sin(YAW)),
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
     PA = right.clone().multiplyScalar(LX);
@@ -897,12 +901,13 @@ export async function live({ snd, shapes, look: eye, picture }) {
     }
     if (Math.abs(eye.px - hx_) + Math.abs(eye.py - hy_) > 0.004) eye.live = ts;
     /* nobody moves anything: every second frame is enough for breathing and blinking, and saves the battery */
-    half = !moving && (ts - eye.live > 1200 || TOUCH) && !half;
+    half = !moving && !santa?.flies && (ts - eye.live > 1200 || TOUCH) && !half;
     if (half) {
       skipT += dt;
       return;
     }
     pose(dt + skipT);
+    santa?.move(dt + skipT, sky.material.uniforms, SZ.y);
     skipT = 0;
     key.shadow.needsUpdate = true;
     DR(s, cam);
@@ -918,12 +923,12 @@ export async function live({ snd, shapes, look: eye, picture }) {
           q = qf = qm = 1;
         } else {
           q *= 0.86;
-          if (moving) qf = q;
+          if (moving || santa?.flies) qf = q;
           else qm = q;
         }
         slow = calm = 0;
         size();
-      } else if (moving) calm = 0;
+      } else if (moving || santa?.flies) calm = 0;
       /* at rest there is time to be sharp again */ else if (q < qm && slow < 0.03 && ++calm > 40) {
         q = Math.min(qm, q / 0.86);
         calm = 0;
@@ -1002,6 +1007,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     /* the film plays again: he comes back looking straight ahead */
     straight() {
       near = 0;
+      santa?.wait();
     },
     wink() {
       if (t >= END) t = WK - 0.08;

@@ -4,6 +4,7 @@ import { FA, FB, ON, UP, WK, END, flown, story } from './times.js';
 import { makeSound } from './sound.js';
 import { opening } from './opening.js';
 import { SHOTS, cover, shot } from './film.js';
+import { snowing } from './christmas/season.js';
 import headURL from './data/head.bin?url';
 import hairURL from './data/hair.bin?url';
 import statueURL from './data/statue.bin?url';
@@ -309,6 +310,7 @@ const start = async () => {
     wake();
   });
   requestAnimationFrame(frame);
+  if (snowing()) import('./christmas/snow.js').catch(() => {}); /* the page is whole without it */
   film.addEventListener('error', () => over || lost || retry().catch(picture));
   if (!root.classList.contains('was')) return begin();
   over = true;

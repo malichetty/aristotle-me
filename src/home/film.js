@@ -2,7 +2,7 @@
 // Five shots, for five shapes of screen. w and h: the screen it was framed for. l, r, a, b: how far the picture reaches
 // left, right, above and below the middle of the head, in the unit --s; px: that unit in video pixels.
 export const SHOTS = {
-  long: { w: 420, h: 796, l: 2.9, r: 2.9, a: 6.3, b: 5.8, px: 155 },
+  long: { w: 420, h: 796, l: 3.4, r: 3.4, a: 7.9, b: 6.9, px: 132 },
   phone: { w: 393, h: 660, l: 4.3, r: 4.3, a: 7.5, b: 6.2, px: 105 },
   tablet: { w: 820, h: 1170, l: 5.5, r: 5.5, a: 8.1, b: 6.7, px: 130 },
   square: { w: 1100, h: 950, l: 8.9, r: 8.9, a: 8.2, b: 6.8, px: 105 },

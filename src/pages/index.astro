@@ -5,8 +5,6 @@ import Shell from '../home/Shell.astro';
 import Letters from '../home/Letters.astro';
 import '../home/home.css';
 import { opening } from '../home/opening.js';
-import openWide from '../home/stills/open-wide.webp';
-import openTall from '../home/stills/open-tall.webp';
 import endWide from '../home/stills/end-wide.webp';
 import endMid from '../home/stills/end-mid.webp';
 import endTall from '../home/stills/end-tall.webp';
@@ -20,10 +18,10 @@ const films = Object.fromEntries(
   Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.mp4', ''), url]),
 );
 
-/* the film's last picture, for who comes back from another page */
-const lasts = Object.fromEntries(
-  Object.entries(import.meta.glob('../home/stills/last-*.webp', { query: '?url', import: 'default', eager: true })).map(
-    ([path, url]) => [path.match(/last-(\w+)/)![1], url],
+/* the film's first picture stands there until the film plays, its last one for who comes back from another page */
+const ends = Object.fromEntries(
+  Object.entries(import.meta.glob('../home/stills/{first,last}-*.webp', { query: '?url', import: 'default', eager: true })).map(
+    ([path, url]) => [path.match(/(\w+-\w+)\.webp/)![1], url],
   ),
 );
 
@@ -31,15 +29,12 @@ const lasts = Object.fromEntries(
    and fetches the film at once, instead of after the page's code has run. */
 const start = `(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement, opening = ${opening}, shot = ${shot}, cover = ${cover}, films = ${JSON.stringify(films)}, place = () => {
-    const at = opening(innerWidth, innerHeight), set = (k, v) => root.style.setProperty(k, v + 'px');
-    set('--h', innerHeight);
-    set('--x', innerWidth * at.x);
-    set('--y', innerHeight * (0.5 + at.down));
-    set('--s', innerHeight / at.far);
-    if (!root.classList.contains('was')) return;
-    const n = shot(at, innerWidth, innerHeight), b = cover(at, innerWidth, innerHeight, (${JSON.stringify(SHOTS)})[n]);
-    root.style.setProperty('--last', 'url(' + (${JSON.stringify(lasts)})[n] + ') ' + b.left + 'px ' + b.top + 'px / ' + b.width + 'px ' + b.height + 'px');
+  const root = document.documentElement, opening = ${opening}, shot = ${shot}, cover = ${cover}, films = ${JSON.stringify(films)};
+  const url = {};
+  const place = () => {
+    const W = innerWidth, H = innerHeight, at = opening(W, H), n = shot(at, W, H), b = cover(at, W, H, (${JSON.stringify(SHOTS)})[n]);
+    for (const k of ['first', 'last'])
+      root.style.setProperty('--' + k, 'url(' + (url[k] = (${JSON.stringify(ends)})[k + '-' + n]) + ') ' + b.left + 'px ' + b.top + 'px / ' + b.width + 'px ' + b.height + 'px');
   };
   root.classList.add('live');
   /* back from another page: the end at once. A refresh plays the film again */
@@ -47,6 +42,7 @@ const start = `(() => {
   try { seen = sessionStorage.seen && performance.getEntriesByType('navigation')[0]?.type != 'reload'; } catch {}
   if (seen) root.classList.add('was', 'me', 'rest');
   place();
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: url[seen ? 'last' : 'first'], fetchPriority: 'high' }));
   addEventListener('resize', place);
   const hevc = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"'),
     name = shot(opening(innerWidth, innerHeight), innerWidth, innerHeight),
@@ -55,7 +51,7 @@ const start = `(() => {
       if (!r.ok) throw new Error('film: ' + r.status);
       return r.arrayBuffer();
     };
-  window.film = { name, get, got: seen ? null : get(name) };
+  window.film = { name, get, url, got: seen ? null : get(name) };
   film.got?.catch(() => {}); /* play.js finds out */
   /* the page's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
   addEventListener('error', (e) => e.target.type == 'module' && document.body?.contains(e.target) && root.classList.remove('live'), true);
@@ -80,10 +76,7 @@ const websiteLd = {
     <source media="(max-aspect-ratio: 145/100)" srcset={endMid.src} />
     <img class="still" alt="" loading="lazy" src={endWide.src} />
   </picture>
-  <picture class="open" aria-hidden="true">
-    <source media="(max-aspect-ratio: 120/100)" srcset={openTall.src} />
-    <img alt="" fetchpriority="high" src={openWide.src} />
-  </picture>
+  <div class="open" aria-hidden="true"></div>
   <div class="films" aria-hidden="true">
     <video class="film" muted playsinline disablepictureinpicture disableremoteplayback></video>
   </div>

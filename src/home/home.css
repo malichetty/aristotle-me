@@ -14,7 +14,7 @@ body {
 }
 body {
   background: var(--wall);
-  color: var(--ink);
+  color: var(--cream);
   overflow: hidden;
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -23,8 +23,9 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
-html:not(.live) body {
-  background: var(--sky);
+html:not(.live) body,
+.was body {
+  background: var(--night);
 }
 
 .still {
@@ -38,41 +39,11 @@ html:not(.live) body {
   display: none;
 }
 
-/* Until the 3D is there: the statue as a cut-out, standing where the 3D will put him, on the same lit
-   wall. --h, --x, --y and --s come from opening.js. */
+/* until the film plays: its own first picture, where the film will stand (index.astro) */
 .open {
   position: fixed;
   inset: 0;
-  overflow: hidden;
-  background:
-    linear-gradient(
-      to top,
-      rgb(0 0 0 / 0.1),
-      rgb(0 0 0 / 0.0844) 11.25%,
-      rgb(0 0 0 / 0.05) 22.5%,
-      rgb(0 0 0 / 0.0156) 33.75%,
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at var(--x) 44%,
-      rgb(255 255 255 / 0.091),
-      rgb(255 255 255 / 0.0873) calc(var(--h) * 0.1),
-      rgb(255 255 255 / 0.0769) calc(var(--h) * 0.2),
-      rgb(255 255 255 / 0.0624) calc(var(--h) * 0.3),
-      rgb(255 255 255 / 0.0465) calc(var(--h) * 0.4),
-      rgb(255 255 255 / 0.0318) calc(var(--h) * 0.5),
-      rgb(255 255 255 / 0.0201) calc(var(--h) * 0.6),
-      rgb(255 255 255 / 0.0116) calc(var(--h) * 0.7),
-      rgb(255 255 255 / 0.0062) calc(var(--h) * 0.8),
-      rgb(255 255 255 / 0.0014) var(--h),
-      transparent calc(var(--h) * 1.2)
-    );
-}
-.open img {
-  position: absolute;
-  left: calc(var(--x) - var(--s) * 3.8004);
-  top: calc(var(--y) - var(--s) * 2.9518);
-  width: calc(var(--s) * 7.7974);
+  background: var(--first) no-repeat;
 }
 html:not(.live) .open,
 .was .open {
@@ -159,10 +130,9 @@ main {
 .words > * {
   grid-area: 1 / 1;
   font: inherit;
-  --edge: #4a4d6c;
+  --edge: #40528f;
 }
 .words .him {
-  color: var(--cream);
   --edge: #cfa994;
 }
 /* the widest one: a little smaller, or it runs into the back of his head as he turns */
@@ -350,8 +320,8 @@ nav a {
   display: flex;
   align-items: center;
   pointer-events: auto;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
   font:
     700 18px/1.3 'DM Sans',
     sans-serif;
@@ -383,12 +353,9 @@ nav a {
   white-space: nowrap;
   cursor: pointer;
 }
-/* on the blue, and in the finished picture */
-:is(.me, html:not(.live)) nav a {
-  --edge: #4a4d6c;
-}
-.me .sound {
-  --edge: #8f9cc4;
+/* on the night, and in the finished picture */
+:is(.me .sound, .me nav a, html:not(.live) nav a) {
+  --edge: #40528f;
 }
 .live .sound {
   display: flex;
@@ -436,7 +403,7 @@ nav a {
     opacity 0.4s,
     visibility 0.4s;
 }
-/* letters this small can't be read on the orange, so it waits for the blue, where the film comes to rest */
+/* letters this small can't be read on the orange, so it waits for the night, where the film comes to rest */
 .live:not(.me) .credits {
   opacity: 0;
   visibility: hidden;

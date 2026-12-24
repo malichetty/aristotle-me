@@ -11,8 +11,8 @@ export function opening(W, H) {
     low,
     /* the middle of the statue, as a share of the width, and how far below the middle he sits, as a share of the height */
     x: tall ? 0.5 : Math.max(0.66, Math.min(0.72, 0.7 - 0.02 * (wide - 1.6))),
-    down: tall ? (low ? 0.05 : 0.02) : 0,
+    down: tall ? (low ? 0.06 : 0.045) : 0,
     /* how far away the camera is */
-    far: tall ? Math.max(low ? 11.9 : 9.6, 5.3 / wide) * (1 + 0.24 * k * k * (3 - 2 * k)) : 8.9,
+    far: tall ? Math.max(low ? 12.6 : 9.6, 6.4 / wide) * (1 + 0.24 * k * k * (3 - 2 * k)) : 8.9,
   };
 }

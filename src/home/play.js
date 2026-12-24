@@ -13,6 +13,7 @@ const root = document.documentElement,
   after = (s) => new Promise((go) => setTimeout(go, s * 1000)),
   on = (...names) => root.classList.add(...names),
   off = (...names) => root.classList.remove(...names);
+window.film.begun = true; /* for index.astro */
 let snd,
   real = null /* the live 3D, once it is there */,
   lost = false,
@@ -25,6 +26,7 @@ let snd,
   left = 8 /* seconds of patience until the film shows */,
   woken = -9e9 /* when a press last started the film */,
   stuck = 0 /* seconds the film has stood still */,
+  words /* settles when the first words have been read */,
   last = 0;
 /* where the cursor is (px, py) and where he looks, a little behind it (x, y) */
 const look = { px: 0, py: 0, x: 0, y: 0, seen: -9e9, live: 0 };
@@ -84,11 +86,18 @@ const go = () =>
       if (e.name == 'NotAllowedError') left = Math.min(left, 3);
     },
   );
+/* a press before the film may start: remembered by the browser, so that it doesn't refuse the film then */
+const allow = () => {
+  film.play().catch(() => {});
+  film.pause();
+};
 /* first the words, whole, and a moment to read them. Only then does the statue come apart */
 const read = async () => {
   reading = true;
   const letters = document.querySelector('.him').getAnimations?.({ subtree: true }) ?? [];
   await Promise.race([Promise.allSettled(letters.map((a) => a.finished)), after(2.5)]);
+  /* opened in another tab: the moment begins when somebody looks */
+  if (document.hidden) await new Promise((go) => document.addEventListener('visibilitychange', go, { once: true }));
   await after(0.6);
   reading = false;
 };
@@ -121,8 +130,9 @@ const frame = (ts) => {
   look.y += (look.py - look.y) * (1 - Math.exp(-dt * 5));
   root.style.setProperty('--mx', look.x.toFixed(3));
   root.style.setProperty('--my', look.y.toFixed(3));
-  /* the film doesn't come, or something outside the page stopped it: nobody waits for the links longer than this */
-  stuck = film.paused && !over && !cutting && !reading ? stuck + Math.min(raw, 1) : 0;
+  /* the film is here but stands still, stopped by something outside the page: nobody waits for the links longer than this.
+     A film that is still on its way has its own limit, in start() */
+  stuck = film.src && film.paused && !over && !cutting && !reading ? stuck + Math.min(raw, 1) : 0;
   if (stuck > 3) on('back');
   if (!cutting) {
     /* the sound button is big until the brain leaves */
@@ -144,7 +154,7 @@ const frame = (ts) => {
       } else snd.at(END);
     } else {
       if (t > 6 && film.playbackRate != 1) film.playbackRate = 1;
-      if (t > 0) snd.at(t);
+      if (t > 0 || reading) snd.at(t);
     }
   }
   requestAnimationFrame(frame);
@@ -181,7 +191,7 @@ const again = async () => {
     if (root.classList.contains('rest')) on('back');
     off('real', 'rest', 'me', 'cut');
     cutting = false;
-    await read();
+    await (words = read());
     if (id == turn) await play();
   } catch (e) {
     console.error(e);
@@ -226,10 +236,13 @@ const start = async () => {
   btn.addEventListener('click', () => {
     pressed = true;
     keep(snd.on ? 'off' : 'on');
-    if (snd.on) return snd.mute();
-    snd.ask();
-    if (now() > 0) again();
-    else if (film.src && !reading) {
+    const was = snd.on;
+    if (was) snd.mute();
+    else snd.ask();
+    if (film.paused && !cutting && !over && (reading || !film.src)) allow();
+    else if (was) return;
+    else if (now() > 0) again();
+    else {
       left = 8;
       go();
     }
@@ -239,8 +252,9 @@ const start = async () => {
     addEventListener(n, (e) => {
       if (other(e)) return;
       snd.press();
+      if (!film.paused || cutting || over) return;
+      if (reading || !film.src) return allow();
       /* it was refused, or a phone call stopped it */
-      if (!film.src || !film.paused || cutting || reading || over) return;
       woken = performance.now();
       left = 8;
       go();
@@ -253,7 +267,9 @@ const start = async () => {
   };
   addEventListener('pointerdown', press);
   addEventListener('keydown', press);
-  document.querySelector('nav').addEventListener('focusin', () => on('back'));
+  const nav = document.querySelector('nav');
+  nav.addEventListener('focusin', () => on('back'));
+  if (nav.contains(document.activeElement)) on('back');
   /* a scroll that began before the film doesn't rush it either */
   let rolled = 0,
     calm = false;
@@ -288,7 +304,7 @@ const start = async () => {
     if (document.hidden) film.pause();
     else if (film.src) go();
   });
-  film.addEventListener('playing', () => on('ready'));
+  film.addEventListener('playing', () => reading || on('ready'));
   film.addEventListener('ended', () => {
     over = true;
     snd.at(END);
@@ -305,10 +321,11 @@ const start = async () => {
     if (plain) return picture();
     plain = true;
     await put(film.dataset.shot || window.film.name);
+    await words;
     await go();
   };
   film.addEventListener('error', () => over || lost || retry().catch(picture));
-  const words = read();
+  words = read();
   await put(window.film.name, window.film.got).catch(retry);
   await words;
   await go();

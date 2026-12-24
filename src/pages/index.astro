@@ -47,6 +47,8 @@ const start = `(() => {
   film.got.catch(() => {}); /* play.js finds out */
   /* the page's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
   addEventListener('error', (e) => e.target.type == 'module' && document.body?.contains(e.target) && root.classList.remove('live'), true);
+  /* or it hangs: nobody waits longer than for the film (play.js says when it has begun) */
+  setTimeout(() => film.begun || root.classList.remove('live'), 8000);
 })()`;
 
 const websiteLd = {

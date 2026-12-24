@@ -295,17 +295,24 @@ nav {
   pointer-events: none;
 }
 .live.rest:not(.back) nav a {
-  animation: pop 0.45s calc(1.05s + var(--k) * 0.12s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  --wait: calc(1.05s + var(--k) * 0.12s);
+  animation:
+    pop 0.45s var(--wait) cubic-bezier(0.3, 1.7, 0.5, 1) backwards,
+    unseen calc(var(--wait) + 0.1s) steps(1);
 }
-/* no presses on a link nobody can see yet */
+/* no presses on a link nobody can see yet. By itself, because inside "pop" it makes a slow phone show all three at once */
+@keyframes unseen {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
 @keyframes pop {
   0% {
-    pointer-events: none;
     opacity: 0;
     transform: translateY(0.9em) scale(0.6);
   }
   30% {
-    pointer-events: auto;
     opacity: 1;
   }
 }

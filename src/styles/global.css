@@ -646,6 +646,7 @@ body {
   .marker.wait {
     background-size: 0% 82%;
     color: inherit;
+    transition: none;
   }
 
   .title {

@@ -221,7 +221,7 @@ main {
     transform: perspective(3em);
   }
 }
-/* the one that stays: they flip up. "Short for Aris" stops there, then the rest of the name slides out of it */
+/* the one that stays: they flip up. Then the short name comes down out of the long one, from the same letters above it */
 .live.rest h1 b {
   transform-origin: 50% 88%;
   animation: flip 0.5s calc(0.12s + var(--n) * 26ms) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
@@ -238,20 +238,24 @@ main {
     transform: perspective(3em);
   }
 }
-.live.rest h1 .tail {
-  animation: out 0.45s 0.95s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+.live.rest h1 .small i:last-child {
+  transform-origin: 0 0;
+  animation: drop 0.55s 1s cubic-bezier(0.4, 1.35, 0.5, 1) backwards;
 }
-@keyframes out {
+.live.rest h1 .small i:last-child b {
+  animation: none;
+}
+@keyframes drop {
   0% {
     opacity: 0;
-    transform: translateX(calc(var(--m) * -0.5em));
+    transform: translate(-0.86em, -1.49em) scale(1.515);
   }
-  12% {
+  1% {
     opacity: 1;
   }
 }
 /* back from another page: they simply stand there */
-.live.was.rest :is(h1 b, h1 .tail, nav a) {
+.live.was.rest :is(h1 b, h1 .small i:last-child, nav a) {
   animation: none;
 }
 /* the headline for screen readers: whole, not in letters */
@@ -519,6 +523,10 @@ nav a:active,
   }
   .words .answer {
     font-size: 1em;
+  }
+  /* the long name ends before the sound button beside it */
+  .words h1 {
+    font-size: min(1em, (100vw - 2 * var(--px) - 62px) / 5.72);
   }
   nav {
     gap: 9px;

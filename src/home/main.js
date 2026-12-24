@@ -1,5 +1,6 @@
-// One brain, two heads. The marble Aristotle comes apart, his brain and his sunglasses fly over, the same layers close around the brain and it is Aris.
-// He puts the sunglasses on, lifts them and winks. It plays once. Everything hangs on one number, time t.
+// The 3D scene. One brain, two heads: the marble Aristotle comes apart, his brain and his sunglasses fly over, the same layers close
+// around the brain and it is Aris. He puts the sunglasses on, lifts them and winks. Everything hangs on one number, time t.
+// Visitors see the recorded film first (play.js). For them this builds only what stands there when it is over: Aris, live.
 import * as T from 'three';
 import { opening } from './opening.js';
 import { makeHead, makeDraw, U, M, TURN, SHAVE, LOOSE } from './head.js';
@@ -7,19 +8,14 @@ import { makePeel } from './peel.js';
 import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
-import { makeSound } from './sound.js';
-import headURL from './data/head.bin?url';
-import hairURL from './data/hair.bin?url';
+import { SHOTS } from './film.js';
+import { FA, FB, ON, UP, WK, END, EZ } from './times.js';
 import insideURL from './data/inside.bin?url';
-import statueURL from './data/statue.bin?url';
-const root = document.documentElement,
-  V3 = T.Vector3,
+/* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
+const FILM = import.meta.env.DEV && location.search == '?film';
+const V3 = T.Vector3,
   clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
   mix = (a, b, t) => a + (b - a) * t,
-  EZ = (x) => {
-    x = clamp(x, 0, 1);
-    return x * x * x * (x * (6 * x - 15) + 10);
-  },
   SM = (a, b, x) => {
     x = clamp((x - a) / (b - a), 0, 1);
     return x * x * (3 - 2 * x);
@@ -27,45 +23,24 @@ const root = document.documentElement,
 const HIM = '#ff4b1f',
   ME = '#a8c6ff',
   YAW = -0.8,
-  LX = 11.5,
-  END = 9.25,
-  FA = 2.05,
-  FB = 4.15,
-  ON = 6.42,
-  UP = 7.55,
-  WK = 8.02;
+  LX = 11.5;
 /* building the scene is heavy work. A gap between the parts lets a tap on a link through */
 const gap = () => new Promise((go) => setTimeout(go));
-/* one file of shapes: fetched here, so the page's preload counts, and unpacked in a worker */
-const load = async (url) => {
-  const w = new Worker(new URL('./unpack-worker.js', import.meta.url), { type: 'module' });
+/* one file of shapes, unpacked in a worker */
+const unpack = async (got) => {
+  const packed = await got,
+    w = new Worker(new URL('./unpack-worker.js', import.meta.url), { type: 'module' });
   try {
-    const done = new Promise((go, fail) => {
+    return await new Promise((go, fail) => {
       w.onmessage = (e) => go(e.data);
-      w.onerror = w.onmessageerror = () => fail(new Error(`${url}: not unpacked`));
+      w.onerror = w.onmessageerror = () => fail(new Error('shapes not unpacked'));
+      w.postMessage(packed, [packed]);
     });
-    done.catch(() => {}); /* waited for below */
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${url}: ${res.status}`);
-    const packed = await res.arrayBuffer();
-    w.postMessage(packed, [packed]);
-    return await done;
   } finally {
     w.terminate();
   }
 };
-let snd,
-  lost = false;
-/* no 3D, or no longer: the finished picture */
-const picture = () => {
-  lost = true;
-  snd?.mute();
-  root.classList.remove('live', 'ready', 'hold', 'me', 'rest', 'cut');
-  root.style.setProperty('--mx', 0);
-  root.style.setProperty('--my', 0);
-  document.querySelector('.stage')?.remove();
-};
-async function start() {
+export async function live({ snd, shapes, look: eye, picture }) {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   r.shadowMap.enabled = true;
   r.shadowMap.type = T.PCFShadowMap;
@@ -73,44 +48,20 @@ async function start() {
   r.toneMappingExposure = 1.205;
   r.autoClear = true;
   r.debug.checkShaderErrors = false; /* asking for errors waits for every program */
-  r.domElement.addEventListener('webglcontextlost', picture);
-  const files = Promise.all([headURL, hairURL, insideURL, statueURL].map(load));
+  let lost = false;
+  r.domElement.addEventListener('webglcontextlost', () => {
+    lost = true;
+    picture();
+  });
+  const files = Promise.all([
+    unpack(shapes.head),
+    unpack(shapes.hair),
+    unpack(shapes.statue),
+    FILM && unpack(fetch(insideURL).then((x) => x.arrayBuffer())),
+  ]);
   files.catch(() => {}); /* waited for further down */
   let t = 0,
-    wait = 1.2,
-    warm = true,
-    cutting = false,
-    pressed = false;
-  /* sound: on unless the visitor muted it last time. Set up before the heavy work, so an early press counts */
-  const btn = document.querySelector('.sound'),
-    /* a press for something else: a link, the button, finding the way with the keyboard */
-    other = (e) =>
-      e.target.closest?.('a,button') ||
-      e.metaKey ||
-      e.ctrlKey ||
-      e.altKey ||
-      e.repeat ||
-      e.key == 'Tab' ||
-      e.key == 'Shift',
-    keep = (v) => {
-      try {
-        localStorage.sound = v;
-      } catch {} /* storage can be blocked */
-    },
-    muted = () => {
-      try {
-        return localStorage.sound == 'off';
-      } catch {}
-    };
-  snd = makeSound({ FA, FB, ON, UP, WK }, (on) => {
-    btn.classList.toggle('on', on);
-    btn.lastElementChild.textContent = on ? 'Mute' : 'Play with sound';
-    if (on && t == 0) wait = Math.min(wait, pressed ? 0.05 : 1.2);
-  });
-  if (!muted()) snd.ask();
-  /* a finger only counts for the browser when it lifts */
-  for (const n of ['pointerdown', 'pointerup', 'keydown'])
-    addEventListener(n, (e) => other(e) || snd.press());
+    warm = true;
   r.domElement.className = 'stage';
   r.domElement.setAttribute('aria-hidden', 'true');
   const s = new T.Scene(),
@@ -174,8 +125,10 @@ async function start() {
         c: { value: new T.Vector2(0.68, 0.5) },
         as: { value: 1.6 },
         ring: { value: 0 },
+        box: { value: new T.Vector4(0, 0, 1, 1) } /* the part of the screen that is drawn */,
       },
-      vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}',
+      vertexShader:
+        'varying vec2 u;uniform vec4 box;void main(){u=uv*box.zw+box.xy;gl_Position=vec4(position.xy,1.,1.);}',
       fragmentShader:
         'varying vec2 u;uniform vec3 a,b;uniform vec2 c;uniform float e,as,ring;void main(){float t=smoothstep(e-.42,e+.42,u.x+(u.y-.5)*.30);vec3 k=mix(a,b,t);vec2 d=(u-c)*vec2(as,1.);k+=(1.-k)*.26*exp(-dot(d,d)*4.2)*mix(.35,1.,t);{float R=length(d)-ring*1.15;k+=(1.-k)*.55*(1.-ring)*(1.-ring)*step(.001,ring)*(exp(-R*R*90.)+.5*exp(-dot(d,d)*7.));}k*=1.-.10*smoothstep(.45,0.,u.y)*mix(1.,.8,t);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(k+(n-.5)/255.,1.);}',
     }),
@@ -190,15 +143,15 @@ async function start() {
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
     PA = right.clone().multiplyScalar(LX);
   /* ---------- the two heads and what is in them ---------- */
-  const [headRaw, hairRaw, insideRaw, statueRaw] = await files;
+  const [headRaw, hairRaw, statueRaw, insideRaw] = await files;
   const H = makeHead(eA, headRaw, hairRaw);
   await gap();
-  const IN = makeInside(eA, insideRaw);
+  const IN = FILM ? makeInside(eA, insideRaw) : { P: {} };
   await gap();
-  const ST = makeStatue(eS, statueRaw);
+  const ST = makeStatue(eS, statueRaw, FILM ? null : 'shades');
   await gap();
   const DR = makeDraw(r, H, eA),
-    PL = makePeel(H, eA);
+    PL = FILM ? makePeel(H, eA) : {};
   await gap();
   const GA = new T.Group(),
     GS = new T.Group();
@@ -279,7 +232,7 @@ async function start() {
     mS.push(q);
   }
   /* the brain is one mesh from here on */
-  {
+  if (FILM) {
     const L = bA.children;
     let nv = 0,
       ni = 0;
@@ -419,21 +372,24 @@ async function start() {
       const o = 0.055 * SM(0.03, 0.25, sk); /* clear of the scalp, so no hair shows on its inside */
       h.position.set(0, 0.86 * sk + 0.3 * hk + o, (-1.0 * sk - 0.42 * hk) * SQ - o);
     }
-    at(PL.scalp, sk, 0, 0.86, -1.0);
-    at(PL.earL, K(2, 0), 1.0, 0, 0.2);
-    at(PL.earR, K(2, 0.3), -1.0, 0, 0.2);
-    PL.nose.position.set(0, -0.05 * fk, (2.35 * fk + 0.6 * nk) * SQ);
-    for (const [n, l, w] of [
-      ['scalp', 1, 0],
-      ['earL', 2, 0],
-      ['earR', 2, 0.3],
-      ['nose', 4, 0],
-      ['face', 4, 0],
-    ])
-      PL[n].children[1].visible = K(l, w) > 0.006;
-    PL.neck.children[1].visible = K(4, 0) > 0.006;
     const f = K(4, 0);
-    for (const o of [PL.face, H.brow, H.lash, H.stub]) at(o, f, 0, -0.05, 2.35);
+    for (const o of [H.brow, H.lash, H.stub]) at(o, f, 0, -0.05, 2.35);
+    if (FILM) {
+      at(PL.scalp, sk, 0, 0.86, -1.0);
+      at(PL.earL, K(2, 0), 1.0, 0, 0.2);
+      at(PL.earR, K(2, 0.3), -1.0, 0, 0.2);
+      at(PL.face, f, 0, -0.05, 2.35);
+      PL.nose.position.set(0, -0.05 * fk, (2.35 * fk + 0.6 * nk) * SQ);
+      for (const [n, l, w] of [
+        ['scalp', 1, 0],
+        ['earL', 2, 0],
+        ['earR', 2, 0.3],
+        ['nose', 4, 0],
+        ['face', 4, 0],
+      ])
+        PL[n].children[1].visible = K(l, w) > 0.006;
+      PL.neck.children[1].visible = K(4, 0) > 0.006;
+    }
     H.eyes.forEach((e, i) => {
       e.position.copy(C[i]);
       e.position.z += 1.25 * SQ * K(6, i * 0.4);
@@ -531,9 +487,12 @@ async function start() {
     q = 1,
     pr = 1;
   const SZ = new T.Vector2();
+  /* recording: the shot, and its picture in screen pixels: left, top, width, height. It reaches past the screen it is framed for */
+  let cast = null,
+    box = null;
   const size = () => {
-    W = innerWidth;
-    Hh = innerHeight;
+    W = cast?.w ?? innerWidth;
+    Hh = cast?.h ?? innerHeight;
     from = opening(W, Hh);
     if (tall != from.tall) look = ''; /* turned: his look at the words is another one there */
     tall = from.tall;
@@ -541,8 +500,26 @@ async function start() {
     pr = Math.min(devicePixelRatio || 1, 2) * q;
     const cap = Math.sqrt((tall ? 2.4e6 : 4.4e6) / (W * Hh));
     pr = Math.min(pr, cap);
-    r.setPixelRatio(pr);
-    r.setSize(W, Hh, false);
+    if (FILM && cast) {
+      const u = Hh / from.far;
+      box = [
+        W * from.x - cast.l * u,
+        Hh * (0.5 + from.down) - cast.a * u,
+        (cast.l + cast.r) * u,
+        (cast.a + cast.b) * u,
+      ];
+      wall.material.uniforms.box.value.set(box[0] / W, 1 - (box[1] + box[3]) / Hh, box[2] / W, box[3] / Hh);
+      r.setPixelRatio(1);
+      /* even numbers: video wants them */
+      r.setSize(
+        2 * Math.round(((cast.l + cast.r) * cast.px) / 2),
+        2 * Math.round(((cast.a + cast.b) * cast.px) / 2),
+        false,
+      );
+    } else {
+      r.setPixelRatio(pr);
+      r.setSize(W, Hh, false);
+    }
     r.getDrawingBufferSize(SZ);
     for (const m of [H.hair, H.brow, H.lash, H.stub]) m.material.uniforms.rs.value.copy(SZ);
     lod(tall ? 0.44 : 0.6);
@@ -554,15 +531,11 @@ async function start() {
       }
     });
   };
-  if (lost) return;
-  document.querySelector('.open').after(r.domElement);
+  if (lost) throw new Error('the 3D card is gone');
+  document.querySelector('.films').append(r.domElement);
   size();
   /* ---------- time ---------- */
-  let rate = 1,
-    last = 0,
-    clock = 0,
-    px = 0,
-    py = 0,
+  let clock = 0,
     hx_ = 0,
     hy_ = 0,
     frames = 0,
@@ -573,21 +546,11 @@ async function start() {
     qf = 1,
     qm = 1,
     calm = 0,
-    hold = false,
-    shown = -1,
     half = false,
     skipT = 0,
-    live = 0,
-    seen = -9e9,
-    after = 0;
+    near = 0;
   const TOUCH = !matchMedia('(hover:hover)').matches;
   const life = makeLife(M.shapes);
-  const say = (me) => {
-    if (warm || me === shown) return;
-    shown = me;
-    root.classList.toggle('me', !!me);
-    if (!me) root.classList.remove('rest');
-  };
   /* what he makes of the link under the cursor */
   let face = '',
     faceT = 0,
@@ -599,7 +562,7 @@ async function start() {
       if (n == face) return;
       face = n;
       if (n) faceT = clock;
-      live = performance.now();
+      eye.live = performance.now();
     };
     n ? go() : (off = setTimeout(go, 140));
   };
@@ -649,7 +612,7 @@ async function start() {
       hit = (p) => (p > 0 && p < 1 ? Math.sin(Math.PI * Math.sqrt(p)) * (1 - p) : 0),
       hA = hit((t - FB) / 0.3),
       c = EZ(t / 1.9) * (1 - EZ((t - 4.62) / 1.5)),
-      seeS = e < 0.999,
+      seeS = FILM && e < 0.999,
       seeA = e > 0.001;
     GS.visible = seeS;
     GA.visible = seeA;
@@ -690,7 +653,7 @@ async function start() {
       const o = life.step(dt),
         m = 1 - c;
       const shut = t < 6.02;
-      lid += (shut - lid) * (1 - Math.exp(-dt * rate * (shut ? 24 : 9)));
+      lid += (shut - lid) * (1 - Math.exp(-dt * (shut ? 24 : 9)));
       for (const k of [0, 1]) o.w[k] = Math.max(o.w[k], lid * 0.98);
       {
         const w = EZ((t - WK) / 0.13) * (1 - EZ((t - WK - 0.44) / 0.2));
@@ -784,9 +747,12 @@ async function start() {
     cam.aspect = asp;
     cam.fov = fov;
     const X = (cx - 0.5) * W;
-    cam.setViewOffset(W, Hh, -X, -Hh * from.down, W, Hh);
+    if (FILM && box) cam.setViewOffset(W, Hh, -X + box[0], -Hh * from.down + box[1], box[2], box[3]);
+    else cam.setViewOffset(W, Hh, -X, -Hh * from.down, W, Hh);
     cam.updateMatrixWorld();
-    wall.material.uniforms.e.value = mix(1.62, -0.62, e);
+    /* the film reaches past the widest screens, and there too it is all orange first and all blue in the end */
+    const past = FILM ? 0.6 * ((1 - e) ** 6 - e ** 6) : 0;
+    wall.material.uniforms.e.value = mix(1.62, -0.62, e) + past;
     wall.material.uniforms.c.value.set(cx, 0.56);
     wall.material.uniforms.as.value = asp;
     key.target.position.copy(e < 0.5 ? v2.set(0, 0, 0) : PA);
@@ -801,13 +767,12 @@ async function start() {
     FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     if (seeS) GS.visible = FR.intersectsSphere(BS.set(v2.set(0, 0.1, 0), 3.6));
     if (seeA) GA.visible = FR.intersectsSphere(BS.set(v2.copy(PA).setY(0.1), 3.6));
-    say(e > 0.3 ? 1 : 0);
     fx();
   };
   const NC = 90,
     chips = new T.InstancedMesh(new T.TetrahedronGeometry(0.05), ST.chip, NC),
     CH = [];
-  {
+  if (FILM) {
     const h = (i) => {
       const x = Math.sin(i * 127.1) * 43758.5453;
       return x - Math.floor(x);
@@ -867,7 +832,7 @@ async function start() {
     gl = (x) => (x > 0 && x < 1 ? Math.sin(Math.PI * x) ** 1.5 : 0);
   const m4 = new T.Matrix4(),
     fx = () => {
-      chips.visible = t > 0 && t < 2.6;
+      chips.visible = FILM && t > 0 && t < 2.6;
       if (chips.visible) {
         CH.forEach((o, i) => {
           const a = t - o.t,
@@ -899,7 +864,7 @@ async function start() {
         star.scale.setScalar((gl(g2) == g ? 0.46 : 0.6) * g);
         star.material.rotation = g1 < 1 ? 0.5 * g1 : 0.178 + 1.087 * (t - 8.4);
       }
-      if (!warm && !cutting) snd.at(t);
+      if (!warm) snd.at(t);
     };
   const cy0 = 0.16,
     FR = new T.Frustum(),
@@ -908,50 +873,30 @@ async function start() {
   const BL = M.shapes.indexOf('blinkL'),
     SQI = M.shapes.indexOf('squint'),
     BDL = M.shapes.indexOf('wide');
-  let lid = 1,
-    vel = 0;
-  const frame = (ts) => {
+  let lid = 1;
+  /* one frame of the live Aris, called by play.js: dt is how much time passes, raw how late the frame came */
+  const frame = (ts, dt, raw) => {
     if (lost) return;
-    const raw = (ts - (last || ts - 16)) / 1000,
-      dt = Math.min(0.034, raw);
-    last = ts;
     clock += dt;
     frames++;
-    root.style.setProperty('--mx', hx_.toFixed(3));
-    root.style.setProperty('--my', hy_.toFixed(3));
-    hx_ += (px - hx_) * (1 - Math.exp(-dt * 5));
-    hy_ += (py - hy_) * (1 - Math.exp(-dt * 5));
-    /* the statue waits a little for a press that lets the sound in */
-    const held = t == 0 && snd.waiting;
-    if (held != hold) root.classList.toggle('hold', (hold = held));
+    /* he takes over looking straight ahead, like the film's last picture, and only then turns to the cursor */
+    near = Math.min(1, near + dt / 0.9);
+    hx_ = eye.x * EZ(near);
+    hy_ = eye.y * EZ(near);
     const moving = t < END;
-    if (moving) {
-      if (t > 6.0) rate = 1;
-      if (wait > 0) wait -= dt;
-      else {
-        vel += (rate - vel) * (1 - Math.exp(-dt * 14));
-        t = clamp(t + dt * vel, 0, END);
-      }
-    } else {
-      rate = 1;
-      vel = 0;
-    }
-    /* the second headline makes way for the one that stays, 3 seconds after the wink */
-    after = moving ? 0 : after + dt;
-    if (after > WK + 0.64 + 3 - END) root.classList.add('rest');
+    if (moving) t = Math.min(END, t + dt);
     /* phones have no cursor: he looks about by himself, a finger takes over */
-    if (TOUCH && t >= END && ts - seen > 2600) {
+    if (TOUCH && !moving && ts - eye.seen > 2600) {
       const k = clock * 0.55;
-      px = 0.62 * Math.sin(k) * Math.cos(k * 0.31);
-      py = 0.55 * Math.sin(k * 0.73 + 1.2);
-      live = ts;
+      eye.px = 0.62 * Math.sin(k) * Math.cos(k * 0.31);
+      eye.py = 0.55 * Math.sin(k * 0.73 + 1.2);
+      eye.live = ts;
     }
-    if (Math.abs(px - hx_) + Math.abs(py - hy_) > 0.004) live = ts;
+    if (Math.abs(eye.px - hx_) + Math.abs(eye.py - hy_) > 0.004) eye.live = ts;
     /* nobody moves anything: every second frame is enough for breathing and blinking, and saves the battery */
-    half = !moving && (ts - live > 1200 || TOUCH) && !half;
+    half = !moving && (ts - eye.live > 1200 || TOUCH) && !half;
     if (half) {
       skipT += dt;
-      requestAnimationFrame(frame);
       return;
     }
     pose(dt + skipT);
@@ -982,50 +927,7 @@ async function start() {
         size();
       }
     }
-    if (!root.classList.contains('ready')) root.classList.add('ready');
-    requestAnimationFrame(frame);
   };
-  /* a tap while it plays: faster. A tap on me at the end: another wink */
-  /* half a second in still counts as waiting, so a double click on the button doesn't rush the film */
-  const still = () => warm || t < 0.5;
-  const poke = () => {
-    if (still()) return;
-    if (t < END) {
-      if (t < 6) {
-        rate = 4;
-        wait = 0;
-      }
-    } else t = WK - 0.08;
-  };
-  let cut = 0;
-  const again = () => {
-    root.classList.add('cut');
-    cutting = true;
-    clearTimeout(cut);
-    cut = setTimeout(() => {
-      cutting = false;
-      t = 0;
-      vel = 0;
-      rate = 1;
-      wait = 0.75;
-      look = '';
-      lid = 1;
-      if (q > qf) {
-        q = qf;
-        size();
-      }
-      snd.rewind();
-      root.classList.remove('cut');
-    }, 260);
-  };
-  btn.addEventListener('click', () => {
-    pressed = true;
-    keep(snd.on ? 'off' : 'on');
-    if (snd.on) return snd.mute();
-    snd.ask();
-    if (t > 0) again();
-    else wait = Math.min(wait, 0.35);
-  });
   document.querySelectorAll('nav a').forEach((a) => {
     const n = a.dataset.face;
     a.addEventListener('pointerenter', () => feel(n));
@@ -1035,71 +937,70 @@ async function start() {
     a.addEventListener('focus', () => a.matches(':focus-visible') && feel(n));
     a.addEventListener('blur', () => feel(''));
   });
-  /* while the page is still silent, the first press is for the sound. The ones after it are for the film */
-  const press = (e) => {
-    if (other(e)) return;
-    if (still()) wait = Math.min(wait, 0.35);
-    else if (pressed || !snd.waiting || t >= END) poke();
-    pressed = true;
-  };
-  addEventListener('pointerdown', press);
-  addEventListener('keydown', press);
-  /* a scroll that began while he waited doesn't rush it either */
-  let rolled = 0,
-    early = false;
-  addEventListener(
-    'wheel',
-    () => {
-      const now = performance.now();
-      if (still()) early = true;
-      else if (now - rolled > 200) early = false;
-      rolled = now;
-      if (t < END && !early) poke();
-    },
-    { passive: true },
-  );
-  addEventListener(
-    'pointermove',
-    (e) => {
-      seen = live = performance.now();
-      px = (e.clientX / innerWidth) * 2 - 1 - (tall ? 0 : 0.36);
-      py = -((e.clientY / innerHeight) * 2 - 1);
-    },
-    { passive: true },
-  );
-  root.addEventListener('pointerleave', () => {
-    px = py = 0;
-  });
   let rt;
   addEventListener('resize', () => {
     clearTimeout(rt);
     rt = setTimeout(size, 60);
   });
-  document.addEventListener('visibilitychange', () => {
-    last = 0;
-    snd.away(document.hidden);
-  });
+  /* the film's last picture, counted in 60ths of a second */
+  const LAST = Math.round(END * 60);
+  if (FILM) {
+    /* the recorder asks for frame after frame, each a 60th of a second on */
+    let i = 0;
+    window.film = {
+      shots: Object.keys(SHOTS),
+      begin(name) {
+        cast = SHOTS[name];
+        size();
+        i = 0;
+        return [r.domElement.width, r.domElement.height];
+      },
+      next() {
+        if (i > LAST) return null;
+        t = clock = i / 60;
+        pose(i++ ? 1 / 60 : 0);
+        key.shadow.needsUpdate = true;
+        DR(s, cam);
+        return r.domElement.toDataURL('image/png');
+      },
+    };
+    return;
+  }
+  /* he has lived through the film too, so he stands exactly as its last picture shows him */
+  for (let i = 0; i <= LAST; i++) {
+    t = clock = i / 60;
+    pose(i ? 1 / 60 : 0);
+  }
   /* the graphics card builds its programs on the side, without holding up the page */
-  pose(0.016);
   await r.compileAsync(s, cam);
-  /* warm up everything once, so nothing stutters later */
-  for (const x of [3, 5.15, 7.2, WK + 0.2, END, 0]) {
-    t = x;
-    pose(0.016);
+  /* and everything is drawn once, so nothing stutters later. One thing at a time, so a tap on a link still gets through */
+  const things = [];
+  s.traverseVisible((o) => o.material && o.geometry && things.push(o));
+  for (const o of things) o.visible = false;
+  for (const o of things) {
+    o.visible = true;
     key.shadow.needsUpdate = true;
-    GA.visible = GS.visible = true;
+    DR(s, cam);
+    o.visible = false;
+    await gap();
+  }
+  for (const o of things) o.visible = true;
+  for (const x of [WK + 0.2, t]) {
+    t = x;
+    pose(0);
+    key.shadow.needsUpdate = true;
     DR(s, cam);
     await gap();
   }
-  t = 0;
-  if (snd.waiting) wait = 3;
   warm = false;
-  pose(0.016);
-  requestAnimationFrame(frame);
-}
-if (root.classList.contains('live')) {
-  start().catch((e) => {
-    console.error(e);
-    picture();
-  });
+  return {
+    frame,
+    /* the film plays again: he comes back looking straight ahead */
+    straight() {
+      near = 0;
+    },
+    wink() {
+      if (t >= END) t = WK - 0.08;
+    },
+  };
 }

@@ -1,7 +1,8 @@
 /* The homepage's one screen. Classes on <html>:
-   live   motion is allowed, so the 3D will take over (without it: the finished picture)
-   ready  the 3D is on screen
-   hold   the statue waits a moment for a press that lets the sound in
+   live   motion is allowed, so the film will take over (without it: the finished picture)
+   ready  the film is on screen
+   real   the live 3D is, over the film's last picture
+   hold   still silent, and the sound button is big
    me     it has become Aris
    rest   a few seconds later, the headline that stays
    cut    a quick fade while it starts over */
@@ -79,21 +80,38 @@ html:not(.live) .open {
   transition: visibility 0s 0.5s;
 }
 
-.stage {
+/* the film, and over its last picture the live 3D */
+.films {
   position: fixed;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.ready .films {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+html:not(.live) .films {
+  display: none;
+}
+.film {
+  position: absolute;
+  max-width: none;
+}
+.stage {
+  position: absolute;
   inset: 0;
   width: 100% !important;
   height: 100% !important;
-  display: block;
   opacity: 0;
-  transition: opacity 0.45s;
 }
-.ready .stage {
+.real .stage {
   opacity: 1;
+  transition: opacity 0.3s;
 }
-.cut .stage {
+.cut .films {
   opacity: 0;
-  transition-duration: 0.22s;
+  transition: opacity 0.22s;
 }
 
 main {
@@ -256,15 +274,12 @@ nav a {
 .live .sound {
   display: flex;
 }
-.live:not(.ready) .sound {
-  visibility: hidden;
-}
 .hold .sound {
   font-size: 22px;
   padding: 17px 28px 18px;
   gap: 13px;
 }
-.ready:not(.hold) .sound {
+.live:not(.hold) .sound {
   animation: appear 0.35s;
 }
 @keyframes appear {
@@ -298,7 +313,9 @@ nav a {
   font-size: 11px;
   padding: 14px;
   text-decoration: none;
-  transition: opacity 0.4s, visibility 0.4s;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
 }
 /* letters this small can't be read on the orange, so it waits for the blue, where the film comes to rest */
 .live:not(.me) .credits {

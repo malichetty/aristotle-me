@@ -11,16 +11,19 @@ import endMid from '../home/stills/end-mid.webp';
 import endTall from '../home/stills/end-tall.webp';
 import endPhone from '../home/stills/end-phone.webp';
 import share from '../home/stills/share.jpg';
-import headURL from '../home/data/head.bin?url';
-import hairURL from '../home/data/hair.bin?url';
-import insideURL from '../home/data/inside.bin?url';
-import statueURL from '../home/data/statue.bin?url';
+import { shot } from '../home/film.js';
 
-/* Runs before the first paint: turns the 3D on, unless the visitor asked for less motion, and says where the statue stands.
-   It also asks for the 3D's shapes at once, behind the picture and the fonts, instead of after its code has run. */
+/* each shot in two formats: hevc is half the size, h264 plays everywhere */
+const files = import.meta.glob('../home/films/*.mp4', { query: '?url', import: 'default', eager: true });
+const films = Object.fromEntries(
+  Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.mp4', ''), url]),
+);
+
+/* Runs before the first paint: turns the film on, unless the visitor asked for less motion, says where the statue stands,
+   and fetches the film at once, instead of after the page's code has run. */
 const start = `(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement, opening = ${opening}, place = () => {
+  const root = document.documentElement, opening = ${opening}, shot = ${shot}, films = ${JSON.stringify(films)}, place = () => {
     const at = opening(innerWidth, innerHeight), set = (k, v) => root.style.setProperty(k, v + 'px');
     set('--h', innerHeight);
     set('--x', innerWidth * at.x);
@@ -30,10 +33,16 @@ const start = `(() => {
   root.classList.add('live');
   place();
   addEventListener('resize', place);
-  if (window.WebGL2RenderingContext)
-    for (const href of ${JSON.stringify([headURL, hairURL, insideURL, statueURL])})
-      document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low', href }));
-  /* the 3D's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
+  const hevc = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"'),
+    name = shot(opening(innerWidth, innerHeight), innerWidth, innerHeight),
+    get = async (name, plain) => {
+      const r = await fetch(films[name + (hevc && !plain ? '-hevc' : '')]);
+      if (!r.ok) throw new Error('film: ' + r.status);
+      return r.arrayBuffer();
+    };
+  window.film = { name, get, got: get(name) };
+  film.got.catch(() => {}); /* play.js finds out */
+  /* the page's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
   addEventListener('error', (e) => e.target.type == 'module' && document.body?.contains(e.target) && root.classList.remove('live'), true);
 })()`;
 
@@ -58,6 +67,9 @@ const websiteLd = {
     <source media="(max-aspect-ratio: 120/100)" srcset={openTall.src} />
     <img alt="" fetchpriority="high" src={openWide.src} />
   </picture>
+  <div class="films" aria-hidden="true">
+    <video class="film" muted playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
   <main>
     <div class="side">
       <div class="words">
@@ -96,6 +108,6 @@ const websiteLd = {
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)} />
   <script>
-    import '../home/main.js';
+    import '../home/play.js';
   </script>
 </Shell>

@@ -1,0 +1,303 @@
+// The homepage: the film starts at once, with the sound button. When it is over, the live 3D is built behind its last
+// picture and takes over without a cut: he follows the cursor, reacts to the links and winks when pressed.
+import { FA, FB, ON, UP, WK, END, flown } from './times.js';
+import { makeSound } from './sound.js';
+import { opening } from './opening.js';
+import { SHOTS, shot } from './film.js';
+import headURL from './data/head.bin?url';
+import hairURL from './data/hair.bin?url';
+import statueURL from './data/statue.bin?url';
+const root = document.documentElement,
+  film = document.querySelector('.film'),
+  btn = document.querySelector('.sound'),
+  after = (s) => new Promise((go) => setTimeout(go, s * 1000)),
+  on = (...names) => root.classList.add(...names),
+  off = (...names) => root.classList.remove(...names);
+let snd,
+  real = null /* the live 3D, once it is there */,
+  lost = false,
+  over = false /* the film is */,
+  cutting = false,
+  pressed = false,
+  hold = false,
+  plain = false /* the format every browser plays */,
+  rested = 0,
+  left = 8 /* seconds of patience until the film shows */,
+  woken = -9e9 /* when a press last started the film */,
+  last = 0;
+/* where the cursor is (px, py) and where he looks, a little behind it (x, y) */
+const look = { px: 0, py: 0, x: 0, y: 0, seen: -9e9, live: 0 };
+/* no film or no 3D card: the finished picture */
+const picture = () => {
+  lost = true;
+  snd?.mute();
+  film.pause();
+  off('live', 'ready', 'real', 'hold', 'me', 'rest', 'cut');
+  root.style.setProperty('--mx', 0);
+  root.style.setProperty('--my', 0);
+  document.querySelector('.stage')?.remove();
+};
+/* ---------- the film ---------- */
+const now = () => (over ? END : film.currentTime);
+const which = () => shot(opening(innerWidth, innerHeight), innerWidth, innerHeight);
+/* the head in the film stands where the 3D will put it. A screen no shot was made for: larger, until it is covered */
+const place = () => {
+  const W = innerWidth,
+    H = innerHeight,
+    at = opening(W, H),
+    { l, r, a, b } = SHOTS[film.dataset.shot],
+    x = W * at.x,
+    y = H * (0.5 + at.down),
+    s = Math.max(H / at.far, x / l, (W - x) / r, y / a, (H - y) / b);
+  Object.assign(film.style, {
+    left: `${x - l * s}px`,
+    top: `${y - a * s}px`,
+    width: `${(l + r) * s}px`,
+    height: `${(a + b) * s}px`,
+  });
+};
+/* The whole file is fetched and then played: iPhones only play a link when the server sends files in pieces, and ours doesn't */
+const put = async (name, got) => {
+  const data = await (got ?? window.film.get(name, plain)),
+    old = film.src;
+  film.dataset.shot = name;
+  place();
+  film.src = URL.createObjectURL(new Blob([data], { type: 'video/mp4' }));
+  if (old) URL.revokeObjectURL(old);
+};
+const play = async () => {
+  if (lost || document.hidden) return;
+  try {
+    await film.play();
+  } catch (e) {
+    /* paused again before it began, by a page that got hidden: it goes on when the page is back */
+    if (e.name != 'AbortError') throw e;
+  }
+};
+/* refused (an iPhone saving power does that): a press starts it, or soon the finished picture comes */
+const go = () =>
+  play().then(
+    () => {},
+    (e) => {
+      if (e.name == 'NotAllowedError') left = Math.min(left, 3);
+    },
+  );
+/* ---------- the live 3D ---------- */
+let asked = null;
+const shapes = {};
+const fetchShapes = () => {
+  for (const [k, url] of Object.entries({ head: headURL, hair: hairURL, statue: statueURL }))
+    (shapes[k] ??= fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url}: ${r.status}`);
+      return r.arrayBuffer();
+    })).catch(() => {}); /* main.js finds out */
+};
+const wake = () => {
+  if (!window.WebGL2RenderingContext) return;
+  fetchShapes();
+  asked ??= import('./main.js')
+    .then((m) => m.live({ snd, shapes, look, picture }))
+    .then((r) => (real = r))
+    .catch((e) => console.error(e)); /* the last picture of the film stays */
+};
+/* ---------- time ---------- */
+const frame = (ts) => {
+  if (lost) return;
+  const raw = (ts - (last || ts - 16)) / 1000,
+    dt = Math.min(0.034, raw),
+    t = now();
+  last = ts;
+  look.x += (look.px - look.x) * (1 - Math.exp(-dt * 5));
+  look.y += (look.py - look.y) * (1 - Math.exp(-dt * 5));
+  root.style.setProperty('--mx', look.x.toFixed(3));
+  root.style.setProperty('--my', look.y.toFixed(3));
+  if (!cutting) {
+    /* the sound button is big until the brain leaves */
+    const h = t < 1.6 && snd.waiting;
+    if (h != hold) root.classList.toggle('hold', (hold = h));
+    const me = flown(t) > 0.3;
+    if (me != root.classList.contains('me')) root.classList.toggle('me', me);
+    if (over) {
+      /* the second headline makes way for the one that stays, 3 seconds after the wink */
+      if ((rested += Math.min(raw, 1)) > 2.41) on('rest');
+      if (real) {
+        real.frame(ts, dt, raw);
+        if (!root.classList.contains('real')) on('real');
+      } else snd.at(END);
+    } else {
+      if (t > 6 && film.playbackRate != 1) film.playbackRate = 1;
+      if (t > 0) snd.at(t);
+    }
+  }
+  requestAnimationFrame(frame);
+};
+let turn = 0;
+const again = async () => {
+  const id = ++turn,
+    name = which();
+  cutting = true;
+  /* the phone was turned since: the shot for it, if it is quick. The old one covers the screen too */
+  const other =
+    name != film.dataset.shot &&
+    (await Promise.race([window.film.get(name, plain), after(1.5)]).catch(() => null));
+  if (id != turn || lost) return;
+  on('cut');
+  await after(0.26);
+  try {
+    if (other) await put(name, other);
+    if (id != turn || lost) return;
+    film.pause();
+    film.playbackRate = 1;
+    await Promise.race([
+      new Promise((go) => {
+        film.addEventListener('seeked', go, { once: true });
+        film.currentTime = 0;
+      }),
+      after(0.5),
+    ]);
+    if (id != turn || lost) return;
+    over = false;
+    rested = 0;
+    snd.rewind();
+    real?.straight();
+    off('real', 'rest', 'me', 'cut');
+    cutting = false;
+    await after(0.3);
+    if (id == turn) await play();
+  } catch (e) {
+    console.error(e);
+    if (id == turn) picture();
+  }
+};
+/* ---------- presses ---------- */
+/* a press for something else: a link, the button, finding the way with the keyboard */
+const other = (e) =>
+  e.target.closest?.('a,button') ||
+  e.metaKey ||
+  e.ctrlKey ||
+  e.altKey ||
+  e.repeat ||
+  e.key == 'Tab' ||
+  e.key == 'Shift';
+/* half a second in still counts as the start, so a double click on the button doesn't rush the film */
+const early = () => cutting || now() < 0.5;
+/* a tap while it plays: faster. A tap on me at the end: another wink */
+const poke = () => {
+  if (early() || (film.paused && !over)) return;
+  if (over) real?.wink();
+  else if (now() < 6) film.playbackRate = 4;
+};
+const keep = (v) => {
+  try {
+    localStorage.sound = v;
+  } catch {} /* storage can be blocked */
+};
+const muted = () => {
+  try {
+    return localStorage.sound == 'off';
+  } catch {}
+};
+const start = async () => {
+  /* sound: on unless the visitor muted it last time */
+  snd = makeSound({ FA, FB, ON, UP, WK }, (is) => {
+    btn.classList.toggle('on', is);
+    btn.lastElementChild.textContent = is ? 'Mute' : 'Play with sound';
+  });
+  if (!muted()) snd.ask();
+  btn.addEventListener('click', () => {
+    pressed = true;
+    keep(snd.on ? 'off' : 'on');
+    if (snd.on) return snd.mute();
+    snd.ask();
+    if (now() > 0) again();
+    else if (film.src) {
+      left = 8;
+      go();
+    }
+  });
+  /* a finger only counts for the browser when it lifts */
+  for (const n of ['pointerdown', 'pointerup', 'keydown'])
+    addEventListener(n, (e) => {
+      if (other(e)) return;
+      snd.press();
+      /* it was refused, or a phone call stopped it */
+      if (!film.src || !film.paused || cutting || over) return;
+      woken = performance.now();
+      left = 8;
+      go();
+    });
+  /* while the page is still silent, the first press is for the sound. The ones after it are for the film */
+  const press = (e) => {
+    if (other(e)) return;
+    if ((pressed || !snd.waiting || over) && performance.now() - woken > 700) poke();
+    pressed = true;
+  };
+  addEventListener('pointerdown', press);
+  addEventListener('keydown', press);
+  /* a scroll that began before the film doesn't rush it either */
+  let rolled = 0,
+    calm = false;
+  addEventListener(
+    'wheel',
+    () => {
+      const at = performance.now();
+      if (early()) calm = true;
+      else if (at - rolled > 200) calm = false;
+      rolled = at;
+      if (!over && !calm) poke();
+    },
+    { passive: true },
+  );
+  addEventListener(
+    'pointermove',
+    (e) => {
+      look.seen = look.live = performance.now();
+      look.px = (e.clientX / innerWidth) * 2 - 1 - (opening(innerWidth, innerHeight).tall ? 0 : 0.36);
+      look.py = -((e.clientY / innerHeight) * 2 - 1);
+    },
+    { passive: true },
+  );
+  root.addEventListener('pointerleave', () => {
+    look.px = look.py = 0;
+  });
+  addEventListener('resize', () => film.dataset.shot && place());
+  document.addEventListener('visibilitychange', () => {
+    last = 0;
+    snd.away(document.hidden);
+    if (over || cutting) return;
+    if (document.hidden) film.pause();
+    else if (film.src) go();
+  });
+  film.addEventListener('playing', () => on('ready'));
+  film.addEventListener('ended', () => {
+    over = true;
+    snd.at(END);
+    wake();
+  });
+  requestAnimationFrame(frame);
+  /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
+  const id = setInterval(() => {
+    if (lost || root.classList.contains('ready')) clearInterval(id);
+    else if (!document.hidden && !--left) picture();
+  }, 1000);
+  /* a file that doesn't come or can't be played: once more, in the format every browser plays */
+  const retry = async () => {
+    if (plain) return picture();
+    plain = true;
+    await put(film.dataset.shot || window.film.name);
+    await go();
+  };
+  film.addEventListener('error', () => over || lost || retry().catch(picture));
+  await put(window.film.name, window.film.got).catch(retry);
+  /* a moment to read the first words */
+  await after(Math.max(0, 0.8 - performance.now() / 1000));
+  await go();
+  fetchShapes();
+};
+if (import.meta.env.DEV && location.search == '?film')
+  import('./main.js').then((m) => m.live({ snd: null, shapes, look, picture }), fetchShapes());
+else if (root.classList.contains('live'))
+  start().catch((e) => {
+    console.error(e);
+    picture();
+  });

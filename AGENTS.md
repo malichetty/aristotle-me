@@ -43,12 +43,15 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 ## Homepage
 
-- `src/home/main.js` runs the scene off one number, the time `t`. `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- A visitor sees a recorded film first (`play.js`, `films/`), because a phone needs many seconds to build the 3D. When the film is over, `main.js` builds the live Aris behind its last picture and takes over. Don't make anyone wait for the 3D again: Aris saw it hang on his iPhone.
+- `main.js` holds the whole scene and runs it off one number, the time `t` (its moments are in `times.js`). `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- After any change to the scene, the camera or the clock, record the film again (`scripts/record-film.mjs`) and check that its last picture and the live Aris still match.
 - Aris approved the head, hair, shirt, motion and words picture by picture. Don't change them on your own initiative. The letters are solid, with a thin darker side and no shadow; `--at` in `index.astro` is each word's middle, so measure it again when the words or their font change. Copy rules for this page: never his full name, no job title, numbers or project lists.
 - `src/home/data/*.bin` and `stills/*.webp` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
 - `three` is pinned to one exact version: the materials patch its shader code by exact text, so an update can silently change his skin.
-- The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the 3D's first frame does. If the camera at the start changes, change `opening.js`, not `main.js`.
-- Motion off, no JavaScript, no 3D card, a card lost at any moment, and missing data or code all show `stills/end-*.webp`. Check them after any change here.
+- The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the film's first picture does. If the camera at the start changes, change `opening.js`, not `main.js`.
+- Motion off, no JavaScript, a film that doesn't come and a 3D card lost while live all show `stills/end-*.webp`. With no 3D card or no 3D files, the film's last picture stays. Check them after any change here.
+- Cloudflare Pages doesn't send files in pieces, and iPhones refuse to play such a link: the film is fetched whole and played from memory (`media-src blob:` in `_headers`).
 - Sound is wanted from the start, but browsers keep the page silent until a visitor presses something. A tool's `evaluate` counts as that press, so test sound with the page reporting by itself (console).
 - The page must keep its credit to BodyParts3D (`/credits`): the license asks for it.
 

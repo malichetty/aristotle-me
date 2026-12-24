@@ -1,7 +1,8 @@
 // the marble Aristotle in seven solid pieces and his sunglasses, in the same space as Aris's head
 import * as T from 'three';
 import SM from './data/statue.json';
-export function makeStatue(env, raw) {
+/* only: just this piece */
+export function makeStatue(env, raw, only) {
   const G = new T.Group(),
     P = {};
   const marble = new T.MeshPhysicalMaterial({
@@ -46,6 +47,7 @@ export function makeStatue(env, raw) {
     deep = lin('#c9b096'),
     pl = [lin('#fff'), lin('#fff'), lin('#0b0809'), lin('#0a0708'), lin('#dcdce0')];
   for (const d of SM) {
+    if (only && d.n != only) continue;
     const g = new T.BufferGeometry(),
       q = new Int16Array(raw.slice(d.p, d.p + d.v * 6).buffer),
       p = new Float32Array(d.v * 3);

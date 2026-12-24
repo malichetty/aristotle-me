@@ -1,14 +1,16 @@
 // Santa crosses the night behind him, before the moon. Drawn right after the sky (sky.js) and measured like it, in units from the
 // middle of his head, so he stands in front of both on every screen.
 import * as T from 'three';
-import { WIDE, HIGH, sleigh } from './sleigh.js';
+import { WIDE, HIGH, HIM, sleigh, him } from './sleigh.js';
 const STEPS = 12,
   ACROSS = 3,
   DOWN = STEPS / ACROSS,
   SHARP = 1.5 /* picture pixels per drawn one */,
   FIRST = 1.6 /* seconds until he comes */,
   AGAIN = 26 /* and until he comes back */,
-  SPARKS = 72;
+  SPARKS = 72,
+  LEAPS = 1.9 /* a second */,
+  WAVES = 5 /* leaps: he looks up, waves three times and takes the reins again */;
 /* flat and in place. Not "transparent", or three would draw them over his face */
 const paint = (uniforms, vertexShader, fragmentShader) =>
   new T.ShaderMaterial({
@@ -30,19 +32,36 @@ export const makeSanta = () => {
     g.setTransform(SHARP, 0, 0, SHARP, (i % ACROSS) * WIDE * SHARP, Math.floor(i / ACROSS) * HIGH * SHARP);
     sleigh(g, i / STEPS);
   }
-  const map = new T.CanvasTexture(c);
-  map.premultiplyAlpha = true;
-  map.anisotropy = 4;
+  /* him: a row for each of driving, looking up, waving and turning back */
+  const c2 = document.createElement('canvas'),
+    [hx, hy, hw, hh] = HIM;
+  c2.width = hw * SHARP * STEPS;
+  c2.height = hh * SHARP * 4;
+  const g2 = c2.getContext('2d');
+  for (let row = 0; row < 4; row++)
+    for (let i = 0; i < STEPS; i++) {
+      g2.setTransform(SHARP, 0, 0, SHARP, (i * hw - hx) * SHARP, (row * hh - hy) * SHARP);
+      him(g2, i / STEPS, [0, i / STEPS, 1, 1 - i / STEPS][row]);
+    }
+  const [map, map2] = [c, c2].map((c) => {
+    const map = new T.CanvasTexture(c);
+    map.premultiplyAlpha = true;
+    map.anisotropy = 4;
+    return map;
+  });
   const seen = { hc: { value: new T.Vector2() }, far: { value: new T.Vector2() } },
     santa = new T.Mesh(
       new T.PlaneGeometry(1, HIGH / WIDE),
       paint(
-        { ...seen, map: { value: map }, step: { value: 0 }, pos: { value: new T.Vector2() }, turn: { value: 0 }, size: { value: 1 } },
-        `varying vec2 v;uniform vec2 pos;uniform float turn,size,step;
+        { ...seen, map: { value: map }, him: { value: map2 }, row: { value: 0 }, leap: { value: 0 }, pos: { value: new T.Vector2() }, turn: { value: 0 }, size: { value: 1 } },
+        `varying vec2 v,w;uniform vec2 pos;uniform float turn,size,leap;
         void main(){float s=sin(turn),c=cos(turn);
-        v=(uv+vec2(mod(step,${ACROSS}.),${DOWN - 1}.-floor(step/${ACROSS}.)))/vec2(${ACROSS}.,${DOWN}.);
+        v=(uv+vec2(mod(leap,${ACROSS}.),${DOWN - 1}.-floor(leap/${ACROSS}.)))/vec2(${ACROSS}.,${DOWN}.);
+        w=(vec2(uv.x,1.-uv.y)*vec2(${WIDE}.,${HIGH}.)-vec2(${hx}.,${hy}.))/vec2(${hw}.,${hh}.);
         gl_Position=at(pos+mat2(c,s,-s,c)*position.xy*size);}`,
-        'varying vec2 v;uniform sampler2D map;void main(){gl_FragColor=texture2D(map,v);}',
+        `varying vec2 v,w;uniform sampler2D map,him;uniform float leap,row;void main(){vec4 c=texture2D(map,v),
+        h=texture2D(him,vec2((w.x+leap)/${STEPS}.,1.-(w.y+row)/4.));vec2 i=step(0.,w)*step(w,vec2(1.));
+        gl_FragColor=mix(c,h+c*(1.-h.a),i.x*i.y);}`,
       ),
     ),
     dust = new T.BufferGeometry(),
@@ -64,8 +83,8 @@ export const makeSanta = () => {
   const all = new T.Group();
   all.add(santa, trail);
   let time = -FIRST;
-  /* where the sleigh is, for whoever looks at it, and whether any of it is on the screen */
-  const at = { x: 0, y: 0, shows: false };
+  /* where the sleigh is, for whoever looks at it, whether any of it is on the screen, and whether he has waved */
+  const at = { x: 0, y: 0, shows: false, waved: false };
   /* where he is when he has come k of the way: a bow over the words, behind his head and away under the sound button.
      On an upright screen over the top of his head, or there is too little of him to see */
   const way = (k, S) => {
@@ -82,7 +101,7 @@ export const makeSanta = () => {
     /* the film plays again: he comes like the first time */
     wait() {
       time = -FIRST;
-      all.visible = at.shows = false;
+      all.visible = at.shows = at.waved = false;
     },
     /* sky: the uniforms of sky.js. high: the picture's height in pixels */
     move(dt, sky, high) {
@@ -97,12 +116,14 @@ export const makeSanta = () => {
           top: tall ? 2.65 : 2.75,
           over: tall ? 0.5 : -3.4,
           bow: tall ? 1.1 : 1.2,
+          /* where he starts to wave, so that he is done before the hair hides him. An upright screen shows him all the way */
+          wave: tall ? -1.6 : -8.6,
         },
         last = tall ? 7.5 : 9.5,
         k = time / last;
       if (time > last + 2) time = -AGAIN;
       all.visible = time > 0;
-      at.shows = false;
+      at.shows = at.waved = false;
       if (time <= 0) return;
       seen.hc.value.copy(sky.hc.value);
       seen.far.value.set(wide, units);
@@ -115,7 +136,11 @@ export const makeSanta = () => {
       u.pos.value.set(x, y);
       u.turn.value = Math.atan2(y2 - y, x2 - x) * 0.9;
       u.size.value = S.size;
-      u.step.value = Math.floor(time * 1.9 * STEPS) % STEPS;
+      u.leap.value = Math.floor(time * LEAPS * STEPS) % STEPS;
+      const from = (last * (S.wave + S.left + S.size * 0.6)) / (S.left + S.right + S.size * 1.2),
+        leap = Math.floor(time * LEAPS) - Math.round(from * LEAPS);
+      u.row.value = leap < 0 || leap >= WAVES ? 0 : leap == 0 ? 1 : leap < WAVES - 1 ? 2 : 3;
+      at.waved = leap > 0;
       trail.material.uniforms.high.value = high / units;
       /* each spark leaves the sleigh, hangs a moment, sinks and goes out */
       for (let i = 0; i < SPARKS; i++) {

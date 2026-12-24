@@ -559,7 +559,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     faceT = 0,
     rx = 0,
     off = 0,
-    /* how much he looks at Santa, and how glad he is that he saw him */
+    /* how much he looks at Santa, and how glad he is that Santa waved */
     sees = 0,
     glad = 0,
     follow = 0;
@@ -921,13 +921,13 @@ export async function live({ snd, shapes, look: eye, picture }) {
     }
     if (santa) {
       /* a link or a wink comes first */
-      const { x, y, shows } = santa.at,
+      const { x, y, shows, waved } = santa.at,
         free = !face && !moving,
         ease = (a, to, w) => a + (to - a) * (1 - Math.exp(-(dt + skipT) * w));
       aim.x = sees < 0.02 ? x : ease(aim.x, x, 10);
       aim.y = sees < 0.02 ? y : ease(aim.y, y, 10);
       sees = ease(sees, shows && free ? 1 : 0, 4);
-      glad = ease(glad, shows && free && x > 0 ? 1 : 0, shows ? 4 : 1.6);
+      glad = ease(glad, shows && free && waved ? 1 : 0, shows ? 4 : 1.6);
     }
     pose(dt + skipT);
     santa?.move(dt + skipT, sky.material.uniforms, SZ.y);

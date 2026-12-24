@@ -122,12 +122,12 @@ If AI agents work under their account, those still count as work they directed; 
 - What's missing: the link, plus their job title and company in case it won't open. If they sent the link, ask only for what it didn't tell you.
 - The one or two best things you remember or found about work they mentioned, said plainly so a yes is enough: "From our chats, you got the shipping cost shown earlier in the checkout. OK to use?" Leave out customers, colleagues' names, money, and anything they called private.
 - A company number you already found and would like to use, written the way it would appear on the card: "The ads I ran reached 40,000 people. OK to use?"
-- At most two questions about things they told you, each one they can answer in a few words. Ask first for the number that would make the best card, often how many or how much time it saved ("Roughly how many stores?"), then for a moment ("What did people say when they tried it?"). If a tool from step 2 would answer the first one, pick the one most likely to have the best number, offer the easiest way in instead of making them remember, and say exactly what to do: "Or turn on Google Analytics under Connectors and say done", "Or send a screenshot of Meta Ads Manager with the dates set to this year. Just send what you're fine with people seeing."
+- At most two questions about things they told you, each one they can answer in a few words. **Put them at the top, before anything they only have to approve:** people say "yes to all" to a list and miss the question under it. One is for the post, about something only they know: what was hard, why they bothered, what they're proudest of, or what someone said ("What did people say when they tried it?"). The other is for the number that would make the best card, if you still need one, often how many or how much time it saved ("Roughly how many stores?"). If a tool from step 2 would answer the number, pick the one most likely to have the best number, offer the easiest way in instead of making them remember, and say exactly what to do: "Or turn on Google Analytics under Connectors and say done", "Or send a screenshot of Meta Ads Manager with the dates set to this year. Just send what you're fine with people seeing."
 - End with: "Rough guesses are fine. Or say go, and I'll make it with what I have." If the link is missing, make it "Or send just the link, and I'll make it with what I have."
 
 **If a tool opens because of the quick check,** never leave its best number behind. Show them the one to three numbers you'd use, written the way they'd appear on the card, and wait for a yes: "Checkout went from 41% to 58% of shoppers finishing. OK on a card?" That's the only other message you may send. A screenshot they sent doesn't need it, except for an amount of money.
 
-Ask once; only the link is worth asking for again. If they'd rather not answer, make it with what you have, and under "Check before you post" name the one number that would make it stronger. Skip the message if nobody is there to answer.
+Ask once. Only the link is worth asking for again, plus the one question under the post in step 7. If they'd rather not answer, make it with what you have, and under "Check before you post" name the one number that would make it stronger. Skip the message if nobody is there to answer.
 
 Leave out what their software processed (records, scores) and traffic or sales they had no hand in, technical detail a stranger can't judge, the same work counted twice, and busyness such as meetings and emails. If a number gets "so what?", cut it. Name exactly what was counted, round big numbers down with a plus, and keep a guess as a guess ("~60"). Every number needs a source you saw or their word. If the two differ, leave it out until they say which is right.
 
@@ -141,7 +141,7 @@ People copy the post straight away, so **it must be safe to post exactly as you 
 | It's already public, and you checked it's them | Yes |
 | A plain count of their own activity, such as events they ran, stores they visited or GitHub contributions by month | Yes, the count only, even when it came from a private place. No client, place, name or money with it, and say where you counted it under "Check before you post" |
 | A company number from a tool or screenshot: sales, revenue, ad spend, traffic, leads, customers | **Only after a yes to that number;** "go" isn't one. If they typed the number to you themselves, that's their yes. A screenshot they sent because the quick check asked for one counts as that yes, for its totals and for a before and after you work out from its rows. Say a change in money as a change ("each lead cost less than half by autumn"); an amount of money still needs its own yes. Never show the screenshot itself or a customer's name |
-| How they work, seen more than once in past chats or their own work | Yes, one or two strengths in general words, with nothing about the project, client or person it came from. Tell them under "Check before you post" what you noticed, so they can correct it |
+| How they work, seen more than once in past chats or their own work | Yes, one or two strengths, beside a project they told you about themselves. Otherwise in general words, with nothing about the project, client or person it came from. Tell them under "Check before you post" what you noticed, so they can correct it |
 | **Only a private place:** email, messages, notes, internal documents, client files, private projects, past chats | **Not until they say yes**, even with the names removed and even if it's the best story. Their yes covers it as you described it; ask before you add a name or money |
 | Only a private place, but they shared almost nothing and asked you to make it from what you find | Their own finished work only, because asking was their yes to that. Say in general words what it does and who it's for: no client, colleague, internal name, money, or detail that gives one away. Put "Check this is fine to share" right above the post |
 
@@ -157,12 +157,29 @@ People copy the post straight away, so **it must be safe to post exactly as you 
 
 ## 5. Write the post in their voice
 
-They should read it and think "I would have written that". A stranger should enjoy reading it. Before you write, study how they talk and write:
+They should read it and think "I would have written that". A stranger should enjoy reading it. It shows **what this person is good at, through the work**. It isn't a report of what got done. Before you write, study how they talk and write:
 
 - **What they told you now** gives you the stories, the words and what they care about. What did they spend time on, repeat, laugh at, sound proud of? Give those the most space.
-- **Past chats and memory**, wherever step 2 lets you look, show how they type when nobody is watching: favorite words, side comments, how blunt or funny they are. This is for their style; a fact from there still has to pass step 4.
-- **Their old posts** show how they write in public: how they open and end, how long the lines are, capitals, spelling, emojis, jokes, how they thank people. Copy those habits, not old facts.
+- **Past chats and memory**, wherever step 2 lets you look, show how they type when nobody is watching: favorite words, side comments, how blunt or funny they are. If you can open them, read at least 20 messages they typed, on any work topic, only for how they sound. This is for their style; a fact from there still has to pass step 4.
+- **Their old posts** show how they write in public: how they open and end, how long the lines are, capitals, spelling, emojis, jokes, how they thank people. Copy those habits, not old facts. A repost isn't their writing.
 - **A draft** is already theirs. Edit it lightly: most sentences survive in their order, and you add only what makes it stronger.
+
+**Then make three notes for yourself:**
+
+1. **What they're good at.** For each project: what was in the way, what they did about it that not everyone in that job would, and what changed. Then look across all of them for the thing they keep doing, such as going to see for themselves, or learning whatever the next step needs. At least two things they did must show it. That is the thread of the post. Leave blank what they never told you.
+2. **How they sound.** Five phrases of theirs, word for word, and their habits: long or short sentences, how they join thoughts ("so", "and"), what they repeat, how they start and stop, blunt or warm or funny. If they write in a second language, fix only what would embarrass them and keep their rhythm and their words.
+3. **Why they do it,** in their own words, if they said. It goes where it explains the work, never in a paragraph at the end.
+
+**Put the skill inside the work.** Not the task first and the skill stuck on the end:
+
+- Flat: "I trained the new starters. I also redid the rota and had to learn Excel for it."
+- Better: "New starters kept asking me the same ten questions, so I wrote the answers down, and now that's how we train everyone. Nobody could read the rota either. I didn't know Excel, so I learned enough to fix it."
+
+Every reason in the better one has to come from them or from something you saw. If you don't know why, or whether one thing led to the next, join the two with the thread instead and never make up a cause. Two facts side by side can sound like one caused the other, so say so under "Check before you post".
+
+**Let the thread carry the post.** Open on the moment that shows it best, not on the first date. Then let each part pick up from the one before: what they already knew by then, what they didn't know yet, what they did about it. One plain sentence may say the thread out loud, such as "So by the time we opened, I already knew every regular by name." It has to add up from what they told you, and you list it under "Check before you post".
+
+**If you could shuffle the paragraphs and nothing would break, it's still a list.** So are paragraphs that open with "Then", "After that", "I also" or a month. Rewrite it around the thread. The cards carry the numbers: the post needs two or three, each where it proves something, unless they gave you more in their own telling. "Use all" means you may, not that every one must be in the post. Tasks that show nothing about them share one line.
 
 **Use their sentences.** Lift the best lines from the ramble nearly word for word and build around them. If they said "honestly the best bit was that by May they were asking to read outside even when it was cold", keep that. Don't turn it into "fostered a love of reading". The more they gave you, the more you have to choose from: keep the small details and opinions that make it theirs, not every fact.
 
@@ -248,13 +265,13 @@ Look at every image about 400 pixels wide, as on a phone. Then take each line of
 
 - Every fact in it has a row in step 4 that lets it in, and nothing on the list under the table keeps it out.
 - Anything they take credit for is still true after the "I" or "We" it uses, and nothing sounds like solo work if others helped.
-- It sounds like them, not like a software report.
+- It sounds like them, not like a report. Cover the job title and read the post: a stranger can say what this person is good at, and point to the work that shows it.
 - It came from their year, not from the example.
 
 Then give them:
 
 1. The images, one by one in the chat, each with alt text. Keep them in the order to post them. Mention the line at the bottom that links to this page, and that you'll take it off if they'd rather.
-2. The post, ready to copy.
+2. The post, ready to copy. If you still have no moment from them, such as what was hard, what surprised them or what someone said, put one question right under it, about the part that would gain most: "One line from you would make this sound more like you: what was the hardest part of moving the bookings online?" If they skipped a question before, ask a different, easier one. Add their answer, let it lead if it's the best thing in there, and give them the post again.
 3. **Check before you post**: up to five lines, such as a name to clear, a number that didn't match, or a part they still need to tell you.
 4. **I also found**: up to three things from private places that would make it better, in general words that give nothing away, such as "the renewal you worked on in spring". They say yes to any, and you add it. Skip this if there are none.
 5. **Where I looked**: one line on the sources and dates you covered, and one on what you couldn't reach, if it would have helped. If you only used what they told you, say that.

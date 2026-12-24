@@ -300,7 +300,7 @@ nav {
     pop 0.45s var(--wait) cubic-bezier(0.3, 1.7, 0.5, 1) backwards,
     unseen calc(var(--wait) + 0.1s) steps(1);
 }
-/* no presses on a link nobody can see yet. By itself, because inside "pop" it makes a slow phone show all three at once */
+/* no presses on a link nobody can see yet. By itself, because inside "pop" it makes a slow phone show both at once */
 @keyframes unseen {
   from,
   to {

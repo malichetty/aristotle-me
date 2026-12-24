@@ -94,10 +94,10 @@ const allow = () => {
 /* first the words, whole, and a moment to read them. Only then does the statue come apart */
 const read = async () => {
   reading = true;
-  const letters = document.querySelector('.him').getAnimations?.({ subtree: true }) ?? [];
-  await Promise.race([Promise.allSettled(letters.map((a) => a.finished)), after(2.5)]);
   /* opened in another tab: the moment begins when somebody looks */
   if (document.hidden) await new Promise((go) => document.addEventListener('visibilitychange', go, { once: true }));
+  const letters = document.querySelector('.him').getAnimations?.({ subtree: true }) ?? [];
+  await Promise.race([Promise.allSettled(letters.map((a) => a.finished)), after(2.5)]);
   await after(0.6);
   reading = false;
 };

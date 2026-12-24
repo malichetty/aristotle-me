@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <circle cx="60" cy="60" r="60" fill="#3b82f6"/>
-  <text x="60" y="67" text-anchor="middle" dominant-baseline="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="42" fill="white">AM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#3b82f6"/><text x="60" y="67" fill="#fff" dominant-baseline="middle" font-family="system-ui, sans-serif" font-size="42" font-weight="600" text-anchor="middle">AM</text></svg>

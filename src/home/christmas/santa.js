@@ -109,15 +109,17 @@ export const makeSanta = () => {
       const units = sky.far.value,
         wide = units * sky.as.value,
         tall = sky.tall.value,
+        left = sky.hc.value.x * wide,
         S = {
-          left: sky.hc.value.x * wide,
+          left,
           right: (1 - sky.hc.value.x) * wide,
           size: tall ? 3.1 : 3.9,
           top: tall ? 2.65 : 2.75,
           over: tall ? 0.5 : -3.4,
           bow: tall ? 1.1 : 1.2,
-          /* where he starts to wave, so that he is done before the hair hides him. An upright screen shows him all the way */
-          wave: tall ? -1.6 : -8.6,
+          /* where he looks up to wave: once he is on the screen, and done before the hair hides him. An upright screen shows him
+             all the way */
+          wave: tall ? -1.6 : Math.max(-8.6, 1.4 - left),
         },
         last = tall ? 7.5 : 9.5,
         k = time / last;

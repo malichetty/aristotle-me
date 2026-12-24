@@ -410,10 +410,25 @@ nav a {
   visibility: hidden;
 }
 /* on a phone it lies on his shirt */
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 60/100) {
   .credits {
     color: var(--ink);
   }
+  .credits:focus-visible {
+    outline-color: var(--ink);
+  }
+}
+/* on a tablet half on the shirt and half on the night: a block of night of its own */
+@media (min-aspect-ratio: 60/100) and (max-aspect-ratio: 120/100) {
+  .credits::before {
+    content: '';
+    position: absolute;
+    inset: 10px 8px;
+    background: var(--night);
+    z-index: -1;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
   .live:not(.rest) .credits {
     opacity: 0;
     visibility: hidden;

@@ -118,14 +118,6 @@ body {
 }
 
 /* Alternating section backgrounds */
-.section-alt {
-  background-color: var(--color-surface-alt-light);
-}
-
-.dark .section-alt {
-  background-color: var(--color-surface-alt-dark);
-}
-
 /* Prose styles for blog content — clean editorial feel */
 .prose {
   max-width: none;
@@ -522,13 +514,14 @@ body {
     gap: 13px;
   }
   .bar .press {
+    flex: none;
     white-space: nowrap;
   }
   /* a phone has one Menu button instead (Header.astro). Where it can't work (no JavaScript, an old browser) the links stay */
   .bar .open {
     display: none;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     main > .band:first-child,
     main > article > .band {
       padding-top: 148px;
@@ -547,7 +540,7 @@ body {
       font-size: clamp(14px, 4.2vw, 17px);
     }
   }
-  @media (max-width: 640px) and (scripting: enabled) {
+  @media (max-width: 680px) and (scripting: enabled) {
     main > .band:first-child,
     main > article > .band {
       padding-top: 104px;

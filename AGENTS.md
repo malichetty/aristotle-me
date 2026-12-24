@@ -31,10 +31,9 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
-- `src/pages/about.astro` — bio, email and LinkedIn, skills, clients and their quotes, current work, tech stack
+- `src/pages/about.astro` — one screen: the 3D head, a few lines, "Copy email", LinkedIn, X and GitHub (names, no addresses), then two client quotes. Keep it this short: Aris had the skills, clients, current work and tools taken off
 - `src/pages/blog/index.astro` — "Writing": his face looking at the word, then the posts as a plain list
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
-- `src/pages/contact.astro` — contact channels. Not in the menu (About has them too): the "Get in Touch" buttons lead here
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
 - `src/styles/colors.css` — the four colors every page uses, the homepage included
@@ -59,7 +58,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 ## Content
 
 - Blog posts: `src/content/blog/*.mdoc`
-- Projects: `src/content/projects/*.mdoc`. No page shows them: Aris took the Projects page off on 2026-12-23, and `/projects` goes to About (`public/_redirects`)
+- Projects: `src/content/projects/*.mdoc`. No page shows them: Aris took the Projects page off on 2026-12-23, and `/projects` goes to About, as `/contact` does (`public/_redirects`)
 - Draft posts have `draft: true` — filtered out of listings in code, but kept in repo for CMS access
 
 ## Design Conventions
@@ -74,14 +73,14 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - Dark mode turns the page to ink and keeps the bands' colors
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
-- The 3D head is on the homepage and, as a picture, at the top of Writing. Nowhere else
+- The 3D head is on the homepage and, as a picture, at the top of About and Writing. Nowhere else, and no photo of him anywhere
 - Icons from `@lucide/astro`
 
 ## Voice & Copy Style
 
 - Confident, direct, conversational — not corporate
-- Short sentences, dashes for emphasis
-- Reference point: the About page headline "I see how things should work — then I build them."
+- Short sentences. No em dashes in anything a visitor can read, page titles, descriptions and posts included: Aris, "we don't have any m dashes in our copy anywhere, anywhere"
+- Reference point: the About page headline "I see how things should work, then I build them."
 - No fluff, no jargon, no resume-speak
 - Outcome-focused descriptions (what it does for people, not just what tech it uses)
 

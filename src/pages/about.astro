@@ -2,20 +2,14 @@
 export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
-import arisHeadshot from '../assets/images/aris-headshot.png';
+import wide from '../assets/images/about-wide.webp';
+import tall from '../assets/images/about-tall.webp';
 
-const reach = [
-  { label: 'mailaristotle@gmail.com', href: 'mailto:mailaristotle@gmail.com' },
+const email = 'mailaristotle@gmail.com';
+const elsewhere = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/aristotlem' },
-];
-
-const clients = [
-  { name: 'ILOLA', href: 'https://ilolas.com/' },
-  { name: 'Digital Domination', href: 'https://www.digitaldomination.io/' },
-  { name: 'Full Feedings', href: 'https://fullfeedings.com/' },
-  { name: 'Imaging Director', href: 'https://www.imagingdirector.net/' },
-  { name: 'Equity Management Partners', href: 'https://equitymanagementonline.com/' },
+  { label: 'X', href: 'https://x.com/aristotle_me' },
+  { label: 'GitHub', href: 'https://github.com/aristotle-malichetty' },
 ];
 
 const quotes = [
@@ -33,40 +27,6 @@ const quotes = [
   },
 ];
 
-const whatIDo = [
-  {
-    title: 'Analytics & Dashboards',
-    description: 'I turn raw data into dashboards teams actually use — and decisions that move the needle.',
-  },
-  {
-    title: 'Product Builder',
-    description: 'From PRDs to production — APIs, automation tools, and full-stack apps that solve real problems.',
-  },
-  {
-    title: 'AI + Automation',
-    description: 'I build with AI every day — not as a gimmick, but because it lets me ship faster and think bigger.',
-  },
-];
-
-const workingOn = [
-  {
-    title: 'A Consumer SaaS Product',
-    description: 'Building an end-to-end product from scratch — payments, auth, email, file storage. The full stack, the full challenge.',
-  },
-  {
-    title: 'Client Analytics & Growth Strategy',
-    description: 'Dashboards, marketing analytics, and growth strategy for SaaS, e-commerce, and creator marketplace brands.',
-  },
-  {
-    title: 'A Medical Newsletter (20K+ Readers & Growing)',
-    description: 'Go-to-market strategy, lead generation for readers and advertisers, automation, and subscriber management.',
-  },
-  {
-    title: 'Open-Source Tools',
-    description: 'APIs, Chrome extensions, and developer utilities — solving real problems and sharing them publicly.',
-  },
-];
-
 const profilePageLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -77,12 +37,12 @@ const profilePageLd = {
     url: 'https://aristotle.me',
     image: 'https://aristotle.me/og/about.png',
     jobTitle: 'Marketing Analyst & Product Builder',
-    description: 'Marketing analyst, product builder, and developer who builds with AI. Helps companies with go-to-market, lead gen systems, and analytics dashboards.',
+    description: 'Started in marketing and analytics. Builds products, dashboards, APIs and AI agents.',
     alumniOf: {
       '@type': 'EducationalOrganization',
       name: 'University of New Haven',
     },
-    knowsAbout: ['Marketing Analytics', 'Product Development', 'AI Development', 'Lead Generation', 'Data Visualization'],
+    knowsAbout: ['Marketing Analytics', 'Product Development', 'AI Development', 'Data Visualization'],
     sameAs: [
       'https://linkedin.com/in/aristotlem',
       'https://github.com/aristotle-malichetty',
@@ -90,129 +50,54 @@ const profilePageLd = {
     ],
   },
 };
-
-const techStackGroups = [
-  {
-    label: 'Analytics & BI',
-    skills: ['GA4', 'Looker Studio', 'Power BI', 'BigQuery', 'SQL', 'A/B Testing'],
-  },
-  {
-    label: 'Marketing & Sales',
-    skills: ['HubSpot', 'Salesforce CRM', 'Apollo', 'Clay', 'Instantly', 'Smartlead'],
-  },
-  {
-    label: 'Development',
-    skills: ['React', 'Node.js', 'Astro', 'Python', 'REST APIs', 'Supabase', 'Clerk'],
-  },
-  {
-    label: 'Infrastructure',
-    skills: ['Cloudflare Pages', 'Cloudflare Workers', 'Cloudflare D1', 'Cloudflare R2'],
-  },
-  {
-    label: 'AI & Automation',
-    skills: ['Claude Code', 'Cursor', 'Zapier', 'n8n', 'PRDs'],
-  },
-];
 ---
 
 <BaseLayout
   title="About"
-  description="I'm Aris — I see how things should work, then I build them. Business analytics, marketing, APIs, and AI."
+  description="I'm Aris. I see how things should work, then I build them. Products, dashboards, APIs and AI agents."
   image="/og/about.png"
-  band="red"
 >
-  <section class="band red">
-    <div class="wrap hero">
-      <h1 class="big">I see how things should work — then I build them.</h1>
-      <Image
-        src={arisHeadshot}
-        alt="Aristotle Malichetty"
-        widths={[300, 380, 600]}
-        sizes="(max-width: 700px) 240px, 340px"
-        loading="eager"
-      />
-    </div>
-  </section>
-
-  <section class="wrap py-14 sm:py-20">
-    <div class="space-y-5 text-lg sm:text-[21px] leading-relaxed max-w-[760px]">
-      <p>
-        I'm <strong>Aristotle Malichetty</strong> — you can call me Aris. For the last 3+ years, I've been helping companies figure out their go-to-market, build lead gen systems, and turn messy data into dashboards people actually use.
-      </p>
-      <p>
-        These days I spend most of my time coding. I use <strong>Claude Code</strong> and <strong>Cursor</strong> every day to build software — APIs, automation tools, Chrome extensions, full-stack apps. I enjoy the entire cycle: writing PRDs, designing systems, shipping code, and watching people use what I built.
-      </p>
-      <p>
-        M.S. in Business Analytics from the University of New Haven. I think in data and build in code. Most people do one or the other.
-      </p>
-    </div>
-    <div class="flex flex-wrap gap-4 mt-10">
-      {reach.map(({ label, href }) => <a href={href} class="press">{label}</a>)}
-    </div>
-  </section>
-
-  <section class="section-alt py-16 sm:py-20">
+  <section class="band top">
     <div class="wrap">
-      <h2 class="title mb-5">What I Do</h2>
-      {whatIDo.map(({ title, description }) => (
-        <div class="pair">
-          <h3 class="row-title">{title}</h3>
-          <p class="text-lg max-w-[640px]">{description}</p>
-        </div>
-      ))}
+      <h1 class="big">I see how things should work, then I build them.</h1>
+      <p>
+        I'm <strong>Aristotle Malichetty</strong>, but you can call me Aris. I started in marketing and analytics. Now I build the whole thing: products, dashboards, APIs, AI agents. One is <a href="https://ufcapi.aristotle.me" target="_blank" rel="noopener noreferrer">a free API for every UFC fight</a>. And I'll argue about the edge of a button until it's right.
+      </p>
+      <div class="reach">
+        <a href={`mailto:${email}`} data-copy-email={email} class="press mail">Copy email</a>
+        {
+          elsewhere.map(({ label, href }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" class="press">
+              {label}
+            </a>
+          ))
+        }
+      </div>
     </div>
+    <picture>
+      <source media="(max-width: 760px)" srcset={tall.src} width={tall.width} height={tall.height} />
+      <img src={wide.src} width={wide.width} height={wide.height} alt="" fetchpriority="high" />
+    </picture>
   </section>
 
   <section class="wrap py-16 sm:py-24">
     <h2 class="title mb-11">What it’s like<br />working with me</h2>
     <div class="quotes">
-      {quotes.map(({ quote, name, role, image }) => (
-        <figure>
-          <blockquote>{quote}</blockquote>
-          <figcaption>
-            <img src={image} alt="" width="52" height="52" loading="lazy" />
-            <span><strong>{name}</strong><br />{role}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-
-    <h2 class="title mt-20 sm:mt-24 mb-4">Worked With</h2>
-    <p class="text-lg mb-6">40+ clients across healthcare, e-commerce, SaaS, and creator economy.</p>
-    <ul class="flex flex-wrap gap-x-9 gap-y-1">
-      {clients.map(({ name, href }) => (
-        <li><a href={href} target="_blank" rel="noopener noreferrer" class="client row-title">{name}</a></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="section-alt py-16 sm:py-20">
-    <div class="wrap">
-      <h2 class="title mb-5">What I'm Working On</h2>
-      {workingOn.map(({ title, description }) => (
-        <div class="pair">
-          <h3 class="row-title">{title}</h3>
-          <p class="text-lg max-w-[640px]">{description}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap py-16 sm:py-20">
-    <h2 class="title mb-5">Tools & Tech</h2>
-    {techStackGroups.map(({ label, skills }) => (
-      <div class="pair">
-        <h3 class="row-title">{label}</h3>
-        <p class="text-lg max-w-[640px]">{skills.join(', ')}</p>
-      </div>
-    ))}
-  </section>
-
-  <section class="band">
-    <div class="wrap py-16 sm:py-20">
-      <h2 class="big">Got something to build?</h2>
-      <p class="mt-6 mb-9 text-lg sm:text-xl max-w-xl">I'm always open to interesting projects. If you think we'd work well together, reach out.</p>
-      <a href="/contact" class="press large">Get in Touch</a>
+      {
+        quotes.map(({ quote, name, role, image }) => (
+          <figure>
+            <blockquote>{quote}</blockquote>
+            <figcaption>
+              <img src={image} alt="" width="52" height="52" loading="lazy" />
+              <span>
+                <strong>{name}</strong>
+                <br />
+                {role}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
     </div>
   </section>
 
@@ -220,48 +105,81 @@ const techStackGroups = [
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 340px);
-    gap: clamp(32px, 6vw, 80px);
-    align-items: end;
-    padding-block: 12px clamp(36px, 4.4vw, 60px);
+  .top {
+    min-height: clamp(560px, 52vw, 820px);
+    display: flex;
+    align-items: center;
   }
-  .hero h1 {
-    font-size: clamp(44px, 6.9vw, 104px);
+  .top .wrap {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 48px;
   }
-  /* a block with a side, like the buttons */
-  .hero img {
-    width: 100%;
-    aspect-ratio: 9 / 10.6;
-    object-fit: cover;
-    object-position: top;
-    box-shadow:
-      2px 1.2px 0 var(--edge),
-      4px 2.4px 0 var(--edge),
-      6px 3.6px 0 var(--edge),
-      8px 4.8px 0 var(--edge);
+  .top h1 {
+    max-width: 8.6em;
+    font-size: clamp(44px, 6.1vw, 100px);
   }
-  @media (max-width: 700px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
+  .top p {
+    max-width: 25em;
+    text-wrap: pretty;
+    margin-top: 1.3em;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.55;
+  }
+  .top p a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+  }
+  /* as wide when it says "Copied" */
+  .mail {
+    min-width: 7.6em;
+  }
+  /* the picture's own blue is lit, so its edges fade into the flat one */
+  .top img {
+    position: absolute;
+    right: -7vw;
+    bottom: 0;
+    height: 86%;
+    width: auto;
+    max-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 12%);
+    mask-composite: intersect;
+  }
+  @media (max-width: 900px) {
+    .top img {
+      right: -15vw;
+      height: 80%;
     }
-    .hero img {
-      width: min(62vw, 260px);
+  }
+  @media (max-width: 760px) {
+    .top {
+      display: block;
+      min-height: 0;
     }
-  }
-
-  .pair {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 8px 40px;
-    align-items: baseline;
-    padding: 24px 0 26px;
-    border-bottom: 2px solid currentColor;
-  }
-  .pair:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+    .top .wrap {
+      padding-bottom: 0;
+    }
+    .reach {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 440px;
+    }
+    .top img {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1080 / 1300;
+      object-fit: cover;
+      object-position: bottom;
+      mask-image: linear-gradient(transparent, #000 17%);
+    }
   }
 
   .quotes {
@@ -290,19 +208,7 @@ const techStackGroups = [
     border-radius: 50%;
     object-fit: cover;
   }
-
-  .client {
-    display: block;
-    padding: 6px 0;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
-  .client:hover {
-    text-decoration-thickness: 4px;
-  }
   @media (max-width: 760px) {
-    .pair,
     .quotes {
       grid-template-columns: minmax(0, 1fr);
     }

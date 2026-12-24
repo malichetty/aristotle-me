@@ -91,20 +91,18 @@ const links = [
     const el = (e.target as Element).closest<HTMLElement>('[data-copy-email]');
     if (!el || !navigator.clipboard) return;
     e.preventDefault();
-    // the Contact page shows the address itself, the footer only the word Email
-    const label = el.querySelector<HTMLElement>('[data-copy-label]') ?? el;
-    if (label.dataset.was) return;
+    if (el.dataset.was) return;
     try {
       await navigator.clipboard.writeText(el.dataset.copyEmail!);
     } catch {
       location.href = `mailto:${el.dataset.copyEmail}`;
       return;
     }
-    label.dataset.was = label.textContent ?? '';
-    label.textContent = 'Copied';
+    el.dataset.was = el.textContent ?? '';
+    el.textContent = 'Copied';
     setTimeout(() => {
-      label.textContent = label.dataset.was!;
-      delete label.dataset.was;
+      el.textContent = el.dataset.was!;
+      delete el.dataset.was;
     }, 2000);
   });
 </script>

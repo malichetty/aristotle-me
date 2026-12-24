@@ -37,8 +37,18 @@ Done check: every text and background pair measured in light and dark with a str
 Asked for on 2026-12-23, with a picture of Work Wrapped on his iPhone: "Do we need the contact button as a menu when we have the about?", then "when a page is open, do you still think it's good to show that page over there?" and "I think we should have some kind of menu maybe for mobile, some kind of different way, instead of showing them right away on the screen".
 Settled the same day: he saw two menus drawn on the real page and picked "A: whole screen".
 What a person sees: a phone shows the logo and one Menu button. It opens a whole orange screen with Home, About, Writing and Work Wrapped, without the page you are on, and the dark mode switch at the bottom. Contact is out of the menu at every size. A computer keeps its buttons, the open page in cream.
-Not doing: the homepage's own links; the Contact page, which the "Get in Touch" buttons still open.
+Not doing: the homepage's own links.
 Done check: every page at phone, tablet and desktop sizes with nothing cut off; the menu opens, closes, goes to each page and switches dark mode; it is shut after the back button; without JavaScript the links show.
+
+## A short About, and no Contact page
+
+Asked for on 2026-12-23: "instead of showing the email as a button right away, just have a copy email", the same thought for LinkedIn, X and GitHub, "you really need to do something with the about the picture", and "cut out the about section. It's too fucking long".
+Settled the same day: he saw the new page beside the old one and picked "Yes, use it", and "Yes, send it to About" for the Contact page.
+What a person sees: one blue screen with the 3D face he makes for "About", the headline, a few lines and four buttons, then the two client quotes. `/contact` goes to About.
+Then: "make sure that we don't have any m dashes in our copy anywhere, anywhere." So About's sentences lose theirs, and no page, title, description or post has one.
+And: "try to write the about section a little better. Don't have that fucking go-to-market sheet", with analytics, products and APIs in it. Written from his own projects; no client or work product is named.
+Not doing: a live 3D face on About, because nothing may wait.
+Done check: every size from 320 to 1920 with nothing cut off or overlapping; "Copy email" copies the address and says so; `/contact` lands on About; no photo of him is left on the site.
 
 ## Earlier in the same PR
 

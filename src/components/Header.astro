@@ -98,16 +98,27 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
     font-size: min(12.9vw, 14dvh);
     white-space: nowrap;
   }
+  /* a phone on its side: two and two, so the switch under them stays in sight */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .menu nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .menu .big {
+      font-size: min(6.2vw, 14dvh);
+    }
+  }
 </style>
 
 <script>
   const close = () => document.querySelector<HTMLDialogElement>('[data-menu]')?.close();
 
-  document.addEventListener('astro:page-load', () => {
-    const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
-    document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
-    // the switch closes it too, so the new colors can be seen
-    menu?.querySelectorAll('button').forEach((button) => button.addEventListener('click', close));
+  // on the document, so it works before the page's pictures are in, and after a page change without a reload
+  document.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest('button');
+    if (button?.matches('[data-menu-open]')) document.querySelector<HTMLDialogElement>('[data-menu]')?.showModal();
+    // the dark mode switch closes it too, so the new colors can be seen
+    else if (button?.closest('[data-menu]')) close();
   });
   // the back button can bring the page back as it was left, with the menu open
   addEventListener('pageshow', (e) => e.persisted && close());

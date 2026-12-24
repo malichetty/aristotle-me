@@ -9,6 +9,7 @@ import endWide from '../home/stills/end-wide.webp';
 import endMid from '../home/stills/end-mid.webp';
 import endTall from '../home/stills/end-tall.webp';
 import endPhone from '../home/stills/end-phone.webp';
+import endShort from '../home/stills/end-short.webp';
 import share from '../home/stills/share.jpg';
 import { SHOTS, cover, shot } from '../home/film.js';
 
@@ -71,7 +72,8 @@ const websiteLd = {
   <script is:inline set:html={start} slot="head" />
 
   <picture aria-hidden="true">
-    <source media="(max-aspect-ratio: 60/100)" srcset={endPhone.src} />
+    <source media="(max-aspect-ratio: 52/100)" srcset={endPhone.src} />
+    <source media="(max-aspect-ratio: 60/100)" srcset={endShort.src} />
     <source media="(max-aspect-ratio: 120/100)" srcset={endTall.src} />
     <source media="(max-aspect-ratio: 145/100)" srcset={endMid.src} />
     <img class="still" alt="" loading="lazy" src={endWide.src} />

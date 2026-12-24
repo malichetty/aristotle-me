@@ -1,142 +1,118 @@
 ---
 export const prerender = true;
 
+import '@fontsource-variable/caveat';
+import Built from '@components/Built.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import BlogCard from '@components/BlogCard.astro';
 import { getCollection } from 'astro:content';
-import { ArrowRight } from '@lucide/astro';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const posts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const postsWithReadingTime = posts.map((post) => {
-  const wordCount = (post.body || '').replace(/[#*`>\-\[\](){}|]/g, '').split(/\s+/).filter(Boolean).length;
-  const readingTime = `${Math.max(1, Math.ceil(wordCount / 250))} min read`;
-  return { post, readingTime };
-});
-
-const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const posts = allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((post) => {
+    const wordCount = (post.body || '').replace(/[#*`>\-\[\](){}|]/g, '').split(/\s+/).filter(Boolean).length;
+    return {
+      id: post.id,
+      ...post.data,
+      readingTime: `${Math.max(1, Math.ceil(wordCount / 250))} min read`,
+      day: post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }),
+    };
+  });
 ---
 
 <BaseLayout
-  title="Blog"
+  title="Writing"
   description="Thoughts on marketing analytics, building SaaS products, and AI-powered development."
   image="/og/blog.png"
+  band="red"
 >
-  <section class="py-16 sm:py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="mb-12">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="inline-block w-8 h-[2px] bg-[var(--color-accent)]"></span>
-          <span class="text-xs font-medium uppercase tracking-[0.15em] text-[#1e40af] dark:text-[var(--color-accent)]">Blog</span>
-        </div>
-        <h1 class="font-display text-4xl font-bold mb-4">Writing</h1>
-        <p class="text-lg text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] max-w-2xl">
-          Thoughts on marketing analytics, building SaaS products, and AI-powered development.
-        </p>
-      </div>
-
-      <!-- Tag filters -->
-      {allTags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mb-10" id="tag-filters" role="group" aria-label="Filter by tag">
-          <button
-            data-tag="all"
-            aria-pressed="true"
-            class="tag-btn active px-3 py-1.5 text-sm font-medium rounded-full border border-[var(--color-accent)] bg-[var(--color-accent)]/10 text-[var(--color-accent-hover)] cursor-pointer transition-all duration-200"
-          >
-            All
-          </button>
-          {allTags.map((tag) => (
-            <button
-              data-tag={tag}
-              aria-pressed="false"
-              class="tag-btn px-3 py-1.5 text-sm font-medium rounded-full border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] cursor-pointer hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] transition-all duration-200"
-            >
-              {tag}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-3xl lg:max-w-5xl mx-auto" id="posts-grid">
-        {postsWithReadingTime.map(({ post, readingTime }) => (
-          <div data-tags={JSON.stringify(post.data.tags)}>
-            <BlogCard
-              slug={post.id}
-              title={post.data.title}
-              description={post.data.description}
-              date={post.data.date}
-              tags={post.data.tags}
-              readingTime={readingTime}
-            />
-          </div>
-        ))}
-      </div>
-
-      {posts.length === 0 && (
-        <p class="text-center text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-20">
-          No posts yet. Check back soon!
-        </p>
-      )}
+  <section class="band red top">
+    <div class="wrap">
+      <h1 class="big"><Built how="typed" text="Writing" /></h1>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="pt-4 pb-6 sm:pt-6 sm:pb-8">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center py-12 sm:py-16 px-6 rounded-2xl bg-[var(--color-accent)]/[0.06] dark:bg-[var(--color-accent)]/[0.10] border border-[var(--color-accent)]/[0.12] dark:border-[var(--color-accent)]/[0.18]">
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Want to work with me?</h2>
-        <p class="text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] mb-8 leading-relaxed max-w-md mx-auto">
-          I write about what I build. If you like how I think, imagine what we could build together.
+  <section class="wrap posts">
+    {
+      posts.length > 0 && (
+        <p class="note-hand" aria-hidden="true">
+          <svg viewBox="0 0 48 44"><path d="M45 6C27 5 13 16 10 39M3 30l7 10 10-7" /></svg>
+          <span>start here</span>
         </p>
-        <a
-          href="/contact"
-          class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[var(--color-accent-solid)] text-white font-medium hover:bg-[var(--color-accent-solid-hover)] transition-all duration-200"
-        >
-          Get in Touch
-          <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+      )
+    }
+    {
+      posts.map(({ id, title, description, date, day, readingTime }) => (
+        <a href={`/blog/${id}`}>
+          <h2>{title}</h2>
+          <p>{description}</p>
+          <p class="when">
+            <time datetime={date.toISOString()}>{day}</time> &middot; {readingTime}
+          </p>
         </a>
-      </div>
+      ))
+    }
+    {posts.length === 0 && <p class="py-20 text-lg">No posts yet. Check back soon!</p>}
+  </section>
+
+  <section class="band">
+    <div class="wrap py-16 sm:py-20">
+      <h2 class="big">Want to work with me?</h2>
+      <p class="mt-6 mb-9 text-lg sm:text-xl max-w-xl">I write about what I build. If you like how I think, imagine what we could build together.</p>
+      <a href="/about" class="press large">Get in Touch</a>
     </div>
   </section>
 </BaseLayout>
 
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.tag-btn');
-    const posts = document.querySelectorAll<HTMLElement>('#posts-grid > div');
-    if (!buttons.length || !posts.length) return;
-
-    function selectTag(tag: string) {
-      buttons.forEach((b) => {
-        b.classList.remove('active', 'border-[var(--color-accent)]', 'bg-[var(--color-accent)]/10', 'text-[var(--color-accent-hover)]');
-        b.classList.add('border-[var(--color-border-light)]', 'dark:border-[var(--color-border-dark)]', 'text-[var(--color-text-secondary-light)]', 'dark:text-[var(--color-text-secondary-dark)]');
-        b.setAttribute('aria-pressed', 'false');
-      });
-
-      const active = Array.from(buttons).find((b) => b.dataset.tag === tag) || buttons[0];
-      active.classList.add('active', 'border-[var(--color-accent)]', 'bg-[var(--color-accent)]/10', 'text-[var(--color-accent-hover)]');
-      active.classList.remove('border-[var(--color-border-light)]', 'dark:border-[var(--color-border-dark)]', 'text-[var(--color-text-secondary-light)]', 'dark:text-[var(--color-text-secondary-dark)]');
-      active.setAttribute('aria-pressed', 'true');
-
-      posts.forEach((post) => {
-        if (tag === 'all') {
-          post.style.display = '';
-        } else {
-          const postTags: string[] = JSON.parse(post.dataset.tags || '[]');
-          post.style.display = postTags.includes(tag) ? '' : 'none';
-        }
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectTag(btn.dataset.tag!);
-      });
-    });
-
-    // Auto-select tag from URL query param
-    const urlTag = new URLSearchParams(window.location.search).get('tag');
-    if (urlTag) selectTag(urlTag);
-  });
-</script>
+<style>
+  .top .wrap {
+    padding-bottom: clamp(24px, 3.6vw, 54px);
+  }
+  /* from edge to edge */
+  .top h1 {
+    margin-left: -0.03em;
+    font-size: min(27.2vw, 388px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
+  .posts {
+    padding-block: clamp(30px, 3.6vw, 52px) clamp(28px, 4vw, 56px);
+  }
+  .posts a {
+    display: block;
+    padding-block: clamp(26px, 3.2vw, 46px);
+    border-bottom: 2px solid currentColor;
+  }
+  .note-hand + a {
+    padding-top: 10px;
+  }
+  .posts a:last-child {
+    border-bottom: 0;
+  }
+  .posts h2 {
+    max-width: 17em;
+    font: 800 clamp(36px, 5.4vw, 80px) / 0.98 var(--font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .posts a:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.1em;
+  }
+  .posts a p {
+    max-width: 34em;
+    margin-top: 0.8em;
+    font-size: clamp(19px, 1.6vw, 23px);
+    line-height: 1.5;
+  }
+  .posts a .when {
+    margin-top: 0.55em;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .posts .note-hand span {
+    transform: rotate(-3deg);
+  }
+</style>

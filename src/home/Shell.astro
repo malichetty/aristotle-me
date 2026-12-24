@@ -1,0 +1,32 @@
+---
+// The bare page around the homepage and its credits: no site header, footer or dark mode.
+import SEO from '@components/SEO.astro';
+import './base.css';
+import bricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2';
+import dmSans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2';
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="aristotle.me" href="/rss.xml" />
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
+    <SEO {...Astro.props} plainTitle />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

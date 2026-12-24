@@ -19,9 +19,11 @@ interface Props {
   type?: 'website' | 'article';
   publishedDate?: string;
   modifiedDate?: string;
+  /** the color behind the header: the same as the page's first band */
+  band?: 'sky' | 'red';
 }
 
-const { title, description, image, type, publishedDate, modifiedDate } = Astro.props;
+const { title, description, image, type, publishedDate, modifiedDate, band } = Astro.props;
 ---
 
 <!doctype html>
@@ -57,8 +59,8 @@ const { title, description, image, type, publishedDate, modifiedDate } = Astro.p
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col font-body antialiased bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] text-[var(--color-text-primary-light)] dark:text-[var(--color-text-primary-dark)]">
-    <Header />
+  <body class="relative min-h-screen flex flex-col font-body antialiased">
+    <Header band={band} />
     <main class="flex-1">
       <slot />
     </main>

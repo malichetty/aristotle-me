@@ -29,37 +29,65 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 ## Key Files
 
-- `src/components/Hero.astro` — homepage hero section
-- `src/pages/index.astro` — homepage (testimonials, featured posts/projects, CTA)
-- `src/pages/about.astro` — bio, skills, clients, current work, tech stack
-- `src/pages/contact.astro` — contact channels
-- `src/components/ProjectCard.astro` — project card with status dot (green=live, amber=building)
-- `src/components/BlogCard.astro` — blog post card
+- `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
+- `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
+- `src/pages/about.astro` — one screen: who he is, what he does when he isn't building (poems and songs, UFC) and his quiz, in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes, one short line each on a block of color (black, then cream). The lines are the clients' own words cut short, never reworded, and say what an AI can't claim about itself: Aris turned down "complex datasets into clear insights". Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients, current work and tools taken off
+- `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then the posts with big titles
+- `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
+- `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
+- `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
+- `src/styles/colors.css` — the four colors every page uses, the homepage included
 - `src/content.config.ts` — Astro content collection schemas
 - `keystatic.config.ts` — Keystatic CMS schema
-- `src/styles/global.css` — design tokens as CSS variables, dark/light theme
+- `src/styles/global.css` — the look of every page but the homepage: tokens, dark mode, bands, letters, buttons
+
+## Homepage
+
+- A visitor sees a recorded film first (`play.js`, `films/`), because a phone needs many seconds to build the 3D. When the film is over, `main.js` builds the live Aris behind its last picture and takes over. Don't make anyone wait for the 3D again: Aris saw it hang on his iPhone.
+- `main.js` holds the whole scene and runs it off one number, the time `t` (its moments are in `times.js`). `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- Two links, About and Writing. Aris took Work Wrapped off on 2026-12-24: the page says who he is, and a stranger doesn't know that name. It stays in the menu of the other pages.
+- Order, set by Aris: the words first, the links last, after "I'm Aris. Short for Aristotle." (about 15 seconds in). Whoever has seen them in this visit gets them at once (`back`), and the keyboard finds them at any time. The sunglasses stay on his head after the wink: over his eyes they hide his reactions.
+- The first words land whole and get a moment to be read before the film starts (`read()` in `play.js`). Aris saw the statue break up while the letters were still falling: "no one's gonna know what's gonna happen". How fast each part of the story goes is one table, `PACE` in `times.js`; he wants it slow enough to follow and not too slow either.
+- After any change to the scene, the camera, the clock or the pace, record the film again (`scripts/record-film.mjs`) and check that its last picture and the live Aris still match.
+- Aris approved the head, hair, shirt, motion and words picture by picture. Don't change them on your own initiative. The letters are solid, with a thin darker side and no shadow; `--at` in `index.astro` is each word's middle, so measure it again when the words or their font change. Copy rules for this page: never his full name, no job title, numbers or project lists.
+- `src/home/data/*.bin` and `stills/*.webp` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
+- `three` is pinned to one exact version: the materials patch its shader code by exact text, so an update can silently change his skin.
+- The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the film's first picture does. If the camera at the start changes, change `opening.js`, not `main.js`.
+- Motion off, no JavaScript, a film that doesn't come and a 3D card lost while live all show `stills/end-*.webp`. With no 3D card or no 3D files, the film's last picture stays. Check them after any change here.
+- Cloudflare Pages doesn't send files in pieces, and iPhones refuse to play such a link: the film is fetched whole and played from memory (`media-src blob:` in `_headers`).
+- Sound is wanted from the start, but browsers keep the page silent until a visitor presses something. A tool's `evaluate` counts as that press, so test sound with the page reporting by itself (console).
+- The page must keep its credit to BodyParts3D (`/credits`): the license asks for it.
 
 ## Content
 
 - Blog posts: `src/content/blog/*.mdoc`
-- Projects: `src/content/projects/*.mdoc`
+- Projects: `src/content/projects/*.mdoc`. No page shows them: Aris took the Projects page off on 2026-12-23, and `/projects` goes to About, as `/contact` does (`public/_redirects`)
 - Draft posts have `draft: true` — filtered out of listings in code, but kept in repo for CMS access
 
 ## Design Conventions
 
-- CSS variables for theming (`--color-accent`, `--color-text-primary-light`, etc.) defined in `global.css`
-- Dark mode supported via `dark:` Tailwind variants
-- Font: Bricolage Grotesque (display/headings), DM Sans (body), JetBrains Mono (code)
-- Accent color is blue (`--color-accent`)
-- Cards use `rounded-xl` borders with elevated background
-- Section labels: small uppercase tracking-wide accent-colored text above headings
+The other pages follow the homepage. The pieces are in `global.css`:
+
+- `.band` is a flat block of blue or (`.band.red`) orange. Each page opens with one, and the header sits on it. The orange holds only a huge cream headline, the logo and buttons, never a sentence: black on it passes the contrast formula and Aris still found it hard to read. Anything to read sits on blue, cream or white (ink letters) or on ink (cream letters)
+- `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
+- `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
+- `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
+- Big words come in letter by letter, once, and no two headlines the same way (Aris: "everything should not have the same kind of animation"). `Built.astro`: About goes from a drawing to solid letters, Writing is typed. The homepage has its own three (`src/home/Letters.astro`, `home.css`): the first line falls, the second flies in, the last flips up and "Aris" grows into "Aristotle". All CSS, and still with motion off
+- `.marker` is a marker over a few words: cream on blue, blue on cream or black. A few words on a page, never a whole sentence
+- The footer is one small line on the page's own background: a second dark block ran into About in dark mode
+- `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
+- Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there
+- Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
+- Dark mode turns the page to ink and keeps the bands' colors
+- Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
+- The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
 - Icons from `@lucide/astro`
 
 ## Voice & Copy Style
 
 - Confident, direct, conversational — not corporate
-- Short sentences, dashes for emphasis
-- Reference point: the About page headline "I see how things should work — then I build them."
+- Short sentences. No em dashes in anything a visitor can read, page titles, descriptions and posts included: Aris, "we don't have any m dashes in our copy anywhere, anywhere"
+- Reference point: the About page headline "I see how things should work, then I build them."
 - No fluff, no jargon, no resume-speak
 - Outcome-focused descriptions (what it does for people, not just what tech it uses)
 

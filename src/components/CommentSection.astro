@@ -7,13 +7,13 @@ interface Props {
 const { slug, turnstileSiteKey } = Astro.props;
 ---
 
-<section id="comments" class="mt-12 pt-8 border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
+<section id="comments" class="mt-12 pt-8 border-t-2 border-current">
   <!-- Header -->
   <div class="flex items-center gap-3 mb-8">
-    <h2 class="font-display text-xl font-bold tracking-tight">Discussion</h2>
+    <h2 class="row-title">Discussion</h2>
     <span
       id="comment-count"
-      class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]"
+      class="soft"
     ></span>
   </div>
 
@@ -37,7 +37,7 @@ const { slug, turnstileSiteKey } = Astro.props;
           placeholder="Name *"
           required
           maxlength="100"
-          class="w-full px-3 py-2.5 rounded-lg bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors"
+          class="field"
         />
       </div>
       <div>
@@ -48,7 +48,7 @@ const { slug, turnstileSiteKey } = Astro.props;
           name="author_email"
           placeholder="Email (optional, not displayed)"
           maxlength="254"
-          class="w-full px-3 py-2.5 rounded-lg bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors"
+          class="field"
         />
       </div>
     </div>
@@ -61,7 +61,7 @@ const { slug, turnstileSiteKey } = Astro.props;
       required
       maxlength="5000"
       rows="4"
-      class="w-full px-3 py-2.5 rounded-lg bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y mb-3"
+      class="field resize-y mb-3"
     ></textarea>
 
     <!-- Turnstile widget -->
@@ -70,27 +70,27 @@ const { slug, turnstileSiteKey } = Astro.props;
     <!-- Submit button -->
     <button
       type="submit"
-      class="comment-submit-btn px-5 py-2.5 rounded-lg bg-[var(--color-accent-solid)] text-white text-sm font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      class="comment-submit-btn press"
     >
       Post Comment
     </button>
 
     <!-- Status messages -->
-    <p class="form-error hidden mt-2 text-sm text-[var(--color-error)]"></p>
-    <p class="form-success hidden mt-2 text-sm text-[var(--color-success)]">Your comment has been submitted and is awaiting moderation.</p>
+    <p class="form-error hidden mt-4 font-medium text-[var(--color-error)]"></p>
+    <p class="form-success hidden mt-4 font-medium text-[var(--color-success)]">Your comment has been submitted and is awaiting moderation.</p>
   </form>
 
   <!-- Comments list -->
   <div id="comments-list"></div>
   <p
     id="comments-empty"
-    class="hidden text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-6 text-center"
+    class="hidden soft py-6 text-center"
   >
     No comments yet. Be the first to share your thoughts!
   </p>
   <p
     id="comments-loading"
-    class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-6 text-center"
+    class="soft py-6 text-center"
   >
     Loading comments...
   </p>
@@ -184,8 +184,8 @@ const { slug, turnstileSiteKey } = Astro.props;
     }
 
     // Thumbs-up SVG (Lucide thumbs-up icon)
-    const thumbOutline = '<svg class="like-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
-    const thumbFilled = '<svg class="like-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+    const thumbOutline = '<svg class="like-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+    const thumbFilled = '<svg class="like-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 
     // Render a single comment
     function renderComment(comment: any, depth: number): string {
@@ -201,20 +201,20 @@ const { slug, turnstileSiteKey } = Astro.props;
 
       return `
         <div class="comment" data-comment-id="${comment.id}">
-          <div class="flex gap-3">
+          <div class="flex gap-3.5">
             <div class="comment-avatar shrink-0">${initial}</div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-semibold text-sm">${safeName}</span>
-                <span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">${timeAgo(comment.created_at)}</span>
+                <span class="font-bold">${safeName}</span>
+                <span class="text-sm soft">${timeAgo(comment.created_at)}</span>
               </div>
-              <p class="text-sm leading-relaxed mb-2 break-words">${safeText}</p>
-              <div class="flex items-center gap-3">
+              <p class="leading-relaxed mb-1 break-words">${safeText}</p>
+              <div class="flex items-center gap-5">
                 <button class="like-btn${isLiked ? ' liked' : ''}" data-comment-id="${comment.id}" aria-label="Like comment">
                   ${isLiked ? thumbFilled : thumbOutline}
-                  <span class="like-count text-xs">${likeCount > 0 ? likeCount : ''}</span>
+                  <span class="like-count">${likeCount > 0 ? likeCount : ''}</span>
                 </button>
-                ${canReply ? `<button class="reply-btn text-xs font-medium text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] transition-colors" data-reply-id="${comment.id}" data-reply-name="${safeName}">Reply</button>` : ''}
+                ${canReply ? `<button class="reply-btn word" data-reply-id="${comment.id}" data-reply-name="${safeName}">Reply</button>` : ''}
               </div>
               <div class="inline-reply-slot"></div>
             </div>
@@ -248,16 +248,16 @@ const { slug, turnstileSiteKey } = Astro.props;
       const replyHtml = `
         <div class="inline-reply-form mt-3 mb-2 pl-0">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">
+            <span class="text-sm soft">
               Replying to <strong>${safeAuthorName}</strong>
             </span>
-            <button type="button" class="reply-cancel text-xs font-medium text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] transition-colors">Cancel</button>
+            <button type="button" class="reply-cancel word">Cancel</button>
           </div>
           <label class="sr-only" for="reply-name-${commentId}">Name</label>
           <input
             type="text"
             id="reply-name-${commentId}"
-            class="reply-name w-full px-3 py-2 rounded-lg bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors mb-2"
+            class="reply-name field mb-2"
             placeholder="Name *"
             required
             maxlength="100"
@@ -265,16 +265,16 @@ const { slug, turnstileSiteKey } = Astro.props;
           <label class="sr-only" for="reply-text-${commentId}">Reply</label>
           <textarea
             id="reply-text-${commentId}"
-            class="reply-text w-full px-3 py-2 rounded-lg bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y mb-2"
+            class="reply-text field resize-y mb-2"
             placeholder="Write a reply..."
             rows="3"
             maxlength="5000"
           ></textarea>
           <div class="reply-turnstile mb-2"></div>
           <div class="flex items-center gap-2">
-            <button type="button" class="reply-submit px-4 py-2 rounded-lg bg-[var(--color-accent-solid)] text-white text-xs font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reply</button>
-            <p class="reply-error hidden text-xs text-[var(--color-error)]"></p>
-            <p class="reply-success hidden text-xs text-[var(--color-success)]">Reply submitted, awaiting moderation.</p>
+            <button type="button" class="reply-submit press">Reply</button>
+            <p class="reply-error hidden font-medium text-[var(--color-error)]"></p>
+            <p class="reply-success hidden font-medium text-[var(--color-success)]">Reply submitted, awaiting moderation.</p>
           </div>
         </div>
       `;
@@ -421,7 +421,7 @@ const { slug, turnstileSiteKey } = Astro.props;
       // Optimistic update
       btn.classList.toggle('liked');
       btn.innerHTML = (wasLiked ? thumbOutline : thumbFilled) +
-        `<span class="like-count text-xs">${newCount > 0 ? newCount : ''}</span>`;
+        `<span class="like-count">${newCount > 0 ? newCount : ''}</span>`;
       btn.classList.add('like-pop');
       setTimeout(() => btn.classList.remove('like-pop'), 300);
 
@@ -435,7 +435,7 @@ const { slug, turnstileSiteKey } = Astro.props;
           // Revert optimistic update
           btn.classList.toggle('liked');
           btn.innerHTML = (wasLiked ? thumbFilled : thumbOutline) +
-            `<span class="like-count text-xs">${oldCount > 0 ? oldCount : ''}</span>`;
+            `<span class="like-count">${oldCount > 0 ? oldCount : ''}</span>`;
           setLiked(commentId, wasLiked);
           return;
         }
@@ -449,13 +449,13 @@ const { slug, turnstileSiteKey } = Astro.props;
           btn.classList.remove('liked');
         }
         btn.innerHTML = (serverLiked ? thumbFilled : thumbOutline) +
-          `<span class="like-count text-xs">${serverCount > 0 ? serverCount : ''}</span>`;
+          `<span class="like-count">${serverCount > 0 ? serverCount : ''}</span>`;
         setLiked(commentId, serverLiked);
       } catch {
         // Revert on network error
         btn.classList.toggle('liked');
         btn.innerHTML = (wasLiked ? thumbFilled : thumbOutline) +
-          `<span class="like-count text-xs">${oldCount > 0 ? oldCount : ''}</span>`;
+          `<span class="like-count">${oldCount > 0 ? oldCount : ''}</span>`;
         setLiked(commentId, wasLiked);
       } finally {
         likesInFlight.delete(commentId);

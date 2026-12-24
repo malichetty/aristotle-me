@@ -1,0 +1,572 @@
+/* The homepage's one screen. Classes on <html>:
+   live   motion is allowed, so the film will take over (without it: the finished picture)
+   ready  the film is on screen
+   real   the live 3D is, over the film's last picture
+   hold   still silent, and the sound button is big
+   me     it has become Aris
+   rest   after the wink: the headline that stays, then the links
+   back   the links don't wait: seen in this visit, reached with the keyboard, or the film is stuck
+   cut    a quick fade while it starts over */
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--wall);
+  color: var(--ink);
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html:not(.live) body {
+  background: var(--sky);
+}
+
+.still {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.live .still {
+  display: none;
+}
+
+/* Until the 3D is there: the statue as a cut-out, standing where the 3D will put him, on the same lit
+   wall. --h, --x, --y and --s come from opening.js. */
+.open {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.1),
+      rgb(0 0 0 / 0.0844) 11.25%,
+      rgb(0 0 0 / 0.05) 22.5%,
+      rgb(0 0 0 / 0.0156) 33.75%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at var(--x) 44%,
+      rgb(255 255 255 / 0.091),
+      rgb(255 255 255 / 0.0873) calc(var(--h) * 0.1),
+      rgb(255 255 255 / 0.0769) calc(var(--h) * 0.2),
+      rgb(255 255 255 / 0.0624) calc(var(--h) * 0.3),
+      rgb(255 255 255 / 0.0465) calc(var(--h) * 0.4),
+      rgb(255 255 255 / 0.0318) calc(var(--h) * 0.5),
+      rgb(255 255 255 / 0.0201) calc(var(--h) * 0.6),
+      rgb(255 255 255 / 0.0116) calc(var(--h) * 0.7),
+      rgb(255 255 255 / 0.0062) calc(var(--h) * 0.8),
+      rgb(255 255 255 / 0.0014) var(--h),
+      transparent calc(var(--h) * 1.2)
+    );
+}
+.open img {
+  position: absolute;
+  left: calc(var(--x) - var(--s) * 3.8004);
+  top: calc(var(--y) - var(--s) * 2.9518);
+  width: calc(var(--s) * 7.7974);
+}
+html:not(.live) .open {
+  display: none;
+}
+.ready .open {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+/* the film, and over its last picture the live 3D */
+.films {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.ready .films {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+html:not(.live) .films {
+  display: none;
+}
+.film {
+  position: absolute;
+  max-width: none;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+}
+.real .stage {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.cut .films {
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  --px: clamp(18px, 4.6vw, 76px);
+  --py: max(clamp(18px, 4.2vh, 40px), env(safe-area-inset-bottom));
+}
+.side {
+  position: absolute;
+  left: var(--px);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Three headlines lie on top of each other: the statue's, the first one with Aris, and the one that stays.
+   The letters are solid: copies close behind each one make its side,
+   in a darker shade. How much of that side shows depends on where the word stands (--at, its middle in em)
+   seen from --eye, and on the cursor, which turns the whole block. */
+.words {
+  display: grid;
+  align-items: end;
+  margin-bottom: 0.42em;
+  font:
+    800 min(7.6vw, 14.4vh) / 0.92 Bricolage,
+    sans-serif;
+  letter-spacing: -0.04em;
+  --eye: 6;
+  transform: perspective(8em) rotateY(calc(var(--mx) * 12deg)) rotateX(calc(var(--my) * -8deg))
+    translate(calc(var(--mx) * 0.05em), calc(var(--my) * -0.03em));
+}
+.words > * {
+  grid-area: 1 / 1;
+  font: inherit;
+  --edge: #4a4d6c;
+}
+.words .him {
+  color: var(--cream);
+  --edge: #cfa994;
+}
+/* the widest one: a little smaller, or it runs into the back of his head as he turns */
+.words .answer {
+  font-size: 0.93em;
+}
+.words .small {
+  display: block;
+  margin-top: 0.1em;
+  font-size: 0.66em;
+  letter-spacing: -0.03em;
+}
+.words i {
+  display: inline-block;
+  font-style: normal;
+  white-space: pre;
+  --ex: calc((var(--eye) - var(--at)) * 0.0085em - var(--mx) * 0.02em);
+  --ey: calc(0.012em + var(--my) * 0.018em);
+  text-shadow:
+    calc(var(--ex) * 0.125) calc(var(--ey) * 0.125) 0 var(--edge),
+    calc(var(--ex) * 0.25) calc(var(--ey) * 0.25) 0 var(--edge),
+    calc(var(--ex) * 0.375) calc(var(--ey) * 0.375) 0 var(--edge),
+    calc(var(--ex) * 0.5) calc(var(--ey) * 0.5) 0 var(--edge),
+    calc(var(--ex) * 0.625) calc(var(--ey) * 0.625) 0 var(--edge),
+    calc(var(--ex) * 0.75) calc(var(--ey) * 0.75) 0 var(--edge),
+    calc(var(--ex) * 0.875) calc(var(--ey) * 0.875) 0 var(--edge),
+    var(--ex) var(--ey) 0 var(--edge);
+}
+/* before its time, and gone again: a word leaves upwards, one after the other */
+.live.me .him i,
+.live:not(.me) .answer i,
+.live.rest .answer i,
+.live:not(.rest) h1 i {
+  opacity: 0;
+  transform: translateY(-0.4em);
+  transition:
+    transform 0.3s,
+    opacity 0.15s;
+  transition-delay: calc(var(--k) * 7ms);
+}
+/* Letters come in one by one (--n), each headline in its own way */
+.words b {
+  display: inline-block;
+  font: inherit;
+}
+/* the statue's: they fall, heavy, and bounce */
+.live:not(.me) .him b {
+  animation: fall 0.7s calc(0.08s + var(--n) * 42ms) backwards;
+}
+/* the second line from just under the first, not through it */
+.him br ~ i {
+  --from: -0.62em;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--from, -2.4em)) rotate(calc(sin(var(--n) * 2.4rad) * 13deg));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  72% {
+    transform: translateY(-0.15em) rotate(calc(sin(var(--n) * 2.4rad) * -3deg));
+    animation-timing-function: ease-in;
+  }
+}
+/* the first one with Aris: they fly in from close by, turning, as his brain does */
+.live.me:not(.rest) .answer b {
+  animation: fly 0.62s calc(0.12s + var(--n) * 42ms) cubic-bezier(0.2, 1.25, 0.4, 1) backwards;
+}
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: perspective(3em) translate(0.5em, -0.7em) translateZ(1.7em) rotateY(-95deg) rotateX(35deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(3em);
+  }
+}
+/* the one that stays: they flip up. "Short for Aris" stops there, then the rest of the name slides out of it */
+.live.rest h1 b {
+  transform-origin: 50% 88%;
+  animation: flip 0.5s calc(0.12s + var(--n) * 26ms) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes flip {
+  0% {
+    opacity: 0;
+    transform: perspective(3em) rotateX(-100deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(3em);
+  }
+}
+.live.rest h1 .tail {
+  animation: out 0.45s 0.95s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+@keyframes out {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--m) * -0.5em));
+  }
+  12% {
+    opacity: 1;
+  }
+}
+/* the headline for screen readers: whole, not in letters */
+.plain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html:not(.live) :is(.him, .answer) {
+  display: none;
+}
+
+nav {
+  display: flex;
+  gap: 13px;
+}
+/* The links come last, one by one, after the headline. Until then the keyboard and a screen reader still find them */
+.live:not(.rest, .back) nav a {
+  opacity: 0;
+  pointer-events: none;
+}
+.live.rest:not(.back) nav a {
+  --wait: calc(1.05s + var(--k) * 0.12s);
+  animation:
+    pop 0.45s var(--wait) cubic-bezier(0.3, 1.7, 0.5, 1) backwards,
+    unseen calc(var(--wait) + 0.1s) steps(1);
+}
+/* no presses on a link nobody can see yet. By itself, because inside "pop" it makes a slow phone show both at once */
+@keyframes unseen {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.9em) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+/* blocks with a side, like the letters. A press pushes them in */
+nav a,
+.sound {
+  --deep: 1;
+  box-shadow:
+    calc(var(--deep) * 1px) calc(var(--deep) * 0.6px) 0 var(--edge),
+    calc(var(--deep) * 2px) calc(var(--deep) * 1.2px) 0 var(--edge),
+    calc(var(--deep) * 3px) calc(var(--deep) * 1.8px) 0 var(--edge),
+    calc(var(--deep) * 4px) calc(var(--deep) * 2.4px) 0 var(--edge),
+    calc(var(--deep) * 5px) calc(var(--deep) * 3px) 0 var(--edge);
+  transition: transform 0.12s;
+}
+nav a {
+  --edge: #8a2b14;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  background: var(--ink);
+  color: var(--cream);
+  font:
+    700 18px/1.3 'DM Sans',
+    sans-serif;
+  padding: 11px 18px 12px;
+  min-height: 46px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Light, so it is found at once: at the top right, and bigger while the statue waits for it */
+.sound {
+  position: fixed;
+  top: max(clamp(18px, 4.2vh, 40px), env(safe-area-inset-top));
+  right: var(--px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  pointer-events: auto;
+  background: var(--cream);
+  --edge: #cfa994;
+  color: var(--ink);
+  border: 0;
+  font:
+    700 18px/1.3 'DM Sans',
+    sans-serif;
+  padding: 11px 18px 12px;
+  min-height: 46px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* on the blue, and in the finished picture */
+:is(.me, html:not(.live)) nav a {
+  --edge: #4a4d6c;
+}
+.me .sound {
+  --edge: #8f9cc4;
+}
+.live .sound {
+  display: flex;
+}
+.hold .sound {
+  font-size: 22px;
+  padding: 17px 28px 18px;
+  gap: 13px;
+}
+.live:not(.hold) .sound {
+  animation: appear 0.35s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.sound svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.sound :is(.waves, .cross) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.sound:not(.on) :is(.speaker, .waves),
+.sound.on :is(.play, .cross) {
+  display: none;
+}
+
+/* tiny on purpose, with room around it so a finger still hits it */
+.credits {
+  position: absolute;
+  left: calc(var(--px) - 14px);
+  bottom: calc(var(--py) - 14px);
+  pointer-events: auto;
+  color: inherit;
+  font-size: 11px;
+  padding: 14px;
+  text-decoration: none;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+/* letters this small can't be read on the orange, so it waits for the blue, where the film comes to rest */
+.live:not(.me) .credits {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  nav a:hover,
+  .sound:hover {
+    transform: translate(-2px, -2px);
+    --deep: 1.4;
+  }
+  .credits:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+nav a:active,
+.sound:active {
+  transform: translate(3px, 2px);
+  --deep: 0.4;
+}
+@media (min-width: 1600px) and (min-height: 900px) {
+  nav a {
+    font-size: 1.2vw;
+    padding: 0.62em 1.05em 0.68em;
+  }
+  .sound {
+    font-size: 1.15vw;
+  }
+  .hold .sound {
+    font-size: 1.4vw;
+  }
+  .credits {
+    font-size: 0.62vw;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 120/100) {
+  nav {
+    gap: 10px;
+  }
+  nav a {
+    font-size: 15px;
+    padding: 9px 12px 10px;
+    min-height: 42px;
+  }
+  .sound,
+  .hold .sound {
+    font-size: 15px;
+    padding: 9px 12px 10px;
+    min-height: 42px;
+    gap: 7px;
+  }
+}
+/* the smallest phones held sideways: the links stop before his face */
+@media (max-height: 480px) and (min-aspect-ratio: 120/100) and (max-width: 639px) {
+  nav {
+    gap: 8px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 9px 9px 10px;
+  }
+}
+/* a tablet held sideways: his glasses come closer to the words */
+@media (min-aspect-ratio: 120/100) and (max-aspect-ratio: 145/100) {
+  .words {
+    font-size: min(6.8vw, 14.4vh);
+  }
+}
+/* taller than wide: the words on top. The sound button is a speaker beside them, and a bar under the links while the statue waits */
+@media (max-aspect-ratio: 120/100) {
+  .open img {
+    left: calc(var(--x) - var(--s) * 3.9252);
+    top: calc(var(--y) - var(--s) * 1.8137);
+    width: calc(var(--s) * 7.9966);
+  }
+  .side {
+    top: max(5vh, env(safe-area-inset-top));
+    bottom: auto;
+  }
+  .words {
+    font-size: min(13.9vw, 8.2vh);
+    --eye: 3.3;
+    margin-bottom: 0.4em;
+  }
+  .words .answer {
+    font-size: 1em;
+  }
+  nav {
+    gap: 9px;
+  }
+  nav a {
+    font-size: 17px;
+    padding: 12px 15px;
+  }
+  .sound {
+    top: calc(max(5vh, env(safe-area-inset-top)) - 12px);
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 0;
+  }
+  .sound svg {
+    width: 24px;
+    height: 24px;
+  }
+  .live:not(.hold) .sound span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .live:not(.hold) .sound .play {
+    display: none;
+  }
+  .live:not(.hold) .sound .speaker {
+    display: block;
+  }
+  /* the bar stands where the links will be */
+  .hold:not(.back) nav {
+    position: absolute;
+  }
+  .hold .sound {
+    position: static;
+    width: min(100vw - 2 * var(--px), 420px);
+    height: auto;
+    margin-top: clamp(8px, 4vh - 14px, 20px);
+    padding: 13px 0 14px;
+    font-size: 20px;
+  }
+  .hold .sound svg {
+    width: 18px;
+    height: 18px;
+  }
+  .live .credits {
+    left: auto;
+    right: calc(var(--px) - 14px);
+  }
+}
+@media (max-width: 389px) {
+  nav {
+    gap: 2.4vw;
+  }
+  nav a {
+    font-size: clamp(14px, 4.4vw, 16px);
+    padding: 12px 3vw;
+  }
+  .sound {
+    width: 44px;
+    height: 44px;
+  }
+}

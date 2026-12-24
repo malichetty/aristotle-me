@@ -1,0 +1,18 @@
+---
+/* A headline that comes in once, letter by letter, when the page opens. `drawn` (About): a drawing first, then each letter
+   turns solid. `typed` (Writing): typed, with a cursor. All CSS (`.built` in global.css), so it needs no script. The sentence
+   is here twice: the plain one is for screen readers and for copying, the letters are only for the eye. */
+import { cut } from '../lib/letters';
+interface Props {
+  text: string;
+  how: 'drawn' | 'typed';
+}
+const { text, how } = Astro.props;
+
+let n = 0;
+const words = text.split(' ').map((word) =>
+  cut(word).map(({ letter, gap }) => ({ letter, style: `--n:${n++}${gap ? `;margin-left:${gap}em` : ''}` })),
+);
+---
+
+<span class="sr-only">{text}</span><span class:list={['built', how]} aria-hidden="true">{words.map((word, i) => <Fragment>{i > 0 && ' '}<span>{word.map(({ letter, style }) => <i data-l={letter} style={style}>{letter}</i>)}</span></Fragment>)}</span>

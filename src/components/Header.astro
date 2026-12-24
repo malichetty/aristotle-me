@@ -1,98 +1,125 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { Menu, X } from '@lucide/astro';
 
-const navLinks = [
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
+interface Props {
+  band?: 'sky' | 'red';
+}
+const { band = 'sky' } = Astro.props;
+
+const links = [
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/blog', label: 'Writing' },
+  { href: '/work-wrapped', label: 'Work Wrapped' },
 ];
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-surface-light)]/80 dark:bg-[var(--color-surface-dark)]/80 backdrop-blur-md">
-  <nav aria-label="Main" class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="font-display text-xl font-bold tracking-tight hover:text-[var(--color-accent)] transition-colors">
-      aristotle<span class="text-[var(--color-accent)]">.</span>me
-    </a>
-
-    <!-- Desktop nav -->
-    <div class="hidden md:flex items-center gap-1">
-      {navLinks.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={[
-            'relative px-3 py-2 text-sm font-medium transition-colors',
-            currentPath.startsWith(href)
-              ? 'text-[var(--color-text-primary-light)] dark:text-[var(--color-text-primary-dark)]'
-              : 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-text-primary-light)] dark:hover:text-[var(--color-text-primary-dark)]',
-          ]}
-        >
-          {label}
-          {currentPath.startsWith(href) && (
-            <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--color-accent)] rounded-full"></span>
-          )}
-        </a>
-      ))}
-      <div class="ml-3 pl-3 border-l border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
-        <ThemeToggle />
-      </div>
-    </div>
-
-    <!-- Mobile controls -->
-    <div class="flex md:hidden items-center gap-2">
-      <ThemeToggle />
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="flex items-center justify-center w-11 h-11 rounded-lg border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)] cursor-pointer"
-      >
-        <Menu id="menu-open-icon" class="w-[18px] h-[18px]" />
-        <X id="menu-close-icon" class="w-[18px] h-[18px] hidden" />
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)]">
-    <div class="px-4 py-3 space-y-1">
-      {navLinks.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={[
-            'block px-3 py-2 text-sm font-medium rounded-lg transition-colors',
-            currentPath.startsWith(href)
-              ? 'text-[var(--color-accent-hover)] bg-[var(--color-accent)]/10'
-              : 'text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-text-primary-light)] dark:hover:text-[var(--color-text-primary-dark)] hover:bg-[var(--color-card-light)] dark:hover:bg-[var(--color-card-dark)]',
-          ]}
-        >
-          {label}
-        </a>
-      ))}
-    </div>
+<header class:list={['bar', { red: band === 'red' }]}>
+  <div class="wrap">
+    <a href="/" class="name">aristotle.me</a>
+    <nav aria-label="Main" class="links">
+      {links.map(({ href, label }) => <a href={href} class="press" aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <ThemeToggle />
+    <button type="button" class="press open" aria-haspopup="dialog" data-menu-open>Menu</button>
   </div>
 </header>
 
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const openIcon = document.getElementById('menu-open-icon');
-    const closeIcon = document.getElementById('menu-close-icon');
-    if (!btn || !menu || !openIcon || !closeIcon) return;
+<!-- The phone's menu. The page you are on is left out: it is not a place to go -->
+<dialog class="menu red" aria-label="Menu" tabindex="-1" autofocus data-menu>
+  <div class="top">
+    <a href="/" class="name">aristotle.me</a>
+    <button type="button" class="press" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Main">
+    {
+      [{ href: '/', label: 'Home' }, ...links]
+        .filter(({ href }) => href !== path)
+        .map(({ href, label }) => <a href={href} class="big">{label}</a>)
+    }
+  </nav>
+  <ThemeToggle words />
+</dialog>
 
-    btn.addEventListener('click', () => {
-      const isOpen = !menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
-      openIcon.classList.toggle('hidden');
-      closeIcon.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isOpen));
-    });
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 18px clamp(16px, 5vw, 64px) 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--wall);
+    color: var(--cream);
+    --edge: #8a2b14;
+    outline: 0;
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    animation: down 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes down {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  :global(html:has(.menu[open])) {
+    overflow: hidden;
+  }
+  .menu .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .menu .name {
+    font: 800 26px/1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .menu nav {
+    width: 100%;
+    margin-block: auto;
+  }
+  .menu .big {
+    display: block;
+    padding-block: 0.14em;
+    font-size: min(12.9vw, 14dvh);
+    white-space: nowrap;
+  }
+  /* a phone on its side: two and two, so the switch under them stays in sight */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .menu nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .menu .big {
+      font-size: min(6.2vw, 14dvh);
+    }
+  }
+</style>
+
+<script>
+  const close = () => document.querySelector<HTMLDialogElement>('[data-menu]')?.close();
+
+  // on the document, so it works before the page's pictures are in, and after a page change without a reload
+  document.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest('button');
+    if (button?.matches('[data-menu-open]')) document.querySelector<HTMLDialogElement>('[data-menu]')?.showModal();
+    // the dark mode switch closes it too, so the new colors can be seen
+    else if (button?.closest('[data-menu]')) close();
   });
+  // the back button can bring the page back as it was left, with the menu open
+  addEventListener('pageshow', (e) => e.persisted && close());
 </script>

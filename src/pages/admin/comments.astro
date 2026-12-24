@@ -5,6 +5,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Comment Moderation" description="Admin comment moderation dashboard">
+  <!-- The header sits on this -->
+  <div class="band"><div class="wrap pb-6"></div></div>
+
   <!-- Login Screen -->
   <div id="login-screen" class="min-h-[60vh] flex items-center justify-center px-4">
     <div class="w-full max-w-sm">
@@ -18,12 +21,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
             placeholder="Admin password"
             required
             autocomplete="current-password"
-            class="w-full px-3 py-2.5 rounded-lg bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] text-sm placeholder:text-[var(--color-text-secondary-light)]/50 dark:placeholder:text-[var(--color-text-secondary-dark)]/50 focus:outline-none focus:border-[var(--color-accent)] transition-colors mb-3"
+            class="field mb-3"
           />
           <button
             type="submit"
             id="login-btn"
-            class="w-full px-4 py-2.5 rounded-lg bg-[var(--color-accent-solid)] text-white text-sm font-medium hover:bg-[var(--color-accent-solid-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            class="press w-full"
           >
             Sign In
           </button>
@@ -41,12 +44,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <h1 class="font-display text-2xl font-bold">Comments</h1>
         <span
           id="pending-badge"
-          class="hidden px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-white text-xs font-semibold"
+          class="hidden px-2.5 py-0.5 bg-[var(--color-accent-solid)] text-white text-sm font-bold"
         ></span>
       </div>
       <button
         id="logout-btn"
-        class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] hover:text-[var(--color-accent)] transition-colors"
+        class="word"
       >
         Sign Out
       </button>
@@ -54,20 +57,20 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
     <!-- Filter Tabs -->
     <div class="flex gap-1 mb-6 border-b border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
-      <button class="tab-btn active-tab px-4 py-2 text-sm font-medium transition-colors" data-filter="pending">Pending</button>
-      <button class="tab-btn px-4 py-2 text-sm font-medium transition-colors" data-filter="approved">Approved</button>
-      <button class="tab-btn px-4 py-2 text-sm font-medium transition-colors" data-filter="all">All</button>
-      <button class="tab-btn px-4 py-2 text-sm font-medium transition-colors" data-filter="audit">Audit Log</button>
+      <button class="tab-btn active-tab px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="pending">Pending</button>
+      <button class="tab-btn px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="approved">Approved</button>
+      <button class="tab-btn px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="all">All</button>
+      <button class="tab-btn px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="audit">Audit Log</button>
     </div>
 
     <!-- Comment Cards -->
     <div id="comment-cards" class="space-y-3"></div>
     <!-- Audit Log Cards -->
     <div id="audit-cards" class="hidden space-y-3"></div>
-    <p id="no-comments" class="hidden text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-8 text-center">
+    <p id="no-comments" class="hidden soft py-8 text-center">
       No comments to show.
     </p>
-    <p id="loading-comments" class="hidden text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-8 text-center">
+    <p id="loading-comments" class="hidden soft py-8 text-center">
       Loading comments...
     </p>
   </div>
@@ -284,15 +287,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       const safeSlug = escapeHtml(c.post_slug);
       const isPending = c.approved === 0;
       const statusPill = isPending
-        ? '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Pending</span>'
-        : '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Approved</span>';
+        ? '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-400">Pending</span>'
+        : '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900 dark:bg-green-900/30 dark:text-green-400">Approved</span>';
 
       const approveBtn = isPending
-        ? `<button class="action-btn approve-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-green-600 text-white hover:bg-green-700 transition-colors" data-id="${c.id}">Approve</button>`
-        : `<button class="action-btn hide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-white hover:bg-amber-600 transition-colors" data-id="${c.id}">Hide</button>`;
+        ? `<button class="action-btn approve-btn press" data-id="${c.id}">Approve</button>`
+        : `<button class="action-btn hide-btn press" data-id="${c.id}">Hide</button>`;
 
       const parentNote = c.parent_id
-        ? `<span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">reply to #${c.parent_id}</span>`
+        ? `<span class="text-sm soft">reply to #${c.parent_id}</span>`
         : '';
 
       return `
@@ -300,19 +303,19 @@ import BaseLayout from '@layouts/BaseLayout.astro';
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2 flex-wrap">
               ${statusPill}
-              <span class="font-semibold text-sm">${safeName}</span>
-              ${safeEmail ? `<span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">${safeEmail}</span>` : ''}
+              <span class="font-bold">${safeName}</span>
+              ${safeEmail ? `<span class="text-sm soft">${safeEmail}</span>` : ''}
             </div>
-            <span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] whitespace-nowrap">${timeAgo(c.created_at)}</span>
+            <span class="text-sm soft whitespace-nowrap">${timeAgo(c.created_at)}</span>
           </div>
           <div class="flex items-center gap-2 mb-2">
-            <a href="/blog/${safeSlug}" class="text-xs text-[var(--color-accent)] hover:underline">/blog/${safeSlug}</a>
+            <a href="/blog/${safeSlug}" class="text-sm font-medium underline underline-offset-4 hover:decoration-2">/blog/${safeSlug}</a>
             ${parentNote}
           </div>
-          <p class="text-sm leading-relaxed mb-3 break-words">${safeText}</p>
-          <div class="flex items-center gap-2">
+          <p class="leading-relaxed mb-4 break-words">${safeText}</p>
+          <div class="flex items-center gap-3">
             ${approveBtn}
-            <button class="action-btn delete-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-600 text-white hover:bg-red-700 transition-colors" data-id="${c.id}">Delete</button>
+            <button class="action-btn delete-btn press bg-[#b3141b]! text-white! hover:brightness-75" data-id="${c.id}">Delete</button>
           </div>
         </div>
       `;
@@ -321,7 +324,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     // Audit log
     async function fetchAndRenderAudit() {
       if (!auditLoaded) {
-        auditCards.innerHTML = '<p class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-8 text-center">Loading audit log...</p>';
+        auditCards.innerHTML = '<p class="soft py-8 text-center">Loading audit log...</p>';
         try {
           const res = await fetch('/api/admin/comments?audit=1', {
             headers: { Authorization: `Bearer ${token}` },
@@ -331,7 +334,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
           auditEntries = data.audit || [];
           auditLoaded = true;
         } catch {
-          auditCards.innerHTML = '<p class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-8 text-center">Failed to load audit log.</p>';
+          auditCards.innerHTML = '<p class="soft py-8 text-center">Failed to load audit log.</p>';
           return;
         }
       }
@@ -341,7 +344,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     function renderAudit() {
       noComments.classList.add('hidden');
       if (!auditEntries.length) {
-        auditCards.innerHTML = '<p class="text-sm text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] py-8 text-center">No audit entries yet.</p>';
+        auditCards.innerHTML = '<p class="soft py-8 text-center">No audit entries yet.</p>';
         return;
       }
       auditCards.innerHTML = auditEntries.map((entry) => renderAuditCard(entry)).join('');
@@ -356,9 +359,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       const safeSlug = escapeHtml(snapshot.post_slug || '');
 
       const actionPills: Record<string, string> = {
-        approve: '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Approved</span>',
-        hide: '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Hidden</span>',
-        delete: '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Deleted</span>',
+        approve: '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900 dark:bg-green-900/30 dark:text-green-400">Approved</span>',
+        hide: '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-400">Hidden</span>',
+        delete: '<span class="px-2.5 py-0.5 text-sm font-bold bg-red-100 text-red-900 dark:bg-red-900/30 dark:text-red-400">Deleted</span>',
       };
       const pill = actionPills[entry.action] || escapeHtml(entry.action);
       const ipShort = entry.ip_hash ? escapeHtml(entry.ip_hash.slice(0, 12)) + '...' : '';
@@ -368,18 +371,18 @@ import BaseLayout from '@layouts/BaseLayout.astro';
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2 flex-wrap">
               ${pill}
-              <span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)]">comment #${entry.comment_id}</span>
-              ${ipShort ? `<span class="text-xs font-mono text-[var(--color-text-secondary-light)]/60 dark:text-[var(--color-text-secondary-dark)]/60">${ipShort}</span>` : ''}
+              <span class="text-sm soft">comment #${entry.comment_id}</span>
+              ${ipShort ? `<span class="text-xs font-mono soft">${ipShort}</span>` : ''}
             </div>
-            <span class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] whitespace-nowrap">${timeAgo(entry.created_at)}</span>
+            <span class="text-sm soft whitespace-nowrap">${timeAgo(entry.created_at)}</span>
           </div>
-          ${safeSlug ? `<a href="/blog/${safeSlug}" class="text-xs text-[var(--color-accent)] hover:underline mb-2 inline-block">/blog/${safeSlug}</a>` : ''}
+          ${safeSlug ? `<a href="/blog/${safeSlug}" class="text-sm font-medium underline underline-offset-4 hover:decoration-2 mb-2 inline-block">/blog/${safeSlug}</a>` : ''}
           <div class="bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] rounded-lg p-3 mt-1">
             <p class="text-xs font-semibold mb-1">${safeName}</p>
             <p class="text-sm leading-relaxed break-words">${safeText}</p>
           </div>
           <details class="mt-2">
-            <summary class="text-xs text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] cursor-pointer hover:text-[var(--color-accent)] transition-colors">Snapshot</summary>
+            <summary class="text-sm soft cursor-pointer hover:text-[var(--color-accent)] transition-colors">Snapshot</summary>
             <pre class="mt-1 text-xs font-mono bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] rounded-lg p-3 overflow-x-auto whitespace-pre-wrap break-all">${escapeHtml(JSON.stringify(snapshot, null, 2))}</pre>
           </details>
         </div>

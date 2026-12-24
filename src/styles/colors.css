@@ -1,0 +1,13 @@
+/* The site's colors. The homepage (src/home/base.css) and every other page (global.css) both read these.
+   What may sit on what:
+   - wall (the orange): only huge cream letters, the logo and buttons. Never a sentence, in any color: black passes
+     the usual contrast formula there (5.8 to 1) and still can't be read with ease. It is a whole field or nothing: never
+     an edge, an underline or a small bar on a plain page
+   - sky, cream and white: ink. Never cream on sky
+   - ink: cream */
+:root {
+  --ink: #190704;
+  --cream: #fff3e4;
+  --wall: #ff4b1f;
+  --sky: #a8c6ff;
+}

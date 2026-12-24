@@ -2,7 +2,7 @@
 
 > Personal website and blog of Aristotle (Aris) Malichetty. Marketing analyst, product builder, and developer who builds with AI. Writes about building SaaS products, marketing analytics, AI-powered development, and lessons from shipping fast.
 
-Aris has a Master's in Business Analytics from the University of New Haven. He builds APIs, automation tools, Chrome extensions, and full-stack apps. He works with 40+ clients across healthcare, e-commerce, SaaS, and creator economy on analytics, dashboards, lead generation, and go-to-market strategy.
+Aris has a Master's in Business Analytics from the University of New Haven. He started in marketing and analytics and now builds products, dashboards, APIs and AI agents.
 
 He uses Claude Code and Cursor daily to ship software.
 
@@ -11,10 +11,9 @@ He uses Claude Code and Cursor daily to ship software.
 - [I Built My Own Substack in 2 Days](https://aristotle.me/blog/built-my-own-substack): Every decision, mistake, and deleted feature from building aristotle.me with Claude Code.
 
 ## Pages
-- [About](https://aristotle.me/about): Bio, skills, clients, current projects, and tech stack.
-- [Blog](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
-- [Projects](https://aristotle.me/projects): Open-source tools, APIs, and apps Aris has built.
-- [Contact](https://aristotle.me/contact): How to reach Aris.
+- [About](https://aristotle.me/about): Who Aris is, how to reach him, and what clients say.
+- [Writing](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
+- [Work Wrapped](https://aristotle.me/work-wrapped): One prompt that turns your year at work into a set of cards and a LinkedIn post.
 
 ## Optional
 - [RSS Feed](https://aristotle.me/rss.xml): Full blog feed in RSS format.

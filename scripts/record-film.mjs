@@ -1,0 +1,127 @@
+// Records the homepage's film from its own 3D scene, in the five shots of src/home/film.js, into src/home/films.
+// Run it again after any change to the scene, the faces, the camera or the clock:
+//   PLAYWRIGHT=/path/to/node_modules/playwright/index.mjs node scripts/record-film.mjs [shot...]
+// Needs ffmpeg, a graphics card, and Playwright with its Chromium (not one of this project's packages).
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { copyFile, mkdir, mkdtemp, readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const PORT = 4399,
+  want = process.argv.slice(2),
+  /* not straight into the project: the dev server reloads the page for every new file */
+  dir = await mkdtemp(join(tmpdir(), 'film-')),
+  { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright'),
+  url = `http://127.0.0.1:${PORT}/?film`;
+if (
+  await fetch(url).then(
+    () => true,
+    () => false,
+  )
+)
+  throw new Error(`something already runs on port ${PORT}`);
+const server = spawn('node_modules/.bin/astro', ['dev', '--port', PORT, '--host', '127.0.0.1'], {
+  stdio: 'ignore',
+});
+/* the end gets more detail: its last picture stays until the live 3D is there */
+const sharp = '648,734,b=1.8';
+let browser;
+try {
+  for (let i = 0; ; i++) {
+    if (
+      await fetch(url).then(
+        (r) => r.ok,
+        () => false,
+      )
+    )
+      break;
+    if (i > 60) throw new Error('the dev server did not start');
+    await new Promise((go) => setTimeout(go, 500));
+  }
+  browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+  const open = async () => {
+    const page = await browser.newPage();
+    page.on('pageerror', (e) => console.error(e.message));
+    await page.goto(url);
+    await page.waitForFunction(() => window.film?.shots, null, { timeout: 90000 });
+    return page;
+  };
+  const first = await open(),
+    shots = await first.evaluate(() => window.film.shots);
+  await first.close();
+  await Promise.all(
+    shots
+      .filter((n) => !want.length || want.includes(n))
+      .map(async (name) => {
+        const page = await open(),
+          size = await page.evaluate((n) => window.film.begin(n), name),
+          out = (file, ...how) => [
+            ...[
+              '-map',
+              '0:v',
+              '-vf',
+              'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=iec61966-2-1',
+            ],
+            /* colors named exactly, or Safari shows them paler than the page around them */
+            ...['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1'],
+            ...how,
+            ...['-movflags', '+faststart', '-an', join(dir, `${file}.mp4`)],
+          ],
+          ff = spawn(
+            'ffmpeg',
+            [
+              ...['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'png', '-i', '-'],
+              ...out(
+                name,
+                '-c:v',
+                'libx264',
+                '-x264-params',
+                `zones=${sharp}`,
+                '-crf',
+                '23',
+                '-preset',
+                'slow',
+                '-profile:v',
+                'high',
+              ),
+              ...out(
+                `${name}-hevc`,
+                '-c:v',
+                'libx265',
+                '-crf',
+                '27',
+                '-preset',
+                'slow',
+                '-tag:v',
+                'hvc1',
+                '-x265-params',
+                `log-level=error:zones=${sharp}`,
+              ),
+            ],
+            { stdio: ['pipe', 'inherit', 'inherit'] },
+          );
+        const saved = new Promise((go, fail) => {
+          ff.on('error', fail);
+          ff.on('close', (code, signal) =>
+            code === 0 ? go() : fail(new Error(`${name}: ffmpeg stopped with ${code ?? signal}`)),
+          );
+        });
+        saved.catch(() => {}); /* waited for below */
+        ff.stdin.on('error', () => {});
+        for (;;) {
+          const png = await page.evaluate(() => window.film.next());
+          if (!png) break;
+          if (!ff.stdin.write(Buffer.from(png.split(',')[1], 'base64')))
+            await Promise.race([once(ff.stdin, 'drain'), saved]);
+        }
+        ff.stdin.end();
+        await saved;
+        console.log(name, size.join('x'));
+      }),
+  );
+  await mkdir('src/home/films', { recursive: true });
+  for (const f of await readdir(dir)) await copyFile(join(dir, f), join('src/home/films', f));
+} finally {
+  await browser?.close();
+  server.kill();
+}

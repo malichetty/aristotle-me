@@ -1,26 +1,21 @@
 ---
+// Cloudflare opens the homepage for an unknown address unless the build holds a 404.html
+export const prerender = true;
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { ArrowLeft } from '@lucide/astro';
 ---
 
 <BaseLayout
   title="Page Not Found"
   description="The page you're looking for doesn't exist."
+  band="red"
 >
-  <section class="py-28 sm:py-36">
-    <div class="max-w-xl mx-auto px-4 sm:px-6 text-center stagger">
-      <p class="text-7xl font-bold font-display text-[var(--color-accent)] mb-4">404</p>
-      <h1 class="font-display text-2xl font-bold mb-3">Page not found</h1>
-      <p class="text-[var(--color-text-secondary-light)] dark:text-[var(--color-text-secondary-dark)] mb-8">
-        The page you're looking for doesn't exist or has been moved.
-      </p>
-      <a
-        href="/"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-accent-solid)] text-white font-medium text-sm hover:bg-[var(--color-accent-solid-hover)] transition-colors"
-      >
-        <ArrowLeft class="w-4 h-4" />
-        Back to Home
-      </a>
+  <section class="band red">
+    <div class="wrap pt-[clamp(8px,3vw,40px)] pb-14 sm:pb-20">
+      <h1 class="big text-[clamp(56px,10.3vw,150px)]!">Page not found</h1>
     </div>
+  </section>
+  <section class="wrap py-12 sm:py-16">
+    <p class="mb-9 text-lg sm:text-xl max-w-xl">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="/" class="press large">Back to Home</a>
   </section>
 </BaseLayout>

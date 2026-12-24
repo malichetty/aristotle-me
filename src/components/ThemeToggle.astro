@@ -1,24 +1,38 @@
 ---
 import { Sun, Moon } from '@lucide/astro';
+
+interface Props {
+  /** says what it does instead of showing a sign */
+  words?: boolean;
+}
+const { words } = Astro.props;
 ---
 
 <button
   data-theme-toggle
   type="button"
-  aria-label="Toggle dark mode"
-  class="relative flex items-center justify-center w-11 h-11 md:w-9 md:h-9 rounded-lg border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] bg-[var(--color-card-elevated-light)] dark:bg-[var(--color-card-elevated-dark)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+  aria-label={words ? undefined : 'Toggle dark mode'}
+  class:list={['press', { icon: !words }]}
 >
-  <Sun class="w-[18px] h-[18px] text-[var(--color-text-secondary-light)] dark:hidden" />
-  <Moon class="w-[18px] h-[18px] text-[var(--color-text-secondary-dark)] hidden dark:block" />
+  {
+    words ? (
+      <>
+        <span class="dark:hidden">Dark mode</span>
+        <span class="hidden dark:inline">Light mode</span>
+      </>
+    ) : (
+      <>
+        <Sun class="dark:hidden" />
+        <Moon class="hidden dark:block" />
+      </>
+    )
+  }
 </button>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
-      toggle.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      });
-    });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-theme-toggle]')) return;
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
 </script>

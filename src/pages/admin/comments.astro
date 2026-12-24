@@ -11,7 +11,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   <!-- Login Screen -->
   <div id="login-screen" class="min-h-[60vh] flex items-center justify-center px-4">
     <div class="w-full max-w-sm">
-      <div class="bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] p-6">
+      <div class="bg-[var(--color-card-light)] rounded-xl border border-[var(--color-border-light)] p-6">
         <h1 class="font-display text-xl font-bold mb-4">Comment Moderation</h1>
         <form id="login-form">
           <label for="admin-password" class="sr-only">Admin password</label>
@@ -56,7 +56,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     </div>
 
     <!-- Filter Tabs -->
-    <div class="flex gap-1 mb-6 border-b border-[var(--color-border-light)] dark:border-[var(--color-border-dark)]">
+    <div class="flex gap-1 mb-6 border-b border-[var(--color-border-light)]">
       <button class="tab-btn active-tab px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="pending">Pending</button>
       <button class="tab-btn px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="approved">Approved</button>
       <button class="tab-btn px-4 py-2 font-bold transition-colors cursor-pointer" data-filter="all">All</button>
@@ -82,18 +82,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
   }
-  :global(.dark) .tab-btn {
-    color: var(--color-text-secondary-dark);
-  }
   .tab-btn.active-tab {
     color: var(--color-accent);
     border-bottom-color: var(--color-accent);
   }
   .tab-btn:hover:not(.active-tab) {
     color: var(--color-text-primary-light);
-  }
-  :global(.dark) .tab-btn:hover:not(.active-tab) {
-    color: var(--color-text-primary-dark);
   }
 </style>
 
@@ -287,8 +281,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       const safeSlug = escapeHtml(c.post_slug);
       const isPending = c.approved === 0;
       const statusPill = isPending
-        ? '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-400">Pending</span>'
-        : '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900 dark:bg-green-900/30 dark:text-green-400">Approved</span>';
+        ? '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900">Pending</span>'
+        : '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900">Approved</span>';
 
       const approveBtn = isPending
         ? `<button class="action-btn approve-btn press" data-id="${c.id}">Approve</button>`
@@ -299,7 +293,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         : '';
 
       return `
-        <div class="comment-card bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] p-4" data-comment-id="${c.id}">
+        <div class="comment-card bg-[var(--color-card-light)] rounded-xl border border-[var(--color-border-light)] p-4" data-comment-id="${c.id}">
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2 flex-wrap">
               ${statusPill}
@@ -359,15 +353,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       const safeSlug = escapeHtml(snapshot.post_slug || '');
 
       const actionPills: Record<string, string> = {
-        approve: '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900 dark:bg-green-900/30 dark:text-green-400">Approved</span>',
-        hide: '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-400">Hidden</span>',
-        delete: '<span class="px-2.5 py-0.5 text-sm font-bold bg-red-100 text-red-900 dark:bg-red-900/30 dark:text-red-400">Deleted</span>',
+        approve: '<span class="px-2.5 py-0.5 text-sm font-bold bg-green-100 text-green-900">Approved</span>',
+        hide: '<span class="px-2.5 py-0.5 text-sm font-bold bg-amber-100 text-amber-900">Hidden</span>',
+        delete: '<span class="px-2.5 py-0.5 text-sm font-bold bg-red-100 text-red-900">Deleted</span>',
       };
       const pill = actionPills[entry.action] || escapeHtml(entry.action);
       const ipShort = entry.ip_hash ? escapeHtml(entry.ip_hash.slice(0, 12)) + '...' : '';
 
       return `
-        <div class="bg-[var(--color-card-light)] dark:bg-[var(--color-card-dark)] rounded-xl border border-[var(--color-border-light)] dark:border-[var(--color-border-dark)] p-4">
+        <div class="bg-[var(--color-card-light)] rounded-xl border border-[var(--color-border-light)] p-4">
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2 flex-wrap">
               ${pill}
@@ -377,13 +371,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
             <span class="text-sm soft whitespace-nowrap">${timeAgo(entry.created_at)}</span>
           </div>
           ${safeSlug ? `<a href="/blog/${safeSlug}" class="text-sm font-medium underline underline-offset-4 hover:decoration-2 mb-2 inline-block">/blog/${safeSlug}</a>` : ''}
-          <div class="bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] rounded-lg p-3 mt-1">
+          <div class="bg-[var(--color-surface-light)] rounded-lg p-3 mt-1">
             <p class="text-xs font-semibold mb-1">${safeName}</p>
             <p class="text-sm leading-relaxed break-words">${safeText}</p>
           </div>
           <details class="mt-2">
             <summary class="text-sm soft cursor-pointer hover:text-[var(--color-accent)] transition-colors">Snapshot</summary>
-            <pre class="mt-1 text-xs font-mono bg-[var(--color-surface-light)] dark:bg-[var(--color-surface-dark)] rounded-lg p-3 overflow-x-auto whitespace-pre-wrap break-all">${escapeHtml(JSON.stringify(snapshot, null, 2))}</pre>
+            <pre class="mt-1 text-xs font-mono bg-[var(--color-surface-light)] rounded-lg p-3 overflow-x-auto whitespace-pre-wrap break-all">${escapeHtml(JSON.stringify(snapshot, null, 2))}</pre>
           </details>
         </div>
       `;

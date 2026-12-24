@@ -327,6 +327,10 @@ const begin = async () => {
     allow();
     cutting = true;
     film.dataset.shot = window.film.name = which();
+    /* the statue is there before the curtain opens */
+    const statue = new Image();
+    statue.src = window.film.url.first;
+    await Promise.race([statue.decode().catch(() => {}), after(1.5)]);
     on('cut');
     await after(0.26);
     if (lost) return;

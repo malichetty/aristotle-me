@@ -3,6 +3,7 @@ export const prerender = true;
 
 import '@fontsource-variable/caveat';
 import Built from '@components/Built.astro';
+import Sky from '@components/Sky.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -27,6 +28,7 @@ const posts = allPosts
   band="red"
 >
   <section class="band red top">
+    <Sky day />
     <div class="wrap">
       <h1 class="big"><Built how="typed" text="Writing" /></h1>
     </div>

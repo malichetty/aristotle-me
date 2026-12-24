@@ -79,7 +79,7 @@ try {
                 '-x264-params',
                 `zones=${sharp}`,
                 '-crf',
-                '23',
+                '24.5',
                 '-preset',
                 'slow',
                 '-profile:v',
@@ -90,7 +90,7 @@ try {
                 '-c:v',
                 'libx265',
                 '-crf',
-                '27',
+                '28.5',
                 '-preset',
                 'slow',
                 '-tag:v',
@@ -109,21 +109,25 @@ try {
         });
         saved.catch(() => {}); /* waited for below */
         ff.stdin.on('error', () => {});
-        let png, last;
+        let png, first, last;
         while ((png = await page.evaluate(() => window.film.next()))) {
           last = Buffer.from(png.split(',')[1], 'base64');
+          first ??= last;
           if (!ff.stdin.write(last))
             await Promise.race([once(ff.stdin, 'drain'), saved]);
         }
         ff.stdin.end();
         await saved;
-        /* the last picture by itself too: who comes back from another page sees it at once */
-        await image(last).webp({ quality: 84 }).toFile(`src/home/stills/last-${name}.webp`);
+        /* the first and last pictures by themselves: one stands there until the film plays, the other for who comes back from
+           another page */
+        for (const [k, picture] of Object.entries({ first, last }))
+          await image(picture).webp({ quality: 84 }).toFile(join(dir, `${k}-${name}.webp`));
         console.log(name, size.join('x'));
       }),
   );
   await mkdir('src/home/films', { recursive: true });
-  for (const f of await readdir(dir)) await copyFile(join(dir, f), join('src/home/films', f));
+  for (const f of await readdir(dir))
+    await copyFile(join(dir, f), join('src/home', f.endsWith('.webp') ? 'stills' : 'films', f));
 } finally {
   await browser?.close();
   server.kill();

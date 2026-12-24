@@ -3,6 +3,7 @@ export const prerender = true;
 
 import '@fontsource-variable/caveat';
 import Built from '@components/Built.astro';
+import Sky from '@components/Sky.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 
 const email = 'mailaristotle@gmail.com';
@@ -67,6 +68,7 @@ const profilePageLd = {
   image="/og/about.png"
 >
   <section class="band top">
+    <Sky />
     <div class="wrap">
       <h1 class="big"><Built how="drawn" text="I see how things should work, then I build them." /></h1>
       <div class="says">
@@ -151,8 +153,9 @@ const profilePageLd = {
   .top h1 {
     font-size: clamp(44px, 8.6vw, 132px);
   }
+  /* no wider, or a line ends on the moon (Sky.astro). Safari breaks these lines later than Chrome */
   .says {
-    max-width: 34em;
+    max-width: 29.5em;
     margin-top: clamp(24px, 2.6vw, 42px);
     font-size: clamp(21px, 2.2vw, 34px);
     line-height: 1.36;

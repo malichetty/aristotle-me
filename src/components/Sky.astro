@@ -1,0 +1,147 @@
+---
+// The homepage's hills, quieter, at the foot of a page's first band: at night on About, at sunset on Writing. Only a picture.
+interface Props {
+  day?: boolean;
+}
+const { day = false } = Astro.props;
+
+const W = 1440,
+  H = 330;
+/* the same soft bumps every time */
+const at = (i: number, s: number) => {
+  const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const noise = (x: number, s: number) => {
+  const i = Math.floor(x),
+    f = x - i,
+    k = f * f * (3 - 2 * f);
+  return at(i, s) * (1 - k) + at(i + 1, s) * k;
+};
+const hill = (s: number, low: number, tall: number) => (x: number) =>
+  H - low - tall * (0.72 * noise(x / 420, s) + 0.23 * noise(x / 150, s + 7) + 0.05 * noise(x / 60, s + 3));
+const far = hill(4, 70, 210),
+  mid = hill(11, 18, 175),
+  near = hill(23, -30, 120);
+const path = (f: (x: number) => number) =>
+  `M0 ${H}` + Array.from({ length: W / 20 + 1 }, (_, i) => `L${i * 20} ${f(i * 20).toFixed(1)}`).join('') + `L${W} ${H}Z`;
+const tree = (x: number, h: number) => {
+  const y = mid(x) + 6,
+    w = h * 0.12;
+  return `M${x} ${y - h}C${x + w * 0.7} ${y - h * 0.72} ${x + w} ${y - h * 0.4} ${x + w * 0.8} ${y}H${x - w * 0.8}C${x - w} ${y - h * 0.4} ${x - w * 0.7} ${y - h * 0.72} ${x} ${y - h}Z`;
+};
+const trees = [tree(1330, 96), tree(1356, 72), tree(1310, 58)].join('');
+const tx = 1226,
+  ty = mid(tx) + 2;
+const temple =
+  `M${tx - 52} ${ty - 7}h104v40h-104zM${tx - 49} ${ty - 62}h98v9h-98zM${tx - 55} ${ty - 62}L${tx} ${ty - 82}L${tx + 55} ${ty - 62}z` +
+  Array.from({ length: 6 }, (_, i) => `M${(tx - 45.5 + i * 16.4).toFixed(1)} ${ty - 54}h9v48h-9z`).join('');
+/* never between the words, where a star looks like a stray dot: above them, and on a wide screen beside them (.side) */
+const stars = Array.from({ length: 64 }, (_, i) => ({
+  side: i > 26,
+  x: (i > 26 ? 74 + at(i, 41) * 26 : at(i, 41) * 100).toFixed(2),
+  y: (i > 26 ? 13 + at(i, 43) * 55 : at(i, 43) * 13).toFixed(2),
+  r: (0.7 + 1.5 * at(i, 47) ** 3).toFixed(2),
+  o: (0.35 + 0.6 * at(i, 53)).toFixed(2),
+}));
+---
+
+<div class:list={['sky', { day }]} aria-hidden="true">
+  {
+    !day && (
+      <svg class="stars">
+        {stars.map(({ side, x, y, r, o }) => (
+          <circle class:list={{ side }} cx={`${x}%`} cy={`${y}%`} r={r} opacity={o} />
+        ))}
+      </svg>
+    )
+  }
+  <i class="disc"></i>
+  <svg class="hills" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax slice">
+    <path class="far" d={path(far)}></path>
+    {
+      !day && (
+        <>
+          <path class="dark" d={trees} />
+          <rect class="light" x={tx - 44} y={ty - 54} width="88" height="48" />
+          <path class="dark" d={temple} />
+        </>
+      )
+    }
+    <path class="mid" d={path(mid)}></path>
+    <path class="near" d={path(near)}></path>
+  </svg>
+</div>
+
+<style>
+  .sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --far: #1c2f69;
+    --mid: #162350;
+    --dark: #0e1840;
+    --near: #0f1a42;
+    --light: #ff6a2e;
+    --disc: var(--cream);
+    --ring: #1b2c62;
+    --ring-2: #18274f;
+  }
+  .day {
+    --far: #e23a10;
+    --mid: #b9260b;
+    --near: #7d1408;
+    --disc: #ff9a45;
+    --ring: #ff6a30;
+    --ring-2: #ff5a26;
+  }
+  svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+  .stars {
+    top: 0;
+    height: 100%;
+    fill: var(--cream);
+  }
+  .hills {
+    bottom: 0;
+    height: clamp(170px, 23vw, 380px);
+  }
+  .far {
+    fill: var(--far);
+  }
+  .mid {
+    fill: var(--mid);
+  }
+  .near {
+    fill: var(--near);
+  }
+  .dark {
+    fill: var(--dark);
+  }
+  .light {
+    fill: var(--light);
+  }
+  /* the moon, or the sun, in its flat rings. Not on a phone: there the words are where it would stand */
+  .disc {
+    position: absolute;
+    right: 9vw;
+    bottom: clamp(110px, 13vw, 210px);
+    width: clamp(150px, 17vw, 290px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--disc);
+    box-shadow:
+      0 0 0 5vw var(--ring),
+      0 0 0 11vw var(--ring-2);
+  }
+  @media (max-width: 1000px) {
+    .disc,
+    .side {
+      display: none;
+    }
+  }
+</style>

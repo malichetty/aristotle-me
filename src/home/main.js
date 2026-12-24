@@ -9,6 +9,7 @@ import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { SHOTS } from './film.js';
+import { vertexShader, fragmentShader, outlines } from './sky.js';
 import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
 /* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
@@ -20,9 +21,7 @@ const V3 = T.Vector3,
     x = clamp((x - a) / (b - a), 0, 1);
     return x * x * (3 - 2 * x);
   };
-const HIM = '#ff4b1f',
-  ME = '#a8c6ff',
-  YAW = -0.8,
+const YAW = -0.8,
   LX = 11.5;
 /* building the scene is heavy work. A gap between the parts lets a tap on a link through */
 const gap = () => new Promise((go) => setTimeout(go));
@@ -112,33 +111,33 @@ export async function live({ snd, shapes, look: eye, picture }) {
   s.add(fill, rim, rim2);
   U.key.value.copy(KP).normalize();
   U.keyC.value.copy(key.color).multiplyScalar(key.intensity);
-  /* the wall: his orange on the left, mine on the right, a soft slanted edge between that moves with the camera */
-  const wall = new T.Mesh(
+  /* behind him (sky.js): sunset for the statue, night for me */
+  const sky = new T.Mesh(
     new T.PlaneGeometry(2, 2),
     new T.ShaderMaterial({
       depthTest: false,
       depthWrite: false,
-      uniforms: {
-        a: { value: new V3() },
-        b: { value: new V3() },
-        e: { value: 9 },
-        c: { value: new T.Vector2(0.68, 0.5) },
-        as: { value: 1.6 },
-        ring: { value: 0 },
-        box: { value: new T.Vector4(0, 0, 1, 1) } /* the part of the screen that is drawn */,
-      },
-      vertexShader:
-        'varying vec2 u;uniform vec4 box;void main(){u=uv*box.zw+box.xy;gl_Position=vec4(position.xy,1.,1.);}',
-      fragmentShader:
-        'varying vec2 u;uniform vec3 a,b;uniform vec2 c;uniform float e,as,ring;void main(){float t=smoothstep(e-.42,e+.42,u.x+(u.y-.5)*.30);vec3 k=mix(a,b,t);vec2 d=(u-c)*vec2(as,1.);k+=(1.-k)*.26*exp(-dot(d,d)*4.2)*mix(.35,1.,t);{float R=length(d)-ring*1.15;k+=(1.-k)*.55*(1.-ring)*(1.-ring)*step(.001,ring)*(exp(-R*R*90.)+.5*exp(-dot(d,d)*7.));}k*=1.-.10*smoothstep(.45,0.,u.y)*mix(1.,.8,t);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(k+(n-.5)/255.,1.);}',
+      uniforms: Object.fromEntries(
+        Object.entries({
+          e: 9,
+          as: 1.6,
+          far: 9,
+          tall: 0,
+          tm: 0,
+          ring: 0,
+          hc: new T.Vector2(),
+          look: new T.Vector2(),
+          box: new T.Vector4(0, 0, 1, 1),
+          hills: outlines(),
+        }).map(([k, value]) => [k, { value }]),
+      ),
+      vertexShader,
+      fragmentShader,
     }),
   );
-  wall.frustumCulled = false;
-  wall.renderOrder = -10;
-  const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  wall.material.uniforms.a.value.set(...hx(HIM));
-  wall.material.uniforms.b.value.set(...hx(ME));
-  s.add(wall);
+  sky.frustumCulled = false;
+  sky.renderOrder = -10;
+  s.add(sky);
   const right = new V3(Math.cos(YAW), 0, -Math.sin(YAW)),
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
     PA = right.clone().multiplyScalar(LX);
@@ -508,7 +507,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
         (cast.l + cast.r) * u,
         (cast.a + cast.b) * u,
       ];
-      wall.material.uniforms.box.value.set(box[0] / W, 1 - (box[1] + box[3]) / Hh, box[2] / W, box[3] / Hh);
+      sky.material.uniforms.box.value.set(box[0] / W, 1 - (box[1] + box[3]) / Hh, box[2] / W, box[3] / Hh);
       r.setPixelRatio(1);
       /* even numbers: video wants them */
       r.setSize(
@@ -749,11 +748,16 @@ export async function live({ snd, shapes, look: eye, picture }) {
     if (FILM && box) cam.setViewOffset(W, Hh, -X + box[0], -Hh * from.down + box[1], box[2], box[3]);
     else cam.setViewOffset(W, Hh, -X, -Hh * from.down, W, Hh);
     cam.updateMatrixWorld();
-    /* the film reaches past the widest screens, and there too it is all orange first and all blue in the end */
+    /* the film reaches past the widest screens, and there too it is all day first and all night in the end */
     const past = FILM ? 0.6 * ((1 - e) ** 6 - e ** 6) : 0;
-    wall.material.uniforms.e.value = mix(1.62, -0.62, e) + past;
-    wall.material.uniforms.c.value.set(cx, 0.56);
-    wall.material.uniforms.as.value = asp;
+    const sk = sky.material.uniforms;
+    sk.e.value = mix(1.62, -0.62, e) + past;
+    sk.as.value = asp;
+    sk.far.value = from.far;
+    sk.tall.value = tall ? 1 : 0;
+    sk.tm.value = clock;
+    sk.hc.value.set(from.x, 0.5 - from.down);
+    sk.look.value.set(hx_, hy_);
     key.target.position.copy(e < 0.5 ? v2.set(0, 0, 0) : PA);
     key.position.copy(key.target.position).addScaledVector(KP, 1.45);
     key.target.updateMatrixWorld();
@@ -844,7 +848,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
         });
         chips.instanceMatrix.needsUpdate = true;
       }
-      const u = wall.material.uniforms;
+      const u = sky.material.uniforms;
       u.ring.value = clamp((t - FB - 0.02) / 0.62, 0, 1);
       const g1 = (t - ON - 0.42) / 0.46,
         g2 = (t - WK - 0.1) / 0.5,

@@ -123,7 +123,7 @@ const { slug, turnstileSiteKey } = Astro.props;
       if (typeof (window as any).turnstile === 'undefined') return undefined;
       return (window as any).turnstile.render(selector, {
         sitekey: siteKey,
-        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+        theme: 'light',
       });
     }
 
@@ -287,7 +287,7 @@ const { slug, turnstileSiteKey } = Astro.props;
       if (turnstileSlot && typeof (window as any).turnstile !== 'undefined') {
         replyTurnstileId = (window as any).turnstile.render(turnstileSlot, {
           sitekey: siteKey,
-          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          theme: 'light',
           size: 'compact',
         });
       }

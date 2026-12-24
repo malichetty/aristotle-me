@@ -334,6 +334,7 @@ const begin = async () => {
     snd.rewind();
     real?.straight();
     off('was', 'real', 'rest', 'back', 'me', 'cut');
+    if (document.querySelector('nav').contains(document.activeElement)) on('back');
   }
   /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
   left = 8;

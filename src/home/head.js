@@ -392,7 +392,7 @@ export const TURN = { value: new V3() }; /* yaw, pitch, roll of the head */
 export const PIV = [0, -0.86, -0.3];
 export const BEND = `uniform vec3 turn3;vec3 bend(vec3 p,vec3 c,float w){p-=c;vec3 a=turn3*w;float s=sin(a.z),k=cos(a.z);p.xy=vec2(k*p.x-s*p.y,s*p.x+k*p.y);s=sin(a.y);k=cos(a.y);p.yz=vec2(k*p.y-s*p.z,s*p.y+k*p.z);s=sin(a.x);k=cos(a.x);p.xz=vec2(k*p.x+s*p.z,-s*p.x+k*p.z);return p+c;}
 const vec3 PV=vec3(${PIV.map((x) => x.toFixed(3))});float nw(vec3 p){return smoothstep(-1.45,-.62,p.y+.18*p.z);}\n`;
-export function makeHead(env, raw, rawHair) {
+export async function makeHead(env, raw, rawHair, gap) {
   const P = (k) => {
       const [o, l] = M.parts[k];
       return raw.slice(o, o + l);
@@ -423,7 +423,7 @@ export function makeHead(env, raw, rawHair) {
     W = { value: new Float32Array(NS) },
     sd = i16('shapes'),
     DK = (0.03 / 32767) * M.S;
-  const part = (idx, smooth, extra) => {
+  const part = async (idx, smooth, extra) => {
     /* only the points this part uses, smoothed once if asked, with all muscles */
     const map = new Map(),
       id = new Uint32Array(idx.length),
@@ -463,6 +463,7 @@ export function makeHead(env, raw, rawHair) {
     const mp = [],
       mn = [];
     for (let k = 0; k < NS; k++) {
+      await gap();
       const d = new Float32Array(m * 3);
       for (let i = 0; i < m; i++)
         for (let c = 0; c < 3; c++) d[i * 3 + c] = sd[(k * n + src[i]) * 3 + c] * DK;
@@ -499,7 +500,7 @@ export function makeHead(env, raw, rawHair) {
     }
   const L = null,
     skin = put(
-      part(u32('idx'), !0, [
+      await part(u32('idx'), !0, [
         ['color', cf, 3],
         ['mk', mk, 4],
         ['pa', pw.a, 3],
@@ -551,9 +552,9 @@ export function makeHead(env, raw, rawHair) {
     };
     return m;
   };
-  const teeth = put(part(u32('teeth'), !0), wet('#f1eadc', 0.2, { ior: 1.55 }), 0, HG),
-    gums = put(part(u32('gums')), wet('#a4605a', 0.34), 0, HG),
-    tongue = put(part(u32('tongue')), wet('#b4605a', 0.38), 0, HG);
+  const teeth = put(await part(u32('teeth'), !0), wet('#f1eadc', 0.2, { ior: 1.55 }), 0, HG),
+    gums = put(await part(u32('gums')), wet('#a4605a', 0.34), 0, HG),
+    tongue = put(await part(u32('tongue')), wet('#b4605a', 0.38), 0, HG);
   teeth.position.set(0, 0.006, -0.022);
   gums.position.set(0, 0.006, -0.022);
   const eyes = [];
@@ -628,7 +629,9 @@ export function makeHead(env, raw, rawHair) {
     HG.add(E);
   }
   const { brow, lash, stub } = makeFaceHair({ env, G: HG, P, i16, M, U, W });
+  await gap();
   const { hair, cap, hshadow } = makeHair({ env, G: HG, P, HP, i16, u32, pos, n, M, U, loop });
+  await gap();
   const wear = tee(env);
   base.add(wear);
   return {

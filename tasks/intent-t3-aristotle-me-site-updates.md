@@ -74,6 +74,8 @@ Done check: the gaps between letters measured on five pages at four sizes, befor
 
 He said, on 2026-12-23: "on desktop okay but on mobile it all looks like a bunch of text, anything we can do make testimonials look good?" and "can we do some kinda animation or something to this text and also writing text and any colors". From moving drawings he picked two blocks of color with one short line each, and "Yes, build it" for the headline that goes from a drawing to solid letters on About and Writing. He turned down the first quote line: AI can turn complex data into clear insights too, "we need to differentiate ourselves". The lines are still the clients' own words.
 
+Then, about the text: "I also wanted to need to show you some personality of me." So it says "You can call me Aris", that he writes poems and songs in nature and watches UFC on weekends, and it asks "You watch UFC? Which fighter are you?" instead of "Try one".
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

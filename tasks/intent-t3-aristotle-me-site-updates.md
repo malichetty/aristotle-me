@@ -59,6 +59,13 @@ This replaces the face and the four buttons in the section above.
 Not doing: the words of About and of the posts.
 Done check: every size from 320 to 1920, light and dark, with nothing cut off or overlapping; "Copy email" works on About and in the footer.
 
+## White space
+
+Asked for on 2026-12-23: "look into the white space thing and see if the UI is a little good in terms of white space, in terms of header and the next text below it, and the section spacing, the padding".
+What a person sees: the headline starts at about the same height on About, Writing and the not-found page; Writing's "g" has room under it on the orange; a post's text lines up with the logo and the footer on a phone; a post's date sits closer to its description; Work Wrapped's navy part has the padding of the parts around it.
+Not doing: the homepage, sizes of letters, words, colors.
+Done check: the gaps between letters measured on five pages at four sizes, before and after.
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

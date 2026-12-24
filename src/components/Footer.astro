@@ -73,10 +73,13 @@ const links = [
       location.href = `mailto:${el.dataset.copyEmail}`;
       return;
     }
+    // as wide as before, so nothing beside it moves
+    el.style.width = `${el.getBoundingClientRect().width}px`;
     el.textContent = 'Copied';
     setTimeout(() => {
       el.textContent = el.dataset.was!;
       delete el.dataset.was;
+      el.style.width = '';
     }, 2000);
   });
 </script>

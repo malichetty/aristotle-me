@@ -71,7 +71,7 @@ const profilePageLd = {
             <a href={`mailto:${email}`} data-copy-email={email} class="press large mail">Copy email</a>
             <p class="note-hand" aria-hidden="true">
               <svg viewBox="0 0 48 44"><path d="M45 8C30 2 14 10 4 27M3 13l1 14 13-4"></path></svg>
-              <span>this one, for example</span>
+              <span>this one, <span>for example</span></span>
             </p>
           </div>
           <ul>
@@ -146,13 +146,15 @@ const profilePageLd = {
     gap: 16px;
     margin-top: 26px;
   }
-  /* as wide when it says "Copied" */
   .mail {
     flex: none;
-    min-width: 7.9em;
   }
-  .note-hand span {
+  .note-hand > span {
     transform: rotate(-3deg);
+  }
+  /* two lines at most */
+  .note-hand span span {
+    white-space: nowrap;
   }
   .says ul {
     display: flex;
@@ -194,10 +196,24 @@ const profilePageLd = {
     border-radius: 50%;
     object-fit: cover;
   }
+  /* beside the button the note needs this much room */
+  @media (max-width: 899px) {
+    .says {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   @media (max-width: 760px) {
-    .says,
     .quotes {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* on the narrowest phones it goes under the button, and the arrow points up */
+  @media (max-width: 389px) {
+    .reach {
+      flex-wrap: wrap;
+    }
+    .note-hand svg {
+      transform: scaleY(-1);
     }
   }
 </style>

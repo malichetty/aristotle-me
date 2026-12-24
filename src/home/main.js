@@ -144,7 +144,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     PA = right.clone().multiplyScalar(LX);
   /* ---------- the two heads and what is in them ---------- */
   const [headRaw, hairRaw, statueRaw, insideRaw] = await files;
-  const H = makeHead(eA, headRaw, hairRaw);
+  const H = await makeHead(eA, headRaw, hairRaw, gap);
   await gap();
   const IN = FILM ? makeInside(eA, insideRaw) : { P: {} };
   await gap();

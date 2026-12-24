@@ -12,7 +12,7 @@ import endMid from '../home/stills/end-mid.webp';
 import endTall from '../home/stills/end-tall.webp';
 import endPhone from '../home/stills/end-phone.webp';
 import share from '../home/stills/share.jpg';
-import { shot } from '../home/film.js';
+import { SHOTS, cover, shot } from '../home/film.js';
 
 /* each shot in two formats: hevc is half the size, h264 plays everywhere */
 const files = import.meta.glob('../home/films/*.mp4', { query: '?url', import: 'default', eager: true });
@@ -20,20 +20,32 @@ const films = Object.fromEntries(
   Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.mp4', ''), url]),
 );
 
+/* the film's last picture, for who comes back from another page */
+const lasts = Object.fromEntries(
+  Object.entries(import.meta.glob('../home/stills/last-*.webp', { query: '?url', import: 'default', eager: true })).map(
+    ([path, url]) => [path.match(/last-(\w+)/)![1], url],
+  ),
+);
+
 /* Runs before the first paint: turns the film on, unless the visitor asked for less motion, says where the statue stands,
    and fetches the film at once, instead of after the page's code has run. */
 const start = `(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement, opening = ${opening}, shot = ${shot}, films = ${JSON.stringify(films)}, place = () => {
+  const root = document.documentElement, opening = ${opening}, shot = ${shot}, cover = ${cover}, films = ${JSON.stringify(films)}, place = () => {
     const at = opening(innerWidth, innerHeight), set = (k, v) => root.style.setProperty(k, v + 'px');
     set('--h', innerHeight);
     set('--x', innerWidth * at.x);
     set('--y', innerHeight * (0.5 + at.down));
     set('--s', innerHeight / at.far);
+    if (!root.classList.contains('was')) return;
+    const n = shot(at, innerWidth, innerHeight), b = cover(at, innerWidth, innerHeight, (${JSON.stringify(SHOTS)})[n]);
+    root.style.setProperty('--last', 'url(' + (${JSON.stringify(lasts)})[n] + ') ' + b.left + 'px ' + b.top + 'px / ' + b.width + 'px ' + b.height + 'px');
   };
   root.classList.add('live');
-  /* seen in this visit already: the links are there at once */
-  try { if (sessionStorage.seen) root.classList.add('back'); } catch {}
+  /* back from another page: the end at once. A refresh plays the film again */
+  let seen;
+  try { seen = sessionStorage.seen && performance.getEntriesByType('navigation')[0]?.type != 'reload'; } catch {}
+  if (seen) root.classList.add('was', 'me', 'rest');
   place();
   addEventListener('resize', place);
   const hevc = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"'),
@@ -43,8 +55,8 @@ const start = `(() => {
       if (!r.ok) throw new Error('film: ' + r.status);
       return r.arrayBuffer();
     };
-  window.film = { name, get, got: get(name) };
-  film.got.catch(() => {}); /* play.js finds out */
+  window.film = { name, get, got: seen ? null : get(name) };
+  film.got?.catch(() => {}); /* play.js finds out */
   /* the page's code itself can't be fetched: the picture. Its script is the one in the body; the one in the head only fetches pages ahead */
   addEventListener('error', (e) => e.target.type == 'module' && document.body?.contains(e.target) && root.classList.remove('live'), true);
   /* or it hangs: nobody waits longer than for the film (play.js says when it has begun) */

@@ -191,6 +191,8 @@ const examples = [
 </BaseLayout>
 
 <style>
+  /* on the cream of the box: outside it the ring would be black on the night blue */
+  #skill-details :focus-visible { outline-offset: -3px; }
   /* The steps rise and the note lands as they scroll in. Browsers without scroll timelines just show them. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {

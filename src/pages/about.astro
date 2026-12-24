@@ -220,9 +220,17 @@ const profilePageLd = {
     --mark: var(--cream);
     animation: mark 0.7s 1.8s cubic-bezier(0.6, 0, 0.2, 1) backwards;
   }
+  /* the words turn dark as it passes, not before: on the night blue nobody could read them */
   @keyframes mark {
     from {
       background-size: 0% 82%;
+      color: inherit;
+    }
+    40% {
+      color: inherit;
+    }
+    60% {
+      color: var(--ink);
     }
   }
   @media (prefers-reduced-motion: reduce) {

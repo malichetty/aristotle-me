@@ -37,6 +37,10 @@ const { words } = Astro.props;
   });
   // the computer or phone changes while the page is open: follow it, unless the visitor chose here
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) document.documentElement.classList.toggle('dark', e.matches);
+    let chosen;
+    try {
+      chosen = localStorage.getItem('theme');
+    } catch {} // storage can be blocked
+    if (!chosen) document.documentElement.classList.toggle('dark', e.matches);
   });
 </script>

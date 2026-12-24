@@ -9,10 +9,10 @@ import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { SHOTS } from './film.js';
-import { vertexShader, fragmentShader } from './sky.js';
-import { flying } from './christmas/season.js';
+import { vertexShader, fragmentShader, outlines } from './sky.js';
 import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
+import { flying } from './christmas/season.js';
 /* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
 const FILM = import.meta.env.DEV && location.search == '?film';
 const V3 = T.Vector3,
@@ -129,6 +129,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
           hc: new T.Vector2(),
           look: new T.Vector2(),
           box: new T.Vector4(0, 0, 1, 1),
+          hills: outlines(),
         }).map(([k, value]) => [k, { value }]),
       ),
       vertexShader,

@@ -23,14 +23,16 @@ html:not(.live) .snow {
   top: calc(-1 * var(--size));
   width: var(--size);
   height: var(--size);
-  border-radius: 50%;
-  background: #fff;
+  background: center / contain no-repeat;
   animation:
     down linear infinite,
     sway ease-in-out infinite alternate;
 }
-.snow .near i {
-  background: radial-gradient(closest-side, #fff 25%, transparent);
+/* too far away to see a shape: soft specks, no two alike once they are turned */
+.snow .far i {
+  height: calc(0.75 * var(--size));
+  border-radius: 60% 40% 70% 30% / 45% 65% 35% 55%;
+  background: radial-gradient(closest-side, #fff 55%, #fff6);
 }
 @keyframes down {
   0%,
@@ -39,14 +41,14 @@ html:not(.live) .snow {
   }
   100% {
     opacity: 0;
-    translate: 0 var(--down);
+    translate: var(--wind) var(--down);
   }
 }
 @keyframes sway {
   from {
-    transform: translateX(calc(-1 * var(--sway)));
+    transform: translateX(calc(-1 * var(--sway))) rotateX(var(--tilt)) rotate(var(--from));
   }
   to {
-    transform: translateX(var(--sway));
+    transform: translateX(var(--sway)) rotateX(var(--tilt)) rotate(var(--to));
   }
 }

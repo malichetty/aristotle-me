@@ -50,10 +50,11 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 - The first words land whole and get a moment to be read before the film starts (`read()` in `play.js`). Aris saw the statue break up while the letters were still falling: "no one's gonna know what's gonna happen". How fast each part of the story goes is one table, `PACE` in `times.js`; he wants it slow enough to follow and not too slow either.
 - After any change to the scene, the camera, the clock or the pace, record the film again (`scripts/record-film.mjs`) and check that its last picture and the live Aris still match.
 - Aris approved the head, hair, shirt, motion and words picture by picture. Don't change them on your own initiative. The letters are solid, with a thin darker side and no shadow; `--at` in `index.astro` is each word's middle, so measure it again when the words or their font change. Copy rules for this page: never his full name, no job title, numbers or project lists.
-- `src/home/data/*.bin` and `stills/*.webp` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
+- `src/home/data/*.bin` are made by tools that stay off GitHub, because they need his photo. Never commit that photo or a picture with it in.
+- `sky.js` is what he stands before: a sunset over the hills of Greece, and night when the statue becomes Aris. Aris picked it from three on 2026-12-24, and it must look as good on a phone, so tall screens have their own arrangement. It is drawn from formulas, no picture to load, and it is in the film: after a change, record the film and make the stills again.
 - `three` is pinned to one exact version: the materials patch its shader code by exact text, so an update can silently change his skin.
-- The still opening (`stills/open-*.webp`, placed by `opening.js`) must stand where the film's first picture does. If the camera at the start changes, change `opening.js`, not `main.js`.
-- Motion off, no JavaScript, a film that doesn't come and a 3D card lost while live all show `stills/end-*.webp`. With no 3D card or no 3D files, the film's last picture stays. Check them after any change here.
+- Until the film plays, its own first picture stands there (`stills/first-*.webp`, made by the recorder, placed by `opening.js` and `cover` in `film.js`). If the camera at the start changes, change `opening.js`, not `main.js`.
+- Motion off, no JavaScript, a film that doesn't come and a 3D card lost while live all show `stills/end-*.webp`: photographs of the live scene without its words, as `share.jpg` is with them. Take them again when the scene changes. With no 3D card or no 3D files, the film's last picture stays. Check them after any change here.
 - Cloudflare Pages doesn't send files in pieces, and iPhones refuse to play such a link: the film is fetched whole and played from memory (`media-src blob:` in `_headers`).
 - Sound is wanted from the start, but browsers keep the page silent until a visitor presses something. A tool's `evaluate` counts as that press, so test sound with the page reporting by itself (console).
 - Christmas (`src/home/christmas/`, dates in `season.js`): snow from December 1 to January 6, Santa until December 26, by the visitor's clock, and both come back every year. Never record them into the film or a still, which are shown all year. Small flakes end at his hair, as if they fell behind him: before his face they look like spots
@@ -81,6 +82,7 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - One mode, no switch. Aris on 2026-12-24: "Why not just have one mode that looks good", and he liked the night blue better than the light blue the pages had. The light blue (`--sky`) is left for small things: "you are here" in the menu, the second button on a band, hover, the marker
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
+- `Sky.astro` is a quieter, still drawing of the homepage's sky, behind the first words: night on About, sunset (`day`) on Writing. No stars between the words
 - The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
 - Icons from `@lucide/astro`
 

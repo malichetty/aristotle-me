@@ -13,7 +13,7 @@ const root = document.documentElement,
   after = (s) => new Promise((go) => setTimeout(go, s * 1000)),
   on = (...names) => root.classList.add(...names),
   off = (...names) => root.classList.remove(...names);
-window.film.begun = true; /* for index.astro */
+if (window.film) window.film.begun = true; /* for index.astro. No film with motion off */
 let snd,
   real = null /* the live 3D, once it is there */,
   lost = false,

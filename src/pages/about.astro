@@ -153,14 +153,18 @@ const profilePageLd = {
   }
   .says {
     max-width: 34em;
-    margin-top: clamp(24px, 3vw, 46px);
-    font-size: clamp(21px, 2.35vw, 36px);
-    line-height: 1.32;
+    margin-top: clamp(24px, 2.6vw, 42px);
+    font-size: clamp(21px, 2.2vw, 34px);
+    line-height: 1.36;
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
   .says p + p {
-    margin-top: 0.45em;
+    margin-top: 0.75em;
+  }
+  /* the question stands on its own, with the most room above it */
+  .says p + p:last-child {
+    margin-top: 1.3em;
   }
   .says a,
   .reach li a {

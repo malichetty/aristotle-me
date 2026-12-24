@@ -1,6 +1,6 @@
 // The homepage: the film starts at once, with the sound button. When it is over, the live 3D is built behind its last
 // picture and takes over without a cut: he follows the cursor, reacts to the links and winks when pressed.
-import { FA, FB, ON, UP, WK, END, flown } from './times.js';
+import { FA, FB, ON, UP, WK, END, flown, story } from './times.js';
 import { makeSound } from './sound.js';
 import { opening } from './opening.js';
 import { SHOTS, shot } from './film.js';
@@ -18,11 +18,13 @@ let snd,
   lost = false,
   over = false /* the film is */,
   cutting = false,
+  reading = false /* the first words are coming in: the film waits for them */,
   pressed = false,
   hold = false,
   plain = false /* the format every browser plays */,
   left = 8 /* seconds of patience until the film shows */,
   woken = -9e9 /* when a press last started the film */,
+  stuck = 0 /* seconds the film has stood still */,
   last = 0;
 /* where the cursor is (px, py) and where he looks, a little behind it (x, y) */
 const look = { px: 0, py: 0, x: 0, y: 0, seen: -9e9, live: 0 };
@@ -37,7 +39,8 @@ const picture = () => {
   document.querySelector('.stage')?.remove();
 };
 /* ---------- the film ---------- */
-const now = () => (over ? END : film.currentTime);
+/* where the story is, not the film's own seconds (times.js) */
+const now = () => (over ? END : story(film.currentTime));
 const which = () => shot(opening(innerWidth, innerHeight), innerWidth, innerHeight);
 /* the head in the film stands where the 3D will put it. A screen no shot was made for: larger, until it is covered */
 const place = () => {
@@ -81,6 +84,14 @@ const go = () =>
       if (e.name == 'NotAllowedError') left = Math.min(left, 3);
     },
   );
+/* first the words, whole, and a moment to read them. Only then does the statue come apart */
+const read = async () => {
+  reading = true;
+  const letters = document.querySelector('.him').getAnimations?.({ subtree: true }) ?? [];
+  await Promise.race([Promise.allSettled(letters.map((a) => a.finished)), after(2.5)]);
+  await after(0.6);
+  reading = false;
+};
 /* ---------- the live 3D ---------- */
 let asked = null;
 const shapes = {};
@@ -110,6 +121,9 @@ const frame = (ts) => {
   look.y += (look.py - look.y) * (1 - Math.exp(-dt * 5));
   root.style.setProperty('--mx', look.x.toFixed(3));
   root.style.setProperty('--my', look.y.toFixed(3));
+  /* the film doesn't come, or something outside the page stopped it: nobody waits for the links longer than this */
+  stuck = film.paused && !over && !cutting && !reading ? stuck + Math.min(raw, 1) : 0;
+  if (stuck > 3) on('back');
   if (!cutting) {
     /* the sound button is big until the brain leaves */
     const h = t < 1.6 && snd.waiting;
@@ -167,7 +181,7 @@ const again = async () => {
     if (root.classList.contains('rest')) on('back');
     off('real', 'rest', 'me', 'cut');
     cutting = false;
-    await after(0.3);
+    await read();
     if (id == turn) await play();
   } catch (e) {
     console.error(e);
@@ -215,7 +229,7 @@ const start = async () => {
     if (snd.on) return snd.mute();
     snd.ask();
     if (now() > 0) again();
-    else if (film.src) {
+    else if (film.src && !reading) {
       left = 8;
       go();
     }
@@ -226,7 +240,7 @@ const start = async () => {
       if (other(e)) return;
       snd.press();
       /* it was refused, or a phone call stopped it */
-      if (!film.src || !film.paused || cutting || over) return;
+      if (!film.src || !film.paused || cutting || reading || over) return;
       woken = performance.now();
       left = 8;
       go();
@@ -239,6 +253,7 @@ const start = async () => {
   };
   addEventListener('pointerdown', press);
   addEventListener('keydown', press);
+  document.querySelector('nav').addEventListener('focusin', () => on('back'));
   /* a scroll that began before the film doesn't rush it either */
   let rolled = 0,
     calm = false;
@@ -269,7 +284,7 @@ const start = async () => {
   document.addEventListener('visibilitychange', () => {
     last = 0;
     snd.away(document.hidden);
-    if (over || cutting) return;
+    if (over || cutting || reading) return;
     if (document.hidden) film.pause();
     else if (film.src) go();
   });
@@ -293,9 +308,9 @@ const start = async () => {
     await go();
   };
   film.addEventListener('error', () => over || lost || retry().catch(picture));
+  const words = read();
   await put(window.film.name, window.film.got).catch(retry);
-  /* a moment to read the first words */
-  await after(Math.max(0, 0.8 - performance.now() / 1000));
+  await words;
   await go();
   fetchShapes();
 };

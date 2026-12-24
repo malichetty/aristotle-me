@@ -9,7 +9,7 @@ import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { SHOTS } from './film.js';
-import { FA, FB, ON, UP, WK, END, EZ } from './times.js';
+import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
 /* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
 const FILM = import.meta.env.DEV && location.search == '?film';
@@ -942,8 +942,6 @@ export async function live({ snd, shapes, look: eye, picture }) {
     clearTimeout(rt);
     rt = setTimeout(size, 60);
   });
-  /* the film's last picture, counted in 60ths of a second */
-  const LAST = Math.round(END * 60);
   if (FILM) {
     /* the recorder asks for frame after frame, each a 60th of a second on */
     let i = 0;
@@ -957,7 +955,8 @@ export async function live({ snd, shapes, look: eye, picture }) {
       },
       next() {
         if (i > LAST) return null;
-        t = clock = i / 60;
+        t = story(i / 60);
+        clock = i / 60;
         pose(i++ ? 1 / 60 : 0);
         key.shadow.needsUpdate = true;
         DR(s, cam);
@@ -968,7 +967,8 @@ export async function live({ snd, shapes, look: eye, picture }) {
   }
   /* he has lived through the film too, so he stands exactly as its last picture shows him */
   for (let i = 0; i <= LAST; i++) {
-    t = clock = i / 60;
+    t = story(i / 60);
+    clock = i / 60;
     pose(i ? 1 / 60 : 0);
   }
   /* the graphics card builds its programs on the side, without holding up the page */

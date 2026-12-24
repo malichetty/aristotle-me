@@ -79,7 +79,8 @@ Then, about the text: "I also wanted to need to show you some personality of me.
 ## The homepage: words first, then the links
 
 He said, on 2026-12-23: "looking for Aristotle? shouldn't start with buttons, it should come after i'm aris short for Aristotle and then button", "letters coming to screen one by one", and "once i wink, should i wear glasses or have them on my head?" From a moving drawing he kept the sunglasses on his head and took the links at about 10 seconds. On the letters: "everything should not have the same kind of animation", so each headline has its own, on Writing too.
-Not doing: the film, the 3D, his face, the words themselves.
+Then, on 2026-12-24, about the pace: "even without that text show up on the screen, you already do the anatomy", and it goes so fast that "no one's gonna know what's gonna happen". Not too slow either, he added. So the first words land and hold before the film starts, and the film tells the same story in 12 seconds instead of 9. The links come at about 15 seconds for that reason, not 10.
+Not doing: what happens in the film, the 3D, his face, the words themselves.
 
 ## Earlier in the same PR
 

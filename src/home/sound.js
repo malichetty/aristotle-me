@@ -104,9 +104,9 @@ export function makeSound({ FA, FB, ON, UP, WK }, turned) {
       tone(t + 0.12, { f: 210, to: 720, p: 0.4, d: 0.1, bend: 0.09 });
     },
     fly: (t) => {
-      noise(t, { f: 260, to: 1500, q: 1.1, p: 0.26, a: 0.75, d: 0.35 });
-      noise(t + 1.0, { f: 1500, to: 240, q: 1.1, p: 0.24, a: 0.05, d: 0.75, off: 0.5 });
-      tone(t, { f: 120, to: 340, p: 0.1, a: 0.8, d: 0.9, bend: 1.2 });
+      noise(t, { f: 260, to: 1500, q: 1.1, p: 0.26, a: 0.96, d: 0.45 });
+      noise(t + 1.28, { f: 1500, to: 240, q: 1.1, p: 0.24, a: 0.06, d: 0.96, off: 0.5 });
+      tone(t, { f: 120, to: 340, p: 0.1, a: 1.02, d: 1.15, bend: 1.54 });
     },
     land: (t) => {
       tone(t, { f: 150, to: 46, p: 0.85, d: 0.34, bend: 0.14 });

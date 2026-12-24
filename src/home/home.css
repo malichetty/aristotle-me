@@ -5,7 +5,7 @@
    hold   still silent, and the sound button is big
    me     it has become Aris
    rest   after the wink: the headline that stays, then the links
-   back   the links have been seen in this visit, so they don't wait
+   back   the links don't wait: seen in this visit, reached with the keyboard, or the film is stuck
    cut    a quick fade while it starts over */
 html,
 body {
@@ -272,7 +272,7 @@ main {
     opacity: 1;
   }
 }
-/* the headline for screen readers and for copying: whole, not in letters */
+/* the headline for screen readers: whole, not in letters */
 .plain {
   position: absolute;
   width: 1px;
@@ -280,10 +280,6 @@ main {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.seen {
-  -webkit-user-select: none;
-  user-select: none;
 }
 html:not(.live) :is(.him, .answer) {
   display: none;
@@ -294,19 +290,22 @@ nav {
   gap: 13px;
 }
 /* The links come last, one by one, after the headline. Until then the keyboard and a screen reader still find them */
-.live:not(.rest, .back) nav:not(:focus-within) a {
+.live:not(.rest, .back) nav a {
   opacity: 0;
   pointer-events: none;
 }
 .live.rest:not(.back) nav a {
   animation: pop 0.45s calc(1.05s + var(--k) * 0.12s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
 }
+/* no presses on a link nobody can see yet */
 @keyframes pop {
   0% {
+    pointer-events: none;
     opacity: 0;
     transform: translateY(0.9em) scale(0.6);
   }
   30% {
+    pointer-events: auto;
     opacity: 1;
   }
 }

@@ -24,7 +24,7 @@ const server = spawn('node_modules/.bin/astro', ['dev', '--port', PORT, '--host'
   stdio: 'ignore',
 });
 /* the end gets more detail: its last picture stays until the live 3D is there */
-const sharp = '470,555,b=1.8';
+const sharp = '648,734,b=1.8';
 let browser;
 try {
   for (let i = 0; ; i++) {

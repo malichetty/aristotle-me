@@ -1,24 +1,18 @@
 ---
 /* Words of the homepage's headlines, cut into letters that come in one by one (home.css says how for each headline).
-   `at` is the word's middle in em, `k` the first word's place in its headline, `n` the first letter's. `tail`: the end of
-   the last word, which slides out of it. */
+   `at` is the word's middle in em, `k` the first word's place in its headline, `n` the first letter's. */
 import { cut } from '../lib/letters';
 interface Props {
   words: [string, number][];
   k?: number;
   n?: number;
-  tail?: number;
 }
-const { words, k = 0, n = 0, tail = 0 } = Astro.props;
+const { words, k = 0, n = 0 } = Astro.props;
 let at = n;
-const last = words.length - 1;
 const all = words.map(([word, middle], w) => ({
   style: `--k:${k + w};--at:${middle}`,
-  letters: cut(word).map(({ letter, gap }, i, { length }) => {
-    const out = w == last && i >= length - tail ? i - (length - tail) + 1 : 0;
-    return { letter, out, style: `--n:${at++}${out ? `;--m:${out}` : ''}${gap ? `;margin-left:${gap}em` : ''}` };
-  }),
+  letters: cut(word).map(({ letter, gap }) => ({ letter, style: `--n:${at++}${gap ? `;margin-left:${gap}em` : ''}` })),
 }));
 ---
 
-{all.map(({ style, letters }, i) => <Fragment>{i > 0 && ' '}<i style={style}>{letters.map(({ letter, out, style }) => <b class:list={[out && 'tail']} style={style}>{letter}</b>)}</i></Fragment>)}
+{all.map(({ style, letters }, i) => <Fragment>{i > 0 && ' '}<i style={style}>{letters.map(({ letter, style }) => <b style={style}>{letter}</b>)}</i></Fragment>)}

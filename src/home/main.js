@@ -561,7 +561,10 @@ export async function live({ snd, shapes, look: eye, picture }) {
     off = 0,
     /* how much he looks at Santa, and how glad he is that he saw him */
     sees = 0,
-    glad = 0;
+    glad = 0,
+    follow = 0;
+  /* where he looks for Santa: the sleigh, a moment late, so nothing jumps when a phone is turned */
+  const aim = { x: 0, y: 0 };
   const feel = (n) => {
     clearTimeout(off);
     const go = () => {
@@ -668,11 +671,13 @@ export async function live({ snd, shapes, look: eye, picture }) {
         o.w[BDL] *= 1 - w;
       }
       rx += ((face && look == face ? 1 : 0) - rx) * (1 - Math.exp(-dt * 9));
-      const fo = SM(WK + 0.55, WK + 1.0, t),
+      /* a wink starts the time over, and what he follows goes softly, not in one picture */
+      follow = Math.max(SM(WK + 0.55, WK + 1.0, t), follow * Math.exp(-dt * 9));
+      const fo = follow,
         keep = 1 - 0.78 * rx,
         /* he follows the cursor, or Santa while he flies past: lids and brows with the eyes */
-        lx = mix(hx_ * keep, 1.05 * Math.tanh((santa?.at.x ?? 0) / 3), sees),
-        ly = mix(hy_ * keep, (santa?.at.y ?? 0) / 3, sees),
+        lx = mix(hx_ * keep, 1.05 * Math.tanh(aim.x / 3), sees),
+        ly = mix(hy_ * keep, aim.y / 3, sees),
         fx_ = clamp(lx, -1.1, 0.9),
         fy_ = clamp(ly, -1, 1);
       if (fo > 0) {
@@ -916,9 +921,11 @@ export async function live({ snd, shapes, look: eye, picture }) {
     }
     if (santa) {
       /* a link or a wink comes first */
-      const { x, shows } = santa.at,
+      const { x, y, shows } = santa.at,
         free = !face && !moving,
         ease = (a, to, w) => a + (to - a) * (1 - Math.exp(-(dt + skipT) * w));
+      aim.x = sees < 0.02 ? x : ease(aim.x, x, 10);
+      aim.y = sees < 0.02 ? y : ease(aim.y, y, 10);
       sees = ease(sees, shows && free ? 1 : 0, 4);
       glad = ease(glad, shows && free && x > 0 ? 1 : 0, shows ? 4 : 1.6);
     }

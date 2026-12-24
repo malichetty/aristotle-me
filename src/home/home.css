@@ -119,8 +119,9 @@ main {
   display: grid;
   align-items: end;
   margin-bottom: 0.42em;
+  /* the last one: the widest line ends before the moon (sky.js), where cream letters would be lost */
   font:
-    800 min(7.6vw, 14.4vh) / 0.92 Bricolage,
+    800 min(7.6vw, 14.4vh, (69.4vw - 35.4vh - var(--px)) / 5.9) / 0.92 Bricolage,
     sans-serif;
   letter-spacing: -0.04em;
   --eye: 6;
@@ -480,16 +481,11 @@ nav a:active,
 /* a tablet held sideways: his glasses come closer to the words */
 @media (min-aspect-ratio: 120/100) and (max-aspect-ratio: 145/100) {
   .words {
-    font-size: min(6.8vw, 14.4vh);
+    font-size: min(6.8vw, 14.4vh, (69.4vw - 35.4vh - var(--px)) / 5.9);
   }
 }
 /* taller than wide: the words on top. The sound button is a speaker beside them, and a bar under the links while the statue waits */
 @media (max-aspect-ratio: 120/100) {
-  .open img {
-    left: calc(var(--x) - var(--s) * 3.9252);
-    top: calc(var(--y) - var(--s) * 1.8137);
-    width: calc(var(--s) * 7.9966);
-  }
   .side {
     top: max(5vh, env(safe-area-inset-top));
     bottom: auto;
@@ -546,7 +542,7 @@ nav a:active,
     width: 18px;
     height: 18px;
   }
-  .live .credits {
+  .credits {
     left: auto;
     right: calc(var(--px) - 14px);
   }

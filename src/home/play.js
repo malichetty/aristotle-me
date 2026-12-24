@@ -183,6 +183,7 @@ const again = async () => {
     snd.rewind();
     real?.straight();
     off('real', 'rest', 'back', 'me', 'cut');
+    if (document.querySelector('nav').contains(document.activeElement)) on('back');
     cutting = false;
     await (words = read());
     if (id == turn) await play();

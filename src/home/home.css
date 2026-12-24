@@ -420,6 +420,13 @@ nav a {
 }
 /* on a tablet half on the shirt and half on the night: a block of night of its own */
 @media (min-aspect-ratio: 60/100) and (max-aspect-ratio: 120/100) {
+  .credits {
+    color: var(--cream);
+  }
+  .credits:focus-visible {
+    outline-color: var(--cream);
+    outline-offset: -13px;
+  }
   .credits::before {
     content: '';
     position: absolute;

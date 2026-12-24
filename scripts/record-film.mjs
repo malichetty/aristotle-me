@@ -1,7 +1,8 @@
 // Records the homepage's film from its own 3D scene, in the five shots of src/home/film.js, into src/home/films.
 // Run it again after any change to the scene, the faces, the camera or the clock:
 //   PLAYWRIGHT=/path/to/node_modules/playwright/index.mjs node scripts/record-film.mjs [shot...]
-// Needs ffmpeg, a graphics card, and Playwright with its Chromium (not one of this project's packages).
+// Needs ffmpeg, a graphics card, sharp (comes with Astro), and Playwright with its Chromium (not one of this project's packages).
+import sharp from 'sharp';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { copyFile, mkdir, mkdtemp, readdir } from 'node:fs/promises';
@@ -108,14 +109,16 @@ try {
         });
         saved.catch(() => {}); /* waited for below */
         ff.stdin.on('error', () => {});
-        for (;;) {
-          const png = await page.evaluate(() => window.film.next());
-          if (!png) break;
-          if (!ff.stdin.write(Buffer.from(png.split(',')[1], 'base64')))
+        let png, last;
+        while ((png = await page.evaluate(() => window.film.next()))) {
+          last = Buffer.from(png.split(',')[1], 'base64');
+          if (!ff.stdin.write(last))
             await Promise.race([once(ff.stdin, 'drain'), saved]);
         }
         ff.stdin.end();
         await saved;
+        /* the last picture by itself too: who comes back from another page sees it at once */
+        await sharp(last).webp({ quality: 84 }).toFile(`src/home/stills/last-${name}.webp`);
         console.log(name, size.join('x'));
       }),
   );

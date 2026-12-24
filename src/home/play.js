@@ -3,7 +3,7 @@
 import { FA, FB, ON, UP, WK, END, flown, story } from './times.js';
 import { makeSound } from './sound.js';
 import { opening } from './opening.js';
-import { SHOTS, shot } from './film.js';
+import { SHOTS, cover, shot } from './film.js';
 import headURL from './data/head.bin?url';
 import hairURL from './data/hair.bin?url';
 import statueURL from './data/statue.bin?url';
@@ -30,12 +30,19 @@ let snd,
   last = 0;
 /* where the cursor is (px, py) and where he looks, a little behind it (x, y) */
 const look = { px: 0, py: 0, x: 0, y: 0, seen: -9e9, live: 0 };
+/* who has seen the end gets it at once when they come back from another page (index.astro) */
+const remember = () => {
+  try {
+    sessionStorage.seen = 1;
+  } catch {} /* storage can be blocked */
+};
 /* no film or no 3D card: the finished picture */
 const picture = () => {
   lost = true;
   snd?.mute();
   film.pause();
-  off('live', 'ready', 'real', 'hold', 'me', 'rest', 'cut');
+  off('live', 'ready', 'real', 'hold', 'me', 'rest', 'cut', 'was');
+  remember();
   root.style.setProperty('--mx', 0);
   root.style.setProperty('--my', 0);
   document.querySelector('.stage')?.remove();
@@ -44,21 +51,9 @@ const picture = () => {
 /* where the story is, not the film's own seconds (times.js) */
 const now = () => (over ? END : story(film.currentTime));
 const which = () => shot(opening(innerWidth, innerHeight), innerWidth, innerHeight);
-/* the head in the film stands where the 3D will put it. A screen no shot was made for: larger, until it is covered */
 const place = () => {
-  const W = innerWidth,
-    H = innerHeight,
-    at = opening(W, H),
-    { l, r, a, b } = SHOTS[film.dataset.shot],
-    x = W * at.x,
-    y = H * (0.5 + at.down),
-    s = Math.max(H / at.far, x / l, (W - x) / r, y / a, (H - y) / b);
-  Object.assign(film.style, {
-    left: `${x - l * s}px`,
-    top: `${y - a * s}px`,
-    width: `${(l + r) * s}px`,
-    height: `${(a + b) * s}px`,
-  });
+  const at = cover(opening(innerWidth, innerHeight), innerWidth, innerHeight, SHOTS[film.dataset.shot]);
+  for (const k in at) film.style[k] = `${at[k]}px`;
 };
 /* The whole file is fetched and then played: iPhones only play a link when the server sends files in pieces, and ours doesn't */
 const put = async (name, got) => {
@@ -141,7 +136,10 @@ const frame = (ts) => {
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
     /* after the wink the second headline makes way for the one that stays, and the links follow it */
-    if (t > WK + 0.75) on('rest');
+    if (t > WK + 0.75 && !root.classList.contains('rest')) {
+      on('rest');
+      remember();
+    }
     if (over) {
       if (real) {
         real.frame(ts, dt, raw);
@@ -156,6 +154,12 @@ const frame = (ts) => {
 };
 let turn = 0;
 const again = async () => {
+  /* back from another page there is no film yet: it goes like a first visit from here */
+  if (!film.dataset.shot)
+    return begin().catch((e) => {
+      console.error(e);
+      picture();
+    });
   const id = ++turn,
     name = which();
   cutting = true;
@@ -221,12 +225,12 @@ const muted = () => {
   } catch {}
 };
 const start = async () => {
-  /* sound: on unless the visitor muted it last time */
+  /* sound: on unless the visitor muted it last time. Back from another page nothing plays, so the button offers the film */
   snd = makeSound({ FA, FB, ON, UP, WK }, (is) => {
     btn.classList.toggle('on', is);
     btn.lastElementChild.textContent = is ? 'Mute' : 'Play with sound';
   });
-  if (!muted()) snd.ask();
+  if (!muted() && !root.classList.contains('was')) snd.ask();
   btn.addEventListener('click', () => {
     pressed = true;
     keep(snd.on ? 'off' : 'on');
@@ -305,20 +309,38 @@ const start = async () => {
     wake();
   });
   requestAnimationFrame(frame);
+  film.addEventListener('error', () => over || lost || retry().catch(picture));
+  if (!root.classList.contains('was')) return begin();
+  over = true;
+  wake();
+};
+/* a file that doesn't come or can't be played: once more, in the format every browser plays */
+const retry = async () => {
+  if (plain) return picture();
+  plain = true;
+  await put(film.dataset.shot || window.film.name);
+  await words;
+  await go();
+};
+const begin = async () => {
+  if (over) {
+    allow();
+    cutting = true;
+    film.dataset.shot = window.film.name = which();
+    on('cut');
+    await after(0.26);
+    if (lost) return;
+    over = cutting = false;
+    snd.rewind();
+    real?.straight();
+    off('was', 'real', 'rest', 'back', 'me', 'cut');
+  }
   /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
+  left = 8;
   const id = setInterval(() => {
     if (lost || root.classList.contains('ready')) clearInterval(id);
     else if (!document.hidden && !--left) picture();
   }, 1000);
-  /* a file that doesn't come or can't be played: once more, in the format every browser plays */
-  const retry = async () => {
-    if (plain) return picture();
-    plain = true;
-    await put(film.dataset.shot || window.film.name);
-    await words;
-    await go();
-  };
-  film.addEventListener('error', () => over || lost || retry().catch(picture));
   words = read();
   await put(window.film.name, window.film.got).catch(retry);
   await words;

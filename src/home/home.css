@@ -6,7 +6,8 @@
    me     it has become Aris
    rest   after the wink: the headline that stays, then the links
    back   the links don't wait: reached with the keyboard, or the film is stuck
-   cut    a quick fade while it starts over */
+   cut    a quick fade while it starts over
+   was    back from another page: the film's last picture and the last words at once, no film. The live 3D comes over it */
 html,
 body {
   height: 100%;
@@ -73,7 +74,8 @@ html:not(.live) body {
   top: calc(var(--y) - var(--s) * 2.9518);
   width: calc(var(--s) * 7.7974);
 }
-html:not(.live) .open {
+html:not(.live) .open,
+.was .open {
   display: none;
 }
 .ready .open {
@@ -91,6 +93,11 @@ html:not(.live) .open {
 .ready .films {
   opacity: 1;
   transition: opacity 0.2s;
+}
+/* back from another page: the film's last picture, where the film would stand (index.astro) */
+.was .films {
+  opacity: 1;
+  background: var(--last) no-repeat;
 }
 html:not(.live) .films {
   display: none;
@@ -271,6 +278,10 @@ main {
   12% {
     opacity: 1;
   }
+}
+/* back from another page: they simply stand there */
+.live.was.rest :is(h1 b, h1 .tail, nav a) {
+  animation: none;
 }
 /* the headline for screen readers: whole, not in letters */
 .plain {

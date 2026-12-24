@@ -45,6 +45,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - A visitor sees a recorded film first (`play.js`, `films/`), because a phone needs many seconds to build the 3D. When the film is over, `main.js` builds the live Aris behind its last picture and takes over. Don't make anyone wait for the 3D again: Aris saw it hang on his iPhone.
 - `main.js` holds the whole scene and runs it off one number, the time `t` (its moments are in `times.js`). `life.js` holds the faces, `sound.js` the sound, `home.css` the words and buttons.
+- Two links, About and Writing. Aris took Work Wrapped off on 2026-12-24: the page says who he is, and a stranger doesn't know that name. It stays in the menu of the other pages.
 - Order, set by Aris: the words first, the links last, after "I'm Aris. Short for Aristotle." (about 15 seconds in). Whoever has seen them in this visit gets them at once (`back`), and the keyboard finds them at any time. The sunglasses stay on his head after the wink: over his eyes they hide his reactions.
 - The first words land whole and get a moment to be read before the film starts (`read()` in `play.js`). Aris saw the statue break up while the letters were still falling: "no one's gonna know what's gonna happen". How fast each part of the story goes is one table, `PACE` in `times.js`; he wants it slow enough to follow and not too slow either.
 - After any change to the scene, the camera, the clock or the pace, record the film again (`scripts/record-film.mjs`) and check that its last picture and the live Aris still match.

@@ -692,7 +692,6 @@ export async function live({ snd, shapes, look: eye, picture }) {
           add('browL', 0.26 * k);
           add('browR', 0.26 * k);
         }
-        if (look == 'wrapped') o.h[1] += 0.075 * rx * b((a - 0.3) / 0.42);
         if (look == 'write') {
           o.g[0] += 0.16 * rx * Math.sin(a * 1.5);
           o.g[1] += 0.05 * rx * Math.sin(a * 2.3);
@@ -946,6 +945,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     /* the recorder asks for frame after frame, each a 60th of a second on */
     let i = 0;
     window.film = {
+      begun: true,
       shots: Object.keys(SHOTS),
       begin(name) {
         cast = SHOTS[name];

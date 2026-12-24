@@ -34,7 +34,7 @@ void main(){
   vec2 q=p-mix(vec2(0.,.3),vec2(0.,.42),tall)+look*.05;
   float r=length(q),R=mix(3.15,2.55,tall),
     k=floor(clamp((r-R*.62)/mix(10.6,6.6,tall),0.,1.)*7.)/6.;
-  vec3 day=mix(${C('#ff9a45')},${C('#e8330c')},pow(k,.62)),night=mix(${C('#2b428a')},${C('#101a3b')},pow(k,.6));
+  vec3 day=mix(${C('#ff8f3a')},${C('#e8330c')},pow(k,.5)),night=mix(${C('#2b428a')},${C('#101a3b')},pow(k,.6));
   vec2 g=(p+look*.02)*1.9,id=floor(g),f=fract(g)-.5-(vec2(h1(id),h1(id+9.))-.5)*.7;
   float size=(.02+.06*pow(h1(id+3.),3.))/1.9,shine=.6+.4*sin(tm*1.6+h1(id)*40.);
   night=mix(night,${C('#fff3e4')},step(.6,h1(id+5.))*on(size-length(f)/1.9)*shine*step(R+.3,r));
@@ -45,10 +45,10 @@ void main(){
     y1=p.y+look.y*.05-low,y2=p.y+look.y*.08-low,y3=p.y+look.y*.12-low;
   col=mix(col,${mixed('#d02c0d', '#23377a')},on(hill(x1+31.,1.)-3.35-y1));
   vec3 near=${mixed('#94190a', '#182657')},dark=${mixed('#7d1408', '#0e1840')};
-  float tx=mix(-4.4,-2.36,tall),cx=mix(3.7,2.5,tall),gap=mix(.62,.5,tall);
+  float tx=mix(-4.85,-2.2,tall),cx=mix(3.7,2.5,tall),gap=mix(.62,.5,tall);
   #define H2(x) (hill((x)+12.,5.)-3.75)
   col=mix(col,dark,max(tree(vec2(x2-cx,y2-H2(cx)+.1),2.1),max(tree(vec2(x2-cx-gap,y2-H2(cx+gap)+.1),1.55),tree(vec2(x2-cx+gap*.9,y2-H2(cx-gap*.9)+.1),1.2))));
-  col=temple(col,vec2(x2-tx,y2-H2(tx)-.1)*mix(1.,1.2,tall),dark,${mixed('#ffb45e', '#ff6a2e')});
+  col=temple(col,vec2(x2-tx,y2-H2(tx)-.1)*mix(1.,1.32,tall),dark,${mixed('#ffb45e', '#ff6a2e')});
   col=mix(col,near,on(H2(x2)-y2));
   col=mix(col,${mixed('#560e06', '#0b1230')},on(hill(x3+57.,9.)-5.15-y3));
   /* the brain lands */

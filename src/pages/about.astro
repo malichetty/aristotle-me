@@ -3,6 +3,7 @@ export const prerender = true;
 
 import '@fontsource-variable/caveat';
 import Built from '@components/Built.astro';
+import Sky from '@components/Sky.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 
 const email = 'mailaristotle@gmail.com';
@@ -67,6 +68,7 @@ const profilePageLd = {
   image="/og/about.png"
 >
   <section class="band top">
+    <Sky />
     <div class="wrap">
       <h1 class="big"><Built how="drawn" text="I see how things should work, then I build them." /></h1>
       <div class="says">

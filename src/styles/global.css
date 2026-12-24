@@ -401,6 +401,9 @@ body {
     background: var(--wall);
     --edge: #8a2b14;
   }
+  .band > .wrap {
+    position: relative;
+  }
   /* the first one sits behind the header */
   main > .band:first-child,
   main > article > .band {

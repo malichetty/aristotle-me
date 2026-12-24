@@ -408,6 +408,16 @@ nav a {
   opacity: 0;
   visibility: hidden;
 }
+/* on a phone it lies on his shirt */
+@media (max-aspect-ratio: 3/4) {
+  .credits {
+    color: var(--ink);
+  }
+  .live:not(.rest) .credits {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 
 @media (hover: hover) {
   nav a:hover,

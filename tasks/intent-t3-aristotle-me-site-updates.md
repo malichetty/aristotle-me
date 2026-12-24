@@ -61,6 +61,8 @@ Done check: every size from 320 to 1920, light and dark, with nothing cut off or
 
 Then, on 2026-12-23: "include the UFC app instead of the giving directly API link because no one can know it". So About links the fighter quiz (ufc.aristotle.me), which names the API itself.
 
+Then, with a picture of the two columns: "make UI UX and copy of this better". From drawings he picked "one flow", with "too much bunch of text". So About is one short text in big letters, the quiz on its own line, then one row: the button, a note that says why to write ("tell me what’s broken") and the three links. This replaces the two parts and the note above.
+
 ## White space
 
 Asked for on 2026-12-23: "look into the white space thing and see if the UI is a little good in terms of white space, in terms of header and the next text below it, and the section spacing, the padding".

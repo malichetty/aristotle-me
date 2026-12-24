@@ -62,30 +62,26 @@ const profilePageLd = {
     <div class="wrap">
       <h1 class="big">I see how things should work, then I build them.</h1>
       <div class="says">
-        <p>
-          I'm <strong>Aristotle Malichetty</strong>, but you can call me Aris. I started in marketing and analytics. Now I build the whole thing: products, dashboards, APIs, AI agents. One is <a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">a quiz that tells you which UFC fighter you are</a>.
+        <p>I'm <strong>Aristotle Malichetty</strong>. Call me Aris. I went from marketing and analytics to building products, APIs and AI agents.</p>
+        <p>Try one: <a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
+      </div>
+      <div class="reach">
+        <a href={`mailto:${email}`} data-copy-email={email} class="press large">Copy email</a>
+        <p class="note-hand" aria-hidden="true">
+          <svg viewBox="0 0 48 44"><path d="M45 8C30 2 14 10 4 27M3 13l1 14 13-4"></path></svg>
+          <span>tell me what’s broken</span>
         </p>
-        <div>
-          <p>And I'll argue about the edge of a button until it's right.</p>
-          <div class="reach">
-            <a href={`mailto:${email}`} data-copy-email={email} class="press large mail">Copy email</a>
-            <p class="note-hand" aria-hidden="true">
-              <svg viewBox="0 0 48 44"><path d="M45 8C30 2 14 10 4 27M3 13l1 14 13-4"></path></svg>
-              <span>this one, <span>for example</span></span>
-            </p>
-          </div>
-          <ul>
-            {
-              elsewhere.map(({ label, href }) => (
-                <li>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <ul>
+          {
+            elsewhere.map(({ label, href }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -124,48 +120,63 @@ const profilePageLd = {
     font-size: clamp(44px, 8.6vw, 132px);
   }
   .says {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 28px clamp(40px, 7vw, 110px);
+    max-width: 34em;
     margin-top: clamp(26px, 3.6vw, 52px);
-    font-size: clamp(20px, 1.95vw, 28px);
-    line-height: 1.45;
-    text-wrap: pretty;
+    font-size: clamp(23px, 2.75vw, 40px);
+    line-height: 1.32;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
   }
-  .says a:not(.press) {
+  .says p + p {
+    margin-top: 0.55em;
+  }
+  .says a,
+  .reach li a {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
   }
-  .says a:not(.press):hover {
+  .says a:hover,
+  .reach li a:hover {
     text-decoration-thickness: 4px;
   }
   .reach {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 16px;
-    margin-top: 26px;
+    margin-top: clamp(28px, 3vw, 44px);
   }
-  .mail {
-    flex: none;
-  }
-  .note-hand > span {
+  .note-hand span {
+    white-space: nowrap;
     transform: rotate(-3deg);
   }
-  /* two lines at most */
-  .note-hand span span {
-    white-space: nowrap;
-  }
-  .says ul {
+  .reach ul {
     display: flex;
     gap: 28px;
-    margin-top: 16px;
+    margin-left: auto;
     font-size: 20px;
     font-weight: 700;
   }
-  .says li a {
+  .reach li a {
     display: block;
     padding-block: 8px;
+  }
+  /* no room beside the note: the links get their own line */
+  @media (max-width: 860px) {
+    .reach ul {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+  /* no room beside the button: the note goes under it, and the arrow points up */
+  @media (max-width: 480px) {
+    .note-hand {
+      width: 100%;
+    }
+    .note-hand svg {
+      transform: scaleY(-1);
+    }
   }
 
   .quotes {
@@ -196,24 +207,9 @@ const profilePageLd = {
     border-radius: 50%;
     object-fit: cover;
   }
-  /* beside the button the note needs this much room */
-  @media (max-width: 899px) {
-    .says {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   @media (max-width: 760px) {
     .quotes {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  /* on the narrowest phones it goes under the button, and the arrow points up */
-  @media (max-width: 389px) {
-    .reach {
-      flex-wrap: wrap;
-    }
-    .note-hand svg {
-      transform: scaleY(-1);
     }
   }
 </style>

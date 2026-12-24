@@ -64,6 +64,8 @@ export const makeSanta = () => {
   const all = new T.Group();
   all.add(santa, trail);
   let time = -FIRST;
+  /* where the sleigh is, for whoever looks at it, and whether any of it is on the screen */
+  const at = { x: 0, y: 0, shows: false };
   /* where he is when he has come k of the way: a bow over the words, behind his head and away under the sound button.
      On an upright screen over the top of his head, or there is too little of him to see */
   const way = (k, S) => {
@@ -72,6 +74,7 @@ export const makeSanta = () => {
   };
   return {
     all,
+    at,
     /* is he on his way, so that every picture counts */
     get flies() {
       return time > 0 && all.visible;
@@ -79,7 +82,7 @@ export const makeSanta = () => {
     /* the film plays again: he comes like the first time */
     wait() {
       time = -FIRST;
-      all.visible = false;
+      all.visible = at.shows = false;
     },
     /* sky: the uniforms of sky.js. high: the picture's height in pixels */
     move(dt, sky, high) {
@@ -99,12 +102,16 @@ export const makeSanta = () => {
         k = time / last;
       if (time > last + 2) time = -AGAIN;
       all.visible = time > 0;
+      at.shows = false;
       if (time <= 0) return;
       seen.hc.value.copy(sky.hc.value);
       seen.far.value.set(wide, units);
       const u = santa.material.uniforms,
         [x, y] = way(k, S),
         [x2, y2] = way(k + 0.01, S);
+      at.x = x;
+      at.y = y;
+      at.shows = x > -S.left - S.size * 0.35 && x < S.right + S.size * 0.35;
       u.pos.value.set(x, y);
       u.turn.value = Math.atan2(y2 - y, x2 - x) * 0.9;
       u.size.value = S.size;

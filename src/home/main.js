@@ -558,7 +558,10 @@ export async function live({ snd, shapes, look: eye, picture }) {
   let face = '',
     faceT = 0,
     rx = 0,
-    off = 0;
+    off = 0,
+    /* how much he looks at Santa, and how glad he is that he saw him */
+    sees = 0,
+    glad = 0;
   const feel = (n) => {
     clearTimeout(off);
     const go = () => {
@@ -667,9 +670,9 @@ export async function live({ snd, shapes, look: eye, picture }) {
       rx += ((face && look == face ? 1 : 0) - rx) * (1 - Math.exp(-dt * 9));
       const fo = SM(WK + 0.55, WK + 1.0, t),
         keep = 1 - 0.78 * rx,
-        /* he follows the cursor: lids and brows with the eyes */
-        lx = hx_ * keep,
-        ly = hy_ * keep,
+        /* he follows the cursor, or Santa while he flies past: lids and brows with the eyes */
+        lx = mix(hx_ * keep, 1.05 * Math.tanh((santa?.at.x ?? 0) / 3), sees),
+        ly = mix(hy_ * keep, (santa?.at.y ?? 0) / 3, sees),
         fx_ = clamp(lx, -1.1, 0.9),
         fy_ = clamp(ly, -1, 1);
       if (fo > 0) {
@@ -681,8 +684,13 @@ export async function live({ snd, shapes, look: eye, picture }) {
         w('down', Math.max(0, -fy_) * 0.85);
         w('browL', Math.max(0, fy_) * 0.62 + Math.max(0, fx_) * 0.55);
         w('browR', Math.max(0, fy_) * 0.62 + Math.max(0, -fx_) * 0.55);
-        w('smileL', 0.12);
-        w('smileR', 0.1);
+        w('smileL', 0.12 + 0.5 * glad);
+        w('smileR', 0.1 + 0.42 * glad);
+        w('cheeks', 0.4 * glad);
+        const wow = sees * (1 - glad);
+        w('browL', 0.7 * wow);
+        w('browR', 0.75 * wow);
+        w('wide', 0.3 * wow);
       }
       if (rx > 0.002) {
         const a = clock - faceT,
@@ -906,6 +914,14 @@ export async function live({ snd, shapes, look: eye, picture }) {
       skipT += dt;
       return;
     }
+    if (santa) {
+      /* a link or a wink comes first */
+      const { x, shows } = santa.at,
+        free = !face && !moving,
+        ease = (a, to, w) => a + (to - a) * (1 - Math.exp(-(dt + skipT) * w));
+      sees = ease(sees, shows && free ? 1 : 0, 4);
+      glad = ease(glad, shows && free && x > 0 ? 1 : 0, shows ? 4 : 1.6);
+    }
     pose(dt + skipT);
     santa?.move(dt + skipT, sky.material.uniforms, SZ.y);
     skipT = 0;
@@ -1006,7 +1022,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     frame,
     /* the film plays again: he comes back looking straight ahead */
     straight() {
-      near = 0;
+      near = sees = glad = 0;
       santa?.wait();
     },
     wink() {

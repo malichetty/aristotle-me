@@ -10,7 +10,6 @@ const links = [
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Writing' },
   { href: '/work-wrapped', label: 'Work Wrapped' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -24,5 +23,92 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
       {links.map(({ href, label }) => <a href={href} class="press" aria-current={current(href)}>{label}</a>)}
     </nav>
     <ThemeToggle />
+    <button type="button" class="press open" aria-haspopup="dialog" data-menu-open>Menu</button>
   </div>
 </header>
+
+<!-- The phone's menu. The page you are on is left out: it is not a place to go -->
+<dialog class="menu red" aria-label="Menu" tabindex="-1" autofocus data-menu>
+  <div class="top">
+    <a href="/" class="name">aristotle.me</a>
+    <button type="button" class="press" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Main">
+    {
+      [{ href: '/', label: 'Home' }, ...links]
+        .filter(({ href }) => href !== path)
+        .map(({ href, label }) => <a href={href} class="big">{label}</a>)
+    }
+  </nav>
+  <ThemeToggle words />
+</dialog>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 18px clamp(16px, 5vw, 64px) 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--wall);
+    color: var(--cream);
+    --edge: #8a2b14;
+    outline: 0;
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    animation: down 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes down {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  :global(html:has(.menu[open])) {
+    overflow: hidden;
+  }
+  .menu .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .menu .name {
+    font: 800 26px/1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .menu nav {
+    width: 100%;
+    margin-block: auto;
+  }
+  .menu .big {
+    display: block;
+    padding-block: 0.14em;
+    font-size: min(12.9vw, 14dvh);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  const close = () => document.querySelector<HTMLDialogElement>('[data-menu]')?.close();
+
+  document.addEventListener('astro:page-load', () => {
+    const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+    document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+    // the switch closes it too, so the new colors can be seen
+    menu?.querySelectorAll('button').forEach((button) => button.addEventListener('click', close));
+  });
+  // the back button can bring the page back as it was left, with the menu open
+  addEventListener('pageshow', (e) => e.persisted && close());
+</script>

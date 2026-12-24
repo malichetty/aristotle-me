@@ -32,6 +32,14 @@ Then, with a picture of the share window's buttons: "why these have this shade o
 Not doing: the cards' own pictures and colors, the homepage's face, motion and words. The Astro update he asked for in the same message is its own job: it moves the hosting.
 Done check: every text and background pair measured in light and dark with a stricter score than the usual formula (APCA); every part looked at in use, open and pressed; the visitor run passes.
 
+## The menu
+
+Asked for on 2026-12-23, with a picture of Work Wrapped on his iPhone: "Do we need the contact button as a menu when we have the about?", then "when a page is open, do you still think it's good to show that page over there?" and "I think we should have some kind of menu maybe for mobile, some kind of different way, instead of showing them right away on the screen".
+Settled the same day: he saw two menus drawn on the real page and picked "A: whole screen".
+What a person sees: a phone shows the logo and one Menu button. It opens a whole orange screen with Home, About, Writing and Work Wrapped, without the page you are on, and the dark mode switch at the bottom. Contact is out of the menu at every size. A computer keeps its buttons, the open page in cream.
+Not doing: the homepage's own links; the Contact page, which the "Get in Touch" buttons still open.
+Done check: every page at phone, tablet and desktop sizes with nothing cut off; the menu opens, closes, goes to each page and switches dark mode; it is shut after the back button; without JavaScript the links show.
+
 ## Earlier in the same PR
 
 Goal: take the "Currently building…" pill off the homepage. The new homepage replaces the whole hero, so this now holds by itself.

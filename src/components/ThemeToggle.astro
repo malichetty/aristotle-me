@@ -1,15 +1,32 @@
 ---
 import { Sun, Moon } from '@lucide/astro';
+
+interface Props {
+  /** says what it does instead of showing a sign */
+  words?: boolean;
+}
+const { words } = Astro.props;
 ---
 
 <button
   data-theme-toggle
   type="button"
-  aria-label="Toggle dark mode"
-  class="press icon"
+  aria-label={words ? undefined : 'Toggle dark mode'}
+  class:list={['press', { icon: !words }]}
 >
-  <Sun class="dark:hidden" />
-  <Moon class="hidden dark:block" />
+  {
+    words ? (
+      <>
+        <span class="dark:hidden">Dark mode</span>
+        <span class="hidden dark:inline">Light mode</span>
+      </>
+    ) : (
+      <>
+        <Sun class="dark:hidden" />
+        <Moon class="hidden dark:block" />
+      </>
+    )
+  }
 </button>
 
 <script>

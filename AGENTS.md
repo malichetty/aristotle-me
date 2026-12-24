@@ -34,7 +34,8 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 - `src/pages/about.astro` — bio, email and LinkedIn, skills, clients and their quotes, current work, tech stack
 - `src/pages/blog/index.astro` — "Writing": his face looking at the word, then the posts as a plain list
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
-- `src/pages/contact.astro` — contact channels
+- `src/pages/contact.astro` — contact channels. Not in the menu (About has them too): the "Get in Touch" buttons lead here
+- `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
 - `src/styles/colors.css` — the four colors every page uses, the homepage included
 - `src/content.config.ts` — Astro content collection schemas

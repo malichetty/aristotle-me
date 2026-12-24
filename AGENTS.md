@@ -29,17 +29,17 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 ## Key Files
 
-- `src/pages/index.astro` — homepage: one screen, the 3D page. No site header, footer or dark mode (`src/home/Shell.astro`)
+- `src/pages/index.astro` — homepage: one screen, the 3D page. No site header or footer (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
 - `src/pages/about.astro` — one screen: who he is, what he does when he isn't building (poems and songs, UFC) and his quiz, in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes, one short line each on a block of color (black, then cream). The lines are the clients' own words cut short, never reworded, and say what an AI can't claim about itself: Aris turned down "complex datasets into clear insights". Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients, current work and tools taken off
 - `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then the posts with big titles
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
-- `src/styles/colors.css` — the four colors every page uses, the homepage included, and night blue for dark mode
+- `src/styles/colors.css` — the five colors every page uses, the homepage included
 - `src/content.config.ts` — Astro content collection schemas
 - `keystatic.config.ts` — Keystatic CMS schema
-- `src/styles/global.css` — the look of every page but the homepage: tokens, dark mode, bands, letters, buttons
+- `src/styles/global.css` — the look of every page but the homepage: tokens, bands, letters, buttons
 
 ## Homepage
 
@@ -68,17 +68,17 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 The other pages follow the homepage. The pieces are in `global.css`:
 
-- `.band` is a flat block of blue or (`.band.red`) orange. Each page opens with one, and the header sits on it. The orange holds only a huge cream headline, the logo and buttons, never a sentence: black on it passes the contrast formula and Aris still found it hard to read. Anything to read sits on blue, cream or white (ink letters) or on ink (cream letters)
+- `.band` is a block of night blue or (`.band.red`) orange, with cream letters. Each page opens with one, and the header sits on it. The orange holds only a huge cream headline, the logo and buttons, never a sentence: black on it passes the contrast formula and Aris still found it hard to read. Anything to read sits on night blue or ink (cream letters), or on cream or white (ink letters)
 - `.big` is a solid headline with a thin side and no blur, `.title` a section heading, `.row-title` a list heading
 - `.press` is a black block; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. Cream means "you are here" in the menu, and `.light` is the second button beside a black one on a band; never put it on cream
 - `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
 - Big words come in letter by letter, once, and no two headlines the same way (Aris: "everything should not have the same kind of animation"). `Built.astro`: About goes from a drawing to solid letters, Writing is typed. The homepage has its own three (`src/home/Letters.astro`, `home.css`): the first line falls, the second flies in, the last flips up and "Aris" grows into "Aristotle". All CSS, and still with motion off
 - `.marker` is a marker over a few words: cream on blue, blue on cream or black. A few words on a page, never a whole sentence
-- The footer is one small line on the page's own background: a second dark block ran into About in dark mode
+- The footer is one small line on the page's own background
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
 - Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
-- Dark mode turns the page to ink and the blue bands to night blue (`--night`), with cream letters and cream buttons; the orange stays. Aris picked it on 2026-12-24: the bands kept their light blue before, About and Work Wrapped open on a whole screen of it, and the switch "did nothing". On the night, blue means "you are here" and the second button. The homepage has no dark mode
+- One mode, no switch. Aris on 2026-12-24: "Why not just have one mode that looks good", and he liked the night blue better than the light blue the pages had. The light blue (`--sky`) is left for small things: "you are here" in the menu, the second button on a band, hover, the marker
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
 - The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
 - Icons from `@lucide/astro`

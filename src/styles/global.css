@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./colors.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --font-display: "Bricolage Grotesque Variable", ui-serif, serif;
   --font-body: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -11,15 +9,10 @@
   --color-accent: #190704;
   --color-accent-hover: #190704;
   --color-surface-light: #ffffff;
-  --color-surface-dark: #190704;
   --color-card-light: #fff3e4;
-  --color-card-dark: #26100a;
   --color-text-primary-light: #190704;
-  --color-text-primary-dark: #fff3e4;
   --color-text-secondary-light: #5f4a43;
-  --color-text-secondary-dark: #d8c4b6;
   --color-border-light: #c9b5a6;
-  --color-border-dark: #6b4e43;
   --color-accent-solid: #c4300c;
   --color-success: #0b6b35;
   --color-error: #b3141b;
@@ -33,13 +26,6 @@
 
   --animate-fade-in: fade-in 0.6s ease-out both;
   --animate-slide-up: slide-up 0.6s ease-out both;
-}
-
-.dark {
-  --color-accent: #a8c6ff;
-  --color-accent-hover: #cfe0ff;
-  --color-success: #4ade80;
-  --color-error: #ffb9b0;
 }
 
 @keyframes fade-in {
@@ -82,8 +68,7 @@
 .press:focus-visible {
   outline-color: var(--ink);
 }
-.dark main .press:not(.band *):focus-visible,
-.dark :is(.band, .bar):not(.red) .press:focus-visible {
+:is(.band, .bar):not(.red) .press:focus-visible {
   outline-color: var(--cream);
 }
 
@@ -111,21 +96,12 @@ body {
   color: var(--color-text-primary-light);
 }
 
-.dark body {
-  background-color: var(--color-surface-dark);
-  color: var(--color-text-primary-dark);
-}
-
 /* Prose styles for blog content — clean editorial feel */
 .prose {
   max-width: none;
   font-size: 1.125rem;
   line-height: 1.85;
   color: var(--color-text-primary-light);
-}
-
-.dark .prose {
-  color: var(--color-text-primary-dark);
 }
 
 .prose h1,
@@ -179,10 +155,6 @@ body {
   color: var(--color-text-secondary-light);
 }
 
-.dark .prose blockquote {
-  color: var(--color-text-secondary-dark);
-}
-
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -191,21 +163,12 @@ body {
   border: 1px solid var(--color-border-light);
 }
 
-.dark .prose code {
-  background-color: var(--color-card-dark);
-  border-color: var(--color-border-dark);
-}
-
 .prose pre {
     padding: 1.25em;
   overflow-x: auto;
   margin-bottom: 1.75em;
   border: 1px solid var(--color-border-light);
   font-size: 0.9rem;
-}
-
-.dark .prose pre {
-  border-color: var(--color-border-dark);
 }
 
 .prose pre code {
@@ -238,10 +201,6 @@ body {
   color: var(--color-text-secondary-light);
 }
 
-.dark .prose li::marker {
-  color: var(--color-text-secondary-dark);
-}
-
 .prose table {
   display: block;
   width: max-content;
@@ -254,10 +213,6 @@ body {
   border-spacing: 0;
   border: 1px solid var(--color-border-light);
   }
-
-.dark .prose table {
-  border-color: var(--color-border-dark);
-}
 
 .prose th,
 .prose td {
@@ -276,18 +231,9 @@ body {
   border-bottom: none;
 }
 
-.dark .prose th,
-.dark .prose td {
-  border-color: var(--color-border-dark);
-}
-
 .prose th {
   font-weight: 600;
   background-color: var(--color-card-light);
-}
-
-.dark .prose th {
-  background-color: var(--color-card-dark);
 }
 
 .prose img {
@@ -297,17 +243,9 @@ body {
   border: 1px solid var(--color-border-light);
 }
 
-.dark .prose img {
-  border-color: var(--color-border-dark);
-}
-
 .prose hr {
   border-color: var(--color-border-light);
   margin: 3em 0;
-}
-
-.dark .prose hr {
-  border-color: var(--color-border-dark);
 }
 
 /* Desktop TOC sidebar */
@@ -326,18 +264,6 @@ body {
   color: var(--color-text-primary-light);
   opacity: 1;
   border-left-color: currentColor;
-}
-
-.dark .toc-link {
-  color: var(--color-text-secondary-dark);
-}
-
-.dark .toc-link:hover {
-  color: var(--color-text-primary-dark);
-}
-
-.dark .toc-link.active {
-  color: var(--color-text-primary-dark);
 }
 
 /* TOC card */
@@ -385,10 +311,6 @@ body {
   border-top: 1px solid var(--color-border-light);
 }
 
-.dark .comment + .comment {
-  border-top-color: var(--color-border-dark);
-}
-
 .comment-avatar {
   width: 2.5rem;
   height: 2.5rem;
@@ -408,10 +330,6 @@ body {
   margin-left: 1rem;
   padding-left: 1rem;
   border-left: 2px solid var(--color-border-light);
-}
-
-.dark .comment-replies {
-  border-left-color: var(--color-border-dark);
 }
 
 .comment-replies .comment + .comment {
@@ -475,22 +393,13 @@ body {
   .band {
     position: relative;
     overflow: hidden;
-    background: var(--sky);
-    color: var(--ink);
-    --edge: #4a4d6c;
+    background: var(--night);
+    color: var(--cream);
+    --edge: #40528f;
   }
   .band.red {
     background: var(--wall);
-    color: var(--cream);
     --edge: #8a2b14;
-  }
-  /* dark mode: About and Work Wrapped open on a whole screen of blue. If it stayed light, the switch would seem to do nothing */
-  .dark .band:not(.red) {
-    background: var(--night);
-  }
-  .dark :is(.band, .bar):not(.red) {
-    color: var(--cream);
-    --edge: #40528f;
   }
   /* the first one sits behind the header */
   main > .band:first-child,
@@ -502,11 +411,10 @@ body {
     position: absolute;
     inset: 0 0 auto;
     z-index: 10;
-    color: var(--ink);
-    --edge: #4a4d6c;
+    color: var(--cream);
+    --edge: #40528f;
   }
   .bar.red {
-    color: var(--cream);
     --edge: #8a2b14;
   }
   .bar > .wrap {
@@ -559,8 +467,7 @@ body {
     .bar .open {
       display: inline-flex;
     }
-    .bar .links,
-    .bar [data-theme-toggle] {
+    .bar .links {
       display: none;
     }
   }
@@ -580,14 +487,11 @@ body {
       calc(var(--ex) * 0.75) calc(var(--ey) * 0.75) 0 var(--side),
       calc(var(--ex) * 0.875) calc(var(--ey) * 0.875) 0 var(--side),
       var(--ex) var(--ey) 0 var(--side);
-    --side: #4a4d6c;
+    --side: #40528f;
   }
   .red .big {
     color: var(--cream);
     --side: #8a2b14;
-  }
-  .dark .band:not(.red) .big {
-    --side: #40528f;
   }
 
   /* a headline that comes in letter by letter (Built.astro) */
@@ -613,16 +517,12 @@ body {
       content: attr(data-l);
       position: absolute;
       inset: 0 auto auto 0;
-      color: var(--sky);
-      -webkit-text-stroke: 0.045em var(--ink);
+      color: var(--night);
+      -webkit-text-stroke: 0.045em var(--cream);
       paint-order: stroke fill;
       text-shadow: none;
       opacity: 0;
       animation: drawing 0.04s calc(0.4s + var(--n) * 34ms) backwards;
-    }
-    .dark .drawn i::before {
-      color: var(--night);
-      -webkit-text-stroke-color: var(--cream);
     }
     /* typed: a letter is there at once, with the cursor behind it until the next one. After the last it blinks, then goes */
     .typed i {
@@ -686,7 +586,7 @@ body {
   }
 
   /* a marker over a few words. `.wait` holds it back until the words are on the screen (About).
-     The letters turn dark last: dark ones ahead of the marker would vanish on the black block */
+     The letters change last: dark ones ahead of the marker would vanish on the black block */
   .marker {
     margin-inline: -0.1em;
     padding-inline: 0.1em;
@@ -772,17 +672,16 @@ body {
   }
   .press.light,
   .press[aria-current],
-  .dark main .press:not(.band *),
-  .dark :is(.band, .bar):not(.red) .press {
+  :is(.band, .bar):not(.red) .press {
     background: var(--cream);
     color: var(--ink);
   }
   /* on the night the main button is cream, so "you are here" and the second button are blue */
-  .dark :is(.band, .bar):not(.red) .press:is(.light, [aria-current]) {
+  :is(.band, .bar):not(.red) .press:is(.light, [aria-current]) {
     background: var(--sky);
   }
   /* the choices beside the main button, on a plain page */
-  :is(.dark, html) main .press.blue {
+  html main .press.blue {
     background: var(--sky);
     color: var(--ink);
   }
@@ -801,20 +700,16 @@ body {
       transform: translate(-2px, -2px);
       --deep: 1.4;
     }
-    :is(.dark, html) main .press:not(.band *):hover:not(:active) {
+    html main .press:not(.band *):hover:not(:active) {
       transform: none;
     }
-    :is(.dark, html) main .press:not(.band *, :disabled, [aria-disabled='true']):hover {
+    html main .press:not(.band *, :disabled, [aria-disabled='true']):hover {
       background: var(--sky);
       color: var(--ink);
     }
     html main .press.blue:not(.band *):hover {
       background: var(--ink);
       color: var(--cream);
-    }
-    html.dark main .press.blue:not(.band *):hover {
-      background: var(--cream);
-      color: var(--ink);
     }
   }
   .press:active {
@@ -848,9 +743,6 @@ body {
   /* small text beside the main text */
   .soft {
     color: var(--color-text-secondary-light);
-  }
-  .dark .soft {
-    color: var(--color-text-secondary-dark);
   }
 
   /* a small button that is only a word */
@@ -890,11 +782,5 @@ body {
   .field::placeholder {
     color: var(--color-text-secondary-light);
     opacity: 1;
-  }
-  .dark .field {
-    background: var(--color-surface-dark);
-  }
-  .dark .field::placeholder {
-    color: var(--color-text-secondary-dark);
   }
 }

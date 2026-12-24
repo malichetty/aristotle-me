@@ -20,7 +20,7 @@ interface Props {
   publishedDate?: string;
   modifiedDate?: string;
   /** the color behind the header: the same as the page's first band */
-  band?: 'sky' | 'red';
+  band?: 'night' | 'red';
 }
 
 const { title, description, image, type, publishedDate, modifiedDate, band } = Astro.props;
@@ -46,18 +46,6 @@ const { title, description, image, type, publishedDate, modifiedDate, band } = A
       modifiedDate={modifiedDate}
     />
     <ClientRouter />
-
-    <!-- Prevent FOUC for dark mode (data-astro-rerun ensures it runs on initial load + View Transitions) -->
-    <script is:inline data-astro-rerun>
-      (function () {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
-    </script>
   </head>
   <body class="relative min-h-screen flex flex-col font-body antialiased">
     <Header band={band} />

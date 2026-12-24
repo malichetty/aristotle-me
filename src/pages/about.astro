@@ -153,8 +153,9 @@ const profilePageLd = {
   .top h1 {
     font-size: clamp(44px, 8.6vw, 132px);
   }
+  /* no wider, or a line ends on the moon (Sky.astro). Safari breaks these lines later than Chrome */
   .says {
-    max-width: 34em;
+    max-width: 29.5em;
     margin-top: clamp(24px, 2.6vw, 42px);
     font-size: clamp(21px, 2.2vw, 34px);
     line-height: 1.36;

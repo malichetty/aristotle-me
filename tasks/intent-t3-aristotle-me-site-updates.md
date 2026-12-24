@@ -59,6 +59,8 @@ This replaces the face and the four buttons in the section above.
 Not doing: the words of About and of the posts.
 Done check: every size from 320 to 1920, light and dark, with nothing cut off or overlapping; "Copy email" works on About and in the footer.
 
+Then, on 2026-12-23: "include the UFC app instead of the giving directly API link because no one can know it". So About links the fighter quiz (ufc.aristotle.me), which names the API itself.
+
 ## White space
 
 Asked for on 2026-12-23: "look into the white space thing and see if the UI is a little good in terms of white space, in terms of header and the next text below it, and the section spacing, the padding".

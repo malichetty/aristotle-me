@@ -12,8 +12,9 @@ const links = (page) =>
   }));
 /* the links stay away until the last words, and come after them */
 const film = async (page, what) => {
-  let early = 0;
-  for (let i = 0; i < 200; i++) {
+  let early = 0,
+    i = 0;
+  for (; i < 200; i++) {
     const { end, seen } = await links(page);
     if (end) break;
     if (seen) early++;
@@ -21,7 +22,7 @@ const film = async (page, what) => {
   }
   await page.waitForTimeout(2000);
   const { end, seen } = await links(page);
-  say(!early && end && seen, what, `| shown during the film ${early} times, there at the end: ${end && seen}`);
+  say(!early && end && seen && i > 20, what, `| played: ${i > 20}, shown during the film ${early} times, there at the end: ${end && seen}`);
 };
 /* no film: the last words and the links, from the first look on */
 const atOnce = async (page, what) => {

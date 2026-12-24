@@ -12,8 +12,6 @@
   --color-accent-hover: #190704;
   --color-surface-light: #ffffff;
   --color-surface-dark: #190704;
-  --color-surface-alt-light: #fff3e4;
-  --color-surface-alt-dark: #26100a;
   --color-card-light: #fff3e4;
   --color-card-dark: #26100a;
   --color-text-primary-light: #190704;
@@ -117,7 +115,6 @@ body {
   color: var(--color-text-primary-dark);
 }
 
-/* Alternating section backgrounds */
 /* Prose styles for blog content — clean editorial feel */
 .prose {
   max-width: none;

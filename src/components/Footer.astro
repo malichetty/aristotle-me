@@ -92,13 +92,14 @@ const links = [
     if (!el || !navigator.clipboard) return;
     e.preventDefault();
     if (el.dataset.was) return;
+    el.dataset.was = el.textContent ?? '';
     try {
       await navigator.clipboard.writeText(el.dataset.copyEmail!);
     } catch {
+      delete el.dataset.was;
       location.href = `mailto:${el.dataset.copyEmail}`;
       return;
     }
-    el.dataset.was = el.textContent ?? '';
     el.textContent = 'Copied';
     setTimeout(() => {
       el.textContent = el.dataset.was!;

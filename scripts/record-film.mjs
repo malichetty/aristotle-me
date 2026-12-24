@@ -2,7 +2,7 @@
 // Run it again after any change to the scene, the faces, the camera or the clock:
 //   PLAYWRIGHT=/path/to/node_modules/playwright/index.mjs node scripts/record-film.mjs [shot...]
 // Needs ffmpeg, a graphics card, sharp (comes with Astro), and Playwright with its Chromium (not one of this project's packages).
-import sharp from 'sharp';
+import image from 'sharp';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { copyFile, mkdir, mkdtemp, readdir } from 'node:fs/promises';
@@ -118,7 +118,7 @@ try {
         ff.stdin.end();
         await saved;
         /* the last picture by itself too: who comes back from another page sees it at once */
-        await sharp(last).webp({ quality: 84 }).toFile(`src/home/stills/last-${name}.webp`);
+        await image(last).webp({ quality: 84 }).toFile(`src/home/stills/last-${name}.webp`);
         console.log(name, size.join('x'));
       }),
   );

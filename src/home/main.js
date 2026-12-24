@@ -10,6 +10,7 @@ import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { SHOTS } from './film.js';
 import { vertexShader, fragmentShader } from './sky.js';
+import { flying } from './christmas/season.js';
 import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
 /* the whole story, to record it: `npm run dev`, then /?film. Not in the published page */
@@ -137,6 +138,9 @@ export async function live({ snd, shapes, look: eye, picture }) {
   sky.frustumCulled = false;
   sky.renderOrder = -10;
   s.add(sky);
+  /* only in December, so nobody else fetches him, and never in the film */
+  const santa = !FILM && flying() ? (await import('./christmas/santa.js')).makeSanta() : null;
+  if (santa) s.add(santa.all);
   const right = new V3(Math.cos(YAW), 0, -Math.sin(YAW)),
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
     PA = right.clone().multiplyScalar(LX);
@@ -896,12 +900,13 @@ export async function live({ snd, shapes, look: eye, picture }) {
     }
     if (Math.abs(eye.px - hx_) + Math.abs(eye.py - hy_) > 0.004) eye.live = ts;
     /* nobody moves anything: every second frame is enough for breathing and blinking, and saves the battery */
-    half = !moving && (ts - eye.live > 1200 || TOUCH) && !half;
+    half = !moving && !santa?.flies && (ts - eye.live > 1200 || TOUCH) && !half;
     if (half) {
       skipT += dt;
       return;
     }
     pose(dt + skipT);
+    santa?.move(dt + skipT, sky.material.uniforms, SZ.y);
     skipT = 0;
     key.shadow.needsUpdate = true;
     DR(s, cam);
@@ -1001,6 +1006,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
     /* the film plays again: he comes back looking straight ahead */
     straight() {
       near = 0;
+      santa?.wait();
     },
     wink() {
       if (t >= END) t = WK - 0.08;

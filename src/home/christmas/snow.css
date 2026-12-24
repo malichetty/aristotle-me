@@ -1,0 +1,64 @@
+/* The homepage in December (snow.js). It lies over the film and under the words, so nothing falls on a letter */
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: snowing 1.2s backwards;
+}
+@keyframes snowing {
+  from {
+    opacity: 0;
+  }
+}
+/* motion off, or the finished picture: no snow */
+html:not(.live) .snow {
+  display: none;
+}
+/* the near flakes move most when he turns */
+.snow div {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--mx, 0) * var(--by)));
+}
+.far {
+  --by: -4px;
+}
+.mid {
+  --by: -12px;
+}
+.near {
+  --by: -30px;
+}
+.snow i {
+  position: absolute;
+  top: calc(-1 * var(--size));
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  animation:
+    down linear infinite,
+    sway ease-in-out infinite alternate;
+}
+.snow .near i {
+  background: radial-gradient(closest-side, #fff 25%, transparent);
+}
+@keyframes down {
+  0%,
+  96% {
+    opacity: var(--solid);
+  }
+  100% {
+    opacity: 0;
+    translate: 0 var(--down);
+  }
+}
+@keyframes sway {
+  from {
+    transform: translateX(calc(-1 * var(--sway)));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}

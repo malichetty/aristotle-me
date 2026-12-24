@@ -56,6 +56,7 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 - Motion off, no JavaScript, a film that doesn't come and a 3D card lost while live all show `stills/end-*.webp`. With no 3D card or no 3D files, the film's last picture stays. Check them after any change here.
 - Cloudflare Pages doesn't send files in pieces, and iPhones refuse to play such a link: the film is fetched whole and played from memory (`media-src blob:` in `_headers`).
 - Sound is wanted from the start, but browsers keep the page silent until a visitor presses something. A tool's `evaluate` counts as that press, so test sound with the page reporting by itself (console).
+- Christmas (`src/home/christmas/`, dates in `season.js`): snow from December 1 to January 6, Santa until December 26, by the visitor's clock, and both come back every year. Never record them into the film or a still, which are shown all year. Small flakes end at his hair, as if they fell behind him: before his face they look like spots
 - The page must keep its credit to BodyParts3D (`/credits`): the license asks for it.
 
 ## Content

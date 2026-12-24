@@ -1,8 +1,8 @@
-Make my Work Wrapped: a LinkedIn post and images about what I contributed at work this year. Everything below is your instructions. Don't summarize or review them. If I haven't told you about my year yet, reply now with only the message in step 1, then wait for me.
+Make my Work Wrapped: a LinkedIn post, images and a PDF of them to upload, about what I contributed at work this year. Everything below is your instructions. Don't summarize or review them. If I haven't told you about my year yet, reply now with only the message in step 1, then wait for me.
 
 # Work Wrapped
 
-Help someone show their year at work: **their wins, the work they did well, and what they made better.** Make a **post** in their own voice and **a few images, as many as their year deserves**.
+Help someone show their year at work: **their wins, the work they did well, and what they made better.** Make a **post** in their own voice and **a few images, as many as their year deserves**, plus one PDF of those images to upload to LinkedIn.
 
 **The goal:** whoever reads it sees the value this person adds to their company, through their skills, their work and what came of it. Let the facts show it; never claim it outright.
 
@@ -229,7 +229,7 @@ Make an image only if a friend would stop scrolling for it, no other image says 
 | Things that belong together: months and moments, places, names and counts | `list`: a slip of paper | `title`, 3 to 8 `rows`, each two short texts: `["March", "New starter guide"]` |
 | Something you can picture better than say | `win` or `change` with `art`, or `tiles` when every project can be drawn | see `DRAWING`, near the top of `poster.py` |
 
-`poster.py`, the code at the very end, draws them at 4:5, which suits LinkedIn and X. If these instructions came as a file, copy that code out of the file with your code tool instead of typing it again. Otherwise save it exactly as written. Then run `python3 poster.py data.json folder`. It needs Python with Pillow. Use a new folder for every version, so an old image never slips in, and keep their files out of any code repository.
+`poster.py`, the code at the very end, draws them at 4:5, which suits LinkedIn and X. If these instructions came as a file, copy that code out of the file with your code tool instead of typing it again. Otherwise save it exactly as written. Then run `python3 poster.py data.json folder`. It needs Python with Pillow. It also puts them in one PDF, `my-work-wrapped.pdf`, which LinkedIn shows as a carousel. Use a new folder for every version, so an old image never slips in, and keep their files out of any code repository.
 
 ```json
 {
@@ -245,7 +245,7 @@ Make an image only if a friend would stop scrolling for it, no other image says 
 }
 ```
 
-**These are a starting point, not a limit.** If you can see a better way to show a fact, draw that image yourself with code: 4:5, the same colors as the rest of the set, their name and the year at the top, the bottom line at the bottom right in bold, and no hashtag. Every rule here still applies. Keep it only if it's clearer than the script's.
+**These are a starting point, not a limit.** If you can see a better way to show a fact, draw that image yourself with code: 4:5, the same colors as the rest of the set, their name and the year at the top, the bottom line at the bottom right in bold, and no hashtag. Every rule here still applies. Keep it only if it's clearer than the script's. Save it in the same folder with its number first (`3-audits.png`), delete the one it replaces, and run `python3 poster.py folder` so the PDF has it too.
 
 **Drawings** show the thing itself or what it does: an AI's answer with a brand's name in it, a van with "20 minutes away" on it. A plain `screen` or `phone` needs a label that says what's on it. Never draw a real person, a logo or a client's product. `DRAWING` has the ready-made ones and how to make your own.
 
@@ -265,11 +265,11 @@ Make an image only if a friend would stop scrolling for it, no other image says 
 
 **Then look at each one, as a stranger would.** If it takes more than three seconds, cut words or show the fact another way. Drop a drawing if you can't tell what it is or its label hides the main part. If the script says something is too long, cut words, never the name. If the overview fails, fix it before you deliver, even if its chart has to become its own image. If another one still fails, leave it out and keep the rest.
 
-**If Python can't run or can't draw their name,** make the images another way that shows a finished picture, such as an HTML page or artifact they can screenshot. If you can only write text, give the post and the words for each image as short separate cards they can drop into any design app. Never hand them code to run.
+**If Python can't run or can't draw their name,** make the images another way that shows a finished picture, such as an HTML page or artifact they can screenshot, and a PDF with one image per page if you can make one. If you can only write text, give the post and the words for each image as short separate cards they can drop into any design app. Never hand them code to run.
 
 ## 7. Check, then deliver
 
-Look at every image about 400 pixels wide, as on a phone. Then take each line of the post, the images and the alt text, and fix or cut it unless all four are true:
+Look at every image about 400 pixels wide, as on a phone, and check that the PDF has the same images in the same order. Then take each line of the post, the images and the alt text, and fix or cut it unless all four are true:
 
 - Every fact in it has a row in step 4 that lets it in, and nothing on the list under the table keeps it out.
 - Anything they take credit for is still true after the "I" or "We" it uses, and nothing sounds like solo work if others helped.
@@ -278,13 +278,22 @@ Look at every image about 400 pixels wide, as on a phone. Then take each line of
 
 Then give them:
 
-1. The images, one by one in the chat, each with alt text. Keep them in the order to post them. Mention the line at the bottom that links to this page, and that you'll take it off if they'd rather.
-2. The post, ready to copy. If you still have no moment from them, or don't know who backed them, put one question right under it, about the part that would gain most: "One line from you would make this sound more like you: what was the hardest part of moving the bookings online?" If they skipped a question before, ask a different, easier one. Add their answer, let it lead if it's the best thing in there, and give them the post again.
-3. **Check before you post**: up to five lines, such as a name to clear, a number that didn't match, or a part they still need to tell you.
-4. **I also found**: up to three things from private places that would make it better, in general words that give nothing away, such as "the renewal you worked on in spring". They say yes to any, and you add it. Skip this if there are none.
-5. **Where I looked**: one line on the sources and dates you covered, and one on what you couldn't reach, if it would have helped. If you only used what they told you, say that.
+1. The images, one by one in the chat, each with alt text. Mention the line at the bottom that links to this page, and that you'll take it off if they'd rather.
+2. **The PDF, and how to post it.** Give them the file and tell them this, in their language:
 
-Then: "Tell me what's wrong, missing or doesn't sound like you, by voice if that's easier, and I'll redo it." Change the post and images together, and say where a number came from when they ask.
+   > **You have both: the images and a carousel.** The PDF is the carousel. On LinkedIn, people swipe through it one card at a time, while separate images get squeezed into one grid, so I'd use the PDF there.
+   >
+   > **To post the carousel:** start a post, open the **+** or **More** menu, and pick **Add a document**. Choose the PDF and call it "My Work Wrapped {year}". Then paste your post. Swipe through the preview first: you can't change the file once it's posted.
+   >
+   > **The images** are for Instagram, X or anywhere else, or for LinkedIn if you like the grid better. A LinkedIn post takes one or the other, not both.
+
+   With only one image there is no PDF: they post the image. If you couldn't make a PDF, say so and tell them to put the images in a slide deck, one per slide, and save it as a PDF.
+3. The post, ready to copy. If you still have no moment from them, or don't know who backed them, put one question right under it, about the part that would gain most: "One line from you would make this sound more like you: what was the hardest part of moving the bookings online?" If they skipped a question before, ask a different, easier one. Add their answer, let it lead if it's the best thing in there, and give them the post again.
+4. **Check before you post**: up to five lines, such as a name to clear, a number that didn't match, or a part they still need to tell you.
+5. **I also found**: up to three things from private places that would make it better, in general words that give nothing away, such as "the renewal you worked on in spring". They say yes to any, and you add it. Skip this if there are none.
+6. **Where I looked**: one line on the sources and dates you covered, and one on what you couldn't reach, if it would have helped. If you only used what they told you, say that.
+
+Then: "Tell me what's wrong, missing or doesn't sound like you, by voice if that's easier, and I'll redo it." Change the post, images and PDF together, and say where a number came from when they ask.
 
 If more of their work sits in another assistant or account, tell them to ask it "List what I worked on this year, by month, and what came of it. Leave out client names, money and anything confidential" and paste the answer here.
 
@@ -299,6 +308,7 @@ import sys
 import unicodedata
 from PIL import Image, ImageColor, ImageDraw, ImageFont, features
 LINK = "Make yours at aristotle.me/work-wrapped"
+PDF = "my-work-wrapped.pdf"
 S = 2
 W, H, M = 1080, 1350, 68
 R, FLOOR = W - M, 1232
@@ -868,6 +878,20 @@ class Poster:
   return self.footer()
 IMAGES = {"overview": ("paper",), "win": ("accent", "dark"), "change": ("dark", "accent"), "chart": ("paper",),
   "list": ("soft",), "tiles": ("paper",)}
+def make_pdf(folder, images=None):
+ path = os.path.join(folder, PDF)
+ if os.path.exists(path):
+  os.remove(path)
+ if images is None:
+  numbered = sorted((int(n[1]), p) for p in glob.glob(os.path.join(glob.escape(folder), "*.png")) if (n := re.match(r"(\d+)-", os.path.basename(p))))
+  if len({n for n, _ in numbered}) < len(numbered):
+   stop(f"two images in {folder} start with the same number; delete the old one")
+  images = [p for _, p in numbered]
+ if len(images) < 2:
+  return
+ pages = [Image.open(p).convert("RGB") for p in images]
+ pages[0].save(path, save_all=True, append_images=pages[1:], resolution=200, quality=95, subsampling=0, title="Work Wrapped")
+ print(path)
 def main(source, folder):
  try:
   with open(source, encoding="utf-8") as f:
@@ -880,7 +904,7 @@ def main(source, folder):
  if not data.get("year"):
   stop("missing year")
  os.makedirs(folder, exist_ok=True)
- problems, seen = [], []
+ problems, seen, drawn = [], [], []
  for i, image in enumerate(data["images"], 1):
   kind = image.get("type") if isinstance(image, dict) else None
   try:
@@ -891,6 +915,7 @@ def main(source, folder):
    image = checked("image", image)
    path = os.path.join(folder, f"{i}-{kind}.png")
    getattr(Poster({**data, **image}, ground), kind)().save(path)
+   drawn.append(path)
    print(path)
   except SystemExit as error:
    problems.append(f"image {i}, {kind}: {error}")
@@ -898,8 +923,12 @@ def main(source, folder):
    problems.append(f"image {i}, {kind}: something in its data is missing or the wrong kind: {error!r}")
  if problems:
   sys.exit("\n".join(problems))
+ make_pdf(folder, drawn)
 if __name__ == "__main__":
- if len(sys.argv) != 3:
-  stop("usage: python3 poster.py data.json folder")
- main(sys.argv[1], sys.argv[2])
+ if len(sys.argv) == 2 and os.path.isdir(sys.argv[1]):
+  make_pdf(sys.argv[1])
+ elif len(sys.argv) == 3:
+  main(sys.argv[1], sys.argv[2])
+ else:
+  stop("usage: python3 poster.py data.json folder, or python3 poster.py folder to make only the PDF again")
 ```

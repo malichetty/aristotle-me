@@ -141,12 +141,7 @@ const frame = (ts) => {
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
     /* after the wink the second headline makes way for the one that stays, and the links follow it */
-    if (t > WK + 0.75 && !root.classList.contains('rest')) {
-      on('rest');
-      try {
-        sessionStorage.seen = 1;
-      } catch {} /* storage can be blocked */
-    }
+    if (t > WK + 0.75) on('rest');
     if (over) {
       if (real) {
         real.frame(ts, dt, raw);
@@ -187,9 +182,7 @@ const again = async () => {
     over = false;
     snd.rewind();
     real?.straight();
-    /* whoever has seen the links keeps them */
-    if (root.classList.contains('rest')) on('back');
-    off('real', 'rest', 'me', 'cut');
+    off('real', 'rest', 'back', 'me', 'cut');
     cutting = false;
     await (words = read());
     if (id == turn) await play();

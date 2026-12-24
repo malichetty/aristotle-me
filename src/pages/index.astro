@@ -32,8 +32,6 @@ const start = `(() => {
     set('--s', innerHeight / at.far);
   };
   root.classList.add('live');
-  /* seen in this visit already: the links are there at once */
-  try { if (sessionStorage.seen) root.classList.add('back'); } catch {}
   place();
   addEventListener('resize', place);
   const hevc = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"'),

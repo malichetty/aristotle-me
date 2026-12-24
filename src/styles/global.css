@@ -579,6 +579,10 @@ body {
   }
 
   /* a headline that builds itself (Built.astro). Each letter is the finished one, with its drawing on top until its turn */
+  .built {
+    -webkit-user-select: none;
+    user-select: none;
+  }
   .built > span {
     display: inline-block;
     white-space: nowrap;
@@ -626,7 +630,8 @@ body {
     }
   }
 
-  /* a marker over a few words. `.wait` holds it back until the words are on the screen (About) */
+  /* a marker over a few words. `.wait` holds it back until the words are on the screen (About).
+     The letters turn dark last: dark ones ahead of the marker would vanish on the black block */
   .marker {
     margin-inline: -0.1em;
     padding-inline: 0.1em;
@@ -636,7 +641,7 @@ body {
     box-decoration-break: clone;
     transition:
       background-size 0.7s 0.3s cubic-bezier(0.6, 0, 0.2, 1),
-      color 0.3s 0.45s;
+      color 0.15s 0.85s;
   }
   .marker.wait {
     background-size: 0% 82%;

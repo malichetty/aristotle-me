@@ -20,7 +20,7 @@ const elsewhere = [
 const quotes = [
   {
     before: '“His work has directly supported ',
-    marked: 'our growth.”',
+    marked: 'our\u00a0growth.”',
     after: '',
     name: 'Biswajit Pradhan',
     role: 'CEO, Digital Domination',
@@ -134,11 +134,13 @@ const profilePageLd = {
       },
       { rootMargin: '0px 0px -18% 0px' },
     );
-    for (const words of document.querySelectorAll('.said .marker')) {
-      if (words.getBoundingClientRect().top < innerHeight) continue;
-      words.classList.add('wait');
-      seen.observe(words);
-    }
+    document.addEventListener('astro:page-load', () => {
+      for (const words of document.querySelectorAll('.said .marker')) {
+        if (words.getBoundingClientRect().top < innerHeight) continue;
+        words.classList.add('wait');
+        seen.observe(words);
+      }
+    });
   </script>
 </BaseLayout>
 
@@ -246,6 +248,7 @@ const profilePageLd = {
     font: 800 clamp(40px, 7vw, 104px) / 1.02 var(--font-display);
     letter-spacing: -0.04em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .said figcaption {
     display: flex;
@@ -256,6 +259,7 @@ const profilePageLd = {
     line-height: 1.35;
   }
   .said img {
+    flex: none;
     width: 52px;
     height: 52px;
     border-radius: 50%;

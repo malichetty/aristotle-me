@@ -34,7 +34,7 @@ Then reply with only this, in their language if you know it, and wait. Fill in t
 >
 > **3. Any work tools I'm missing.** {If one could be switched on here, name it first: "I can also connect to HubSpot: turn it on under Settings > Connectors."} For example {three or four that fit their job if you know it, otherwise "Google Analytics, Facebook ads, Salesforce, Shopify"}. {Only the ways that work here: "Connect it, or just log in to your account in the browser and I'll get the numbers from there. A screenshot works too."}
 >
-> **Not sure about a number? Don't stop to look it up.** Just say "not sure" and which tool it's in, and I'll pull it. I only read, never change anything, and I'll ask before a company number goes on a card.
+> **Not sure about a number? Don't stop to look it up.** Just say "not sure" and which tool it's in, and {"I'll pull it" if you can open or connect tools here, otherwise "I'll tell you exactly what to screenshot"}. I only read, never change anything, and I'll ask before a company number goes on a card.
 >
 > Type it or hit the mic, as messy as you like. Tell me why you did it, what annoyed you, what someone said to you and who deserves credit. Paste a few old posts too, so it sounds like you. And tell me if anything should stay private.
 
@@ -65,11 +65,11 @@ Skip anywhere they told you to. Go through everything you named in your first me
 - **Others:** Cursor, Gemini CLI, Copilot or whatever else is there. Look, don't assume.
 - **Project folders:** the ones those chats ran in. Read the README, and count commits by their own name or email only.
 
-**Leave their private life alone.** Never print or open all the chats at once. First list each chat's date, folder and title, or only the first few words of its first message when it has no title. Skip any that is about pay, HR, health, money, family, looking for a job or anything else that isn't this work, and don't mention it to them.
+**Leave their private life alone.** Never print or open all the chats at once. First list each chat's date, folder and title, or only the first few words of its first message when it has no title. Skip any whose folder or title looks private, or that is about pay, HR, health, money, family, looking for a job or anything else that isn't this work, and don't mention it to them.
 
 These files are big, so search the rest, never read them whole. Go by month and folder, read what **the person typed** first (skip tool output, and messages one assistant sent another), then open the few chats that tell the story. What an assistant said it finished isn't proof; check that it exists. Ignore sign-in, token, key and settings files, and never repeat a secret you come across. If the computer or a folder looks like someone else's, leave it and ask.
 
-**Their work tools hold the numbers they forgot.** Start with every number they weren't sure about: they were told you'd pull it, so try. Then the tools they named. If they named none, go by the ones that come up in past chats, then by their job title. Go for the one or two places most likely to have a good number:
+**Their work tools hold the numbers they forgot.** Start with every number they weren't sure about: you told them you'd help with it, so try. Then the tools they named. If they named none, go by the ones that come up in past chats, then by their job title. Go for the one or two places most likely to have a good number:
 
 | Their work | Where the numbers are | Worth looking for |
 |---|---|---|

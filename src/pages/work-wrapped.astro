@@ -22,9 +22,9 @@ import teacher from '../assets/images/wrapped/example-teacher.webp';
 const linkedinPost = '';
 
 const steps = [
-  { title: 'Paste the prompt and hit send', text: 'Any AI works. Claude Code and Codex find the most, because they can see your past work on your computer.' },
-  { title: 'It shows you where it can look', text: 'Past chats, connected apps, files. Tell it what to skip, and add any work tools it’s missing.' },
-  { title: 'Give it 10 minutes, not one', text: 'Send your LinkedIn link and explain what you did, by typing or the mic. Not sure about a number? Say so, and it can pull it from your tools.' },
+  { title: 'Paste the prompt and hit send', text: 'Any AI works. Claude Code and Codex find the most, because they can see the work on your computer.' },
+  { title: 'It shows you where it can look', text: 'It lists your past chats, files and connected apps. Tell it what to skip and what it missed.' },
+  { title: 'Give it 10 minutes, not one', text: 'Send your LinkedIn link, then type or say what you did. Not sure about a number? Ask it to look in your tools.' },
   { title: 'Tell it what sounds off', text: 'Say “too long” or “I’d never say that” and it fixes it. Nothing gets posted until you post it.' },
 ];
 
@@ -66,9 +66,10 @@ const examples = [
       <div>
         <p class="mb-6"><span class="inline-block -rotate-2 px-3 py-2 bg-[var(--ink)] text-[var(--cream)] font-display text-xl sm:text-2xl leading-none font-bold">Work Wrapped 2026</span></p>
         <h1 class="big mb-7">You did more this year than you remember.</h1>
-        <p class="text-lg sm:text-xl leading-relaxed mb-9 max-w-[600px]">
-          Paste one prompt into your AI or coding agent and tell it about your year. You get your Work Wrapped: a set of cards to share and a LinkedIn post that sounds like you. Give it about 10 minutes. The more you share, the better it gets.
-        </p>
+        <div class="max-w-[600px] mb-9 space-y-4 text-lg sm:text-xl leading-relaxed text-pretty">
+          <p class="font-bold">Get a set of cards and a LinkedIn post that sounds like you.</p>
+          <p>Copy the prompt, paste it into your AI, and tell it about your year. It takes about 10 minutes.</p>
+        </div>
 
         <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
           <button type="button" id="copy-skill" data-copy class="group press large whitespace-nowrap">
@@ -81,7 +82,7 @@ const examples = [
             <span id="like-label" aria-live="polite">Like it</span>
           </button>
         </div>
-        <p class="mt-5">Free, no sign-up. What you tell your AI never comes to this site.</p>
+        <p class="mt-5">It’s free, with no sign-up. This site never sees what you tell your AI.</p>
       </div>
 
       <!-- One card at a time, like an Instagram post -->

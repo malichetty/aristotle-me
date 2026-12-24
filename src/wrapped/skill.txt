@@ -281,11 +281,11 @@ Then give them:
 1. The images, one by one in the chat, each with alt text. Mention the line at the bottom that links to this page, and that you'll take it off if they'd rather.
 2. **The PDF, and how to post it.** Give them the file and tell them this, in their language:
 
-   > **On LinkedIn, upload the PDF, not the images.** People can swipe through it like a carousel. Separate images get squeezed into one grid.
+   > **You have both: the images and a carousel.** The PDF is the carousel. On LinkedIn, people swipe through it one card at a time, while separate images get squeezed into one grid, so I'd use the PDF there.
    >
-   > Start a post, open the **+** or **More** menu, and pick **Add a document**. Choose the PDF and call it "My Work Wrapped {year}". Then paste your post. Don't add the images as well, and swipe through the preview first: you can't change the file once it's posted.
+   > **To post the carousel:** start a post, open the **+** or **More** menu, and pick **Add a document**. Choose the PDF and call it "My Work Wrapped {year}". Then paste your post. Swipe through the preview first: you can't change the file once it's posted.
    >
-   > Posting on Instagram or X? Use the images there.
+   > **The images** are for Instagram, X or anywhere else, or for LinkedIn if you like the grid better. A LinkedIn post takes one or the other, not both.
 
    With only one image there is no PDF: they post the image. If you couldn't make a PDF, say so and tell them to put the images in a slide deck, one per slide, and save it as a PDF.
 3. The post, ready to copy. If you still have no moment from them, or don't know who backed them, put one question right under it, about the part that would gain most: "One line from you would make this sound more like you: what was the hardest part of moving the bookings online?" If they skipped a question before, ask a different, easier one. Add their answer, let it lead if it's the best thing in there, and give them the post again.

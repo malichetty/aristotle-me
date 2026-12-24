@@ -55,10 +55,10 @@ const snow = () => {
 };
 snow();
 document.querySelector('.films').after(root);
-/* a turned phone. Not its address bar, which only changes the height */
-let was = innerWidth;
+/* a turned phone or another window. Not a phone's address bar, which changes the height a little */
+let was = [innerWidth, innerHeight];
 addEventListener('resize', () => {
-  if (innerWidth == was) return;
-  was = innerWidth;
+  if (innerWidth == was[0] && Math.abs(innerHeight - was[1]) < 150) return;
+  was = [innerWidth, innerHeight];
   snow();
 });

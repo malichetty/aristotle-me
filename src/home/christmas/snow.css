@@ -4,6 +4,9 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  /* play.js moves these on every frame. Stopped here, or the browser works out every flake again each time */
+  --mx: 0;
+  --my: 0;
   animation: snowing 1.2s backwards;
 }
 @keyframes snowing {
@@ -14,21 +17,6 @@
 /* motion off, or the finished picture: no snow */
 html:not(.live) .snow {
   display: none;
-}
-/* the near flakes move most when he turns */
-.snow div {
-  position: absolute;
-  inset: 0;
-  transform: translateX(calc(var(--mx, 0) * var(--by)));
-}
-.far {
-  --by: -4px;
-}
-.mid {
-  --by: -12px;
-}
-.near {
-  --by: -30px;
 }
 .snow i {
   position: absolute;

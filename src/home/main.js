@@ -139,7 +139,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
   sky.renderOrder = -10;
   s.add(sky);
   /* only in December, so nobody else fetches him, and never in the film */
-  const santa = !FILM && flying() ? (await import('./christmas/santa.js')).makeSanta() : null;
+  const santa = !FILM && flying() ? await import('./christmas/santa.js').then((m) => m.makeSanta()).catch(() => null) : null;
   if (santa) s.add(santa.all);
   const right = new V3(Math.cos(YAW), 0, -Math.sin(YAW)),
     toCam = new V3(Math.sin(YAW), 0, Math.cos(YAW)),
@@ -922,12 +922,12 @@ export async function live({ snd, shapes, look: eye, picture }) {
           q = qf = qm = 1;
         } else {
           q *= 0.86;
-          if (moving) qf = q;
+          if (moving || santa?.flies) qf = q;
           else qm = q;
         }
         slow = calm = 0;
         size();
-      } else if (moving) calm = 0;
+      } else if (moving || santa?.flies) calm = 0;
       /* at rest there is time to be sharp again */ else if (q < qm && slow < 0.03 && ++calm > 40) {
         q = Math.min(qm, q / 0.86);
         calm = 0;

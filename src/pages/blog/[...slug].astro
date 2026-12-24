@@ -97,7 +97,7 @@ const breadcrumbLd = {
 >
   <article class="pb-16 sm:pb-20">
     <header class="band">
-      <div class="max-w-[680px] mx-auto px-[clamp(16px,5vw,24px)] pt-6 sm:pt-12 pb-9 sm:pb-12">
+      <div class="read pt-6 sm:pt-12 pb-9 sm:pb-12">
         <a href="/blog" class="inline-flex items-center gap-1.5 py-2 font-bold hover:underline underline-offset-4 decoration-2">
           <ArrowLeft class="w-4 h-4" />
           All posts
@@ -125,7 +125,7 @@ const breadcrumbLd = {
       </div>
     </header>
 
-    <div class="max-w-[680px] mx-auto px-[clamp(16px,5vw,24px)] pt-10 sm:pt-14">
+    <div class="read pt-10 sm:pt-14">
       <!-- Cover image -->
       {post.data.coverImage && (
         <Image
@@ -141,10 +141,10 @@ const breadcrumbLd = {
     </div>
 
     <!-- Content area: relative wrapper so sticky TOC has height context -->
-    <div class="max-w-[680px] mx-auto px-[clamp(16px,5vw,24px)] relative">
+    <div class="read relative">
       <!-- Desktop sticky TOC (Substack-style), positioned to the left -->
       {tocHeadings.length > 2 && (
-        <div class="hidden xl:block absolute right-full top-0 h-full mr-6">
+        <div class="hidden xl:block absolute right-full top-0 h-full mr-12">
           <div class="sticky top-24 flex items-start" id="toc-desktop">
             <!-- Minimize toggle (dash indicators) -->
             <button
@@ -444,7 +444,7 @@ const breadcrumbLd = {
         document.body.style.overflow = '';
       }
 
-      // The button waits while the title band or the footer is behind it: it would cover the date, or be black on black
+      // The button waits while the title band or the footer is behind it: it would cover the date or the links
       const behind = new Set<Element>();
       const floor = new IntersectionObserver(
         (entries) => {

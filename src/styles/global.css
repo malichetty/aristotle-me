@@ -465,6 +465,11 @@ body {
     margin-inline: auto;
     padding-inline: clamp(16px, 5vw, 64px);
   }
+  /* a column to read, with the sides of .wrap until it is as wide as it gets */
+  .read {
+    width: min(632px, 100% - 2 * clamp(16px, 5vw, 64px));
+    margin-inline: auto;
+  }
 
   .band {
     position: relative;

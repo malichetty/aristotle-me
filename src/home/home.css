@@ -4,9 +4,10 @@
    real   the live 3D is, over the film's last picture
    hold   still silent, and the sound button is big
    me     it has become Aris
+   run    the film is being told: Skip is there
    rest   after the wink: the headline that stays, then the links
-   back   the links don't wait: reached with the keyboard, or the film is stuck
-   cut    a quick fade while it starts over
+   back   the links don't wait: reached with the keyboard, the film is stuck, or it was skipped
+   cut    a quick fade while it starts over, or while Skip jumps to its end. After Skip: over, real, me, rest and back, as after the film
    was    back from another page: the film's last picture and the last words at once, no film. The live 3D comes over it */
 html,
 body {
@@ -119,7 +120,6 @@ main {
   display: grid;
   align-items: end;
   margin-bottom: 0.42em;
-  /* the last one: the widest line ends before the moon (sky.js), where cream letters would be lost */
   font:
     800 min(7.6vw, 14.4vh, (69.4vw - 35.4vh - var(--px)) / 5.9) / 0.92 Bricolage,
     sans-serif;
@@ -139,6 +139,10 @@ main {
 /* the widest one: a little smaller, or it runs into the back of his head as he turns */
 .words .answer {
   font-size: 0.93em;
+}
+/* the one that stays: its long line ends before the moon (sky.js), where cream letters would be lost */
+.words h1 {
+  font-size: min(1em, (69.4vw - 35.4vh - var(--px)) / 7.6);
 }
 .words .small {
   display: block;
@@ -221,7 +225,8 @@ main {
     transform: perspective(3em);
   }
 }
-/* the one that stays: they flip up. Then the short name comes down out of the long one, from the same letters above it */
+/* the one that stays: they flip up. Then the short name comes down out of the long one, from the same letters above it,
+   and the rest of its line follows */
 .live.rest h1 b {
   transform-origin: 50% 88%;
   animation: flip 0.5s calc(0.12s + var(--n) * 26ms) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
@@ -238,24 +243,27 @@ main {
     transform: perspective(3em);
   }
 }
-.live.rest h1 .small i:last-child {
-  transform-origin: 0 0;
-  animation: drop 0.55s 1s cubic-bezier(0.4, 1.35, 0.5, 1) backwards;
+.live.rest h1 .small b {
+  animation-delay: calc(0.6s + var(--n) * 18ms);
 }
-.live.rest h1 .small i:last-child b {
+.live.rest h1 .small i:first-child {
+  transform-origin: 0 0;
+  animation: drop 0.55s 0.82s cubic-bezier(0.4, 1.35, 0.5, 1) backwards;
+}
+.live.rest h1 .small i:first-child b {
   animation: none;
 }
 @keyframes drop {
   0% {
     opacity: 0;
-    transform: translate(-0.86em, -1.49em) scale(1.515);
+    transform: translate(2.33em, -1.49em) scale(1.515);
   }
   1% {
     opacity: 1;
   }
 }
 /* back from another page: they simply stand there */
-.live.was.rest :is(h1 b, h1 .small i:last-child, nav a) {
+.live.was.rest :is(h1 b, h1 .small i:first-child, nav a) {
   animation: none;
 }
 /* the headline for screen readers: whole, not in letters */
@@ -281,12 +289,12 @@ nav {
   pointer-events: none;
 }
 .live.rest:not(.back) nav a {
-  --wait: calc(1.05s + var(--k) * 0.12s);
+  --wait: calc(1.45s + var(--k) * 0.12s);
   animation:
     pop 0.45s var(--wait) cubic-bezier(0.3, 1.7, 0.5, 1) backwards,
     unseen calc(var(--wait) + 0.1s) steps(1);
 }
-/* played again: gone before the statue shows through */
+/* played again: gone before the statue shows through. Skipped: not before the last picture is there */
 .live.cut nav a {
   opacity: 0;
   pointer-events: none;
@@ -310,6 +318,7 @@ nav {
 }
 /* blocks with a side, like the letters. A press pushes them in */
 nav a,
+.skip,
 .sound {
   --deep: 1;
   box-shadow:
@@ -336,6 +345,50 @@ nav a {
   white-space: nowrap;
 }
 
+/* In the corner while the film is told. It stays a moment longer than it is seen, so the second half of a double press
+   doesn't fall on what is behind it */
+.skip {
+  --edge: #7d1408;
+  position: fixed;
+  right: max(var(--px), env(safe-area-inset-right));
+  bottom: var(--py);
+  z-index: 1; /* over Credits, which comes in its place on a phone */
+  display: none;
+  pointer-events: auto;
+  background: var(--ink);
+  color: var(--cream);
+  border: 0;
+  font:
+    700 17px/1.3 'DM Sans',
+    sans-serif;
+  padding: 11px 18px 12px;
+  min-height: 46px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.me .skip {
+  background: var(--cream);
+  color: var(--ink);
+}
+.live .skip {
+  display: block;
+}
+.live:not(.run) .skip,
+.cut .skip {
+  opacity: 0;
+}
+.live:not(.run) .skip {
+  visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0s 0.5s;
+}
+.run .skip {
+  transition:
+    opacity 0.3s,
+    transform 0.12s;
+}
+
 /* Light, so it is found at once: at the top right, and bigger while the statue waits for it */
 .sound {
   position: fixed;
@@ -359,7 +412,7 @@ nav a {
   cursor: pointer;
 }
 /* on the night, and in the finished picture */
-:is(.me .sound, .me nav a, html:not(.live) nav a) {
+:is(.me .sound, .me .skip, .me nav a, html:not(.live) nav a) {
   --edge: #40528f;
 }
 .live .sound {
@@ -439,7 +492,8 @@ nav a {
     z-index: -1;
   }
 }
-@media (max-aspect-ratio: 3/4) {
+/* where Skip stands until then */
+@media (max-aspect-ratio: 120/100) {
   .live:not(.rest) .credits {
     opacity: 0;
     visibility: hidden;
@@ -448,6 +502,7 @@ nav a {
 
 @media (hover: hover) {
   nav a:hover,
+  .skip:hover,
   .sound:hover {
     transform: translate(-2px, -2px);
     --deep: 1.4;
@@ -458,6 +513,7 @@ nav a {
   }
 }
 nav a:active,
+.skip:active,
 .sound:active {
   transform: translate(3px, 2px);
   --deep: 0.4;
@@ -468,6 +524,9 @@ nav a:active,
     padding: 0.62em 1.05em 0.68em;
   }
   .sound {
+    font-size: 1.15vw;
+  }
+  .skip {
     font-size: 1.15vw;
   }
   .hold .sound {
@@ -524,9 +583,14 @@ nav a:active,
   .words .answer {
     font-size: 1em;
   }
-  /* the long name ends before the sound button beside it */
+  /* the long line ends before the sound button beside it */
+  /* his shirt is behind it */
+  .me .skip {
+    background: var(--ink);
+    color: var(--cream);
+  }
   .words h1 {
-    font-size: min(1em, (100vw - 2 * var(--px) - 62px) / 5.72);
+    font-size: min(1em, (100vw - 2 * var(--px) - 62px) / 7.4);
   }
   nav {
     gap: 9px;

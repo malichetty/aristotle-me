@@ -11,6 +11,7 @@ import statueURL from './data/statue.bin?url';
 const root = document.documentElement,
   film = document.querySelector('.film'),
   btn = document.querySelector('.sound'),
+  skip = document.querySelector('.skip'),
   after = (s) => new Promise((go) => setTimeout(go, s * 1000)),
   on = (...names) => root.classList.add(...names),
   off = (...names) => root.classList.remove(...names);
@@ -42,7 +43,7 @@ const picture = () => {
   lost = true;
   snd?.mute();
   film.pause();
-  off('live', 'ready', 'real', 'hold', 'me', 'rest', 'cut', 'was');
+  off('live', 'ready', 'real', 'hold', 'me', 'run', 'rest', 'cut', 'was');
   remember();
   root.style.setProperty('--mx', 0);
   root.style.setProperty('--my', 0);
@@ -136,6 +137,9 @@ const frame = (ts) => {
     if (h != hold) root.classList.toggle('hold', (hold = h));
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
+    /* there is something to skip */
+    const run = !over && t > 0 && t <= WK + 0.75;
+    if (run != root.classList.contains('run')) root.classList.toggle('run', run);
     /* after the wink the second headline makes way for the one that stays, and the links follow it */
     if (t > WK + 0.75 && !root.classList.contains('rest')) {
       on('rest');
@@ -154,6 +158,32 @@ const frame = (ts) => {
   requestAnimationFrame(frame);
 };
 let turn = 0;
+const seek = (s) =>
+  Promise.race([
+    new Promise((go) => {
+      film.addEventListener('seeked', go, { once: true });
+      film.currentTime = s;
+    }),
+    after(0.5),
+  ]);
+/* enough seen: the end at once, as if the film had just finished */
+const leap = async () => {
+  if (over || cutting || lost) return;
+  const id = ++turn;
+  cutting = true;
+  on('cut');
+  await after(0.26);
+  if (id != turn || lost) return;
+  film.pause();
+  await seek(film.duration);
+  if (id != turn || lost) return;
+  over = true;
+  cutting = false;
+  snd.leap(END);
+  on('back');
+  off('cut');
+  wake();
+};
 const again = async () => {
   /* back from another page there is no film yet: it goes like a first visit from here */
   if (!film.dataset.shot)
@@ -176,13 +206,7 @@ const again = async () => {
     if (id != turn || lost) return;
     film.pause();
     film.playbackRate = 1;
-    await Promise.race([
-      new Promise((go) => {
-        film.addEventListener('seeked', go, { once: true });
-        film.currentTime = 0;
-      }),
-      after(0.5),
-    ]);
+    await seek(0);
     if (id != turn || lost) return;
     over = false;
     snd.rewind();
@@ -246,6 +270,7 @@ const start = async () => {
       go();
     }
   });
+  skip.addEventListener('click', leap);
   /* a finger only counts for the browser when it lifts */
   for (const n of ['pointerdown', 'pointerup', 'keydown'])
     addEventListener(n, (e) => {

@@ -1,4 +1,4 @@
-// Santa, his sleigh and two reindeer, drawn flat like the temple. One picture is WIDE by HIGH; step goes from 0 to 1 through
+// Santa, his sleigh and two reindeer, drawn flat like the cypresses. One picture is WIDE by HIGH; step goes from 0 to 1 through
 // one leap of the reindeer. santa.js puts the pictures side by side and lets them fly. Santa's head and arm are pictures of their
 // own, HIM (left, top, width, height), because he waves.
 export const WIDE = 460,

@@ -973,6 +973,19 @@ export async function live({ snd, shapes, look: eye, picture }) {
     clearTimeout(rt);
     rt = setTimeout(size, 60);
   });
+  /* he lives through the film without being drawn */
+  const lived = () => {
+    for (let i = 0; i <= LAST; i++) {
+      t = story(i / 60);
+      clock = i / 60;
+      pose(i ? 1 / 60 : 0);
+    }
+  };
+  const photo = () => {
+    key.shadow.needsUpdate = true;
+    DR(s, cam);
+    return r.domElement.toDataURL('image/png');
+  };
   if (FILM) {
     /* the recorder asks for frame after frame, each a 60th of a second on */
     let i = 0;
@@ -990,19 +1003,22 @@ export async function live({ snd, shapes, look: eye, picture }) {
         t = story(i / 60);
         clock = i / 60;
         pose(i++ ? 1 / 60 : 0);
-        key.shadow.needsUpdate = true;
-        DR(s, cam);
-        return r.domElement.toDataURL('image/png');
+        return photo();
+      },
+      /* the end by itself, on a screen of w by h: a picture `wide` pixels across */
+      end(w, h, wide) {
+        const { x, down, far } = opening(w, h),
+          u = h / far;
+        cast = { w, h, l: (w * x) / u, r: (w * (1 - x)) / u, a: far * (0.5 + down), b: far * (0.5 - down), px: (wide / w) * u };
+        size();
+        lived();
+        return photo();
       },
     };
     return;
   }
   /* he has lived through the film too, so he stands exactly as its last picture shows him */
-  for (let i = 0; i <= LAST; i++) {
-    t = story(i / 60);
-    clock = i / 60;
-    pose(i ? 1 / 60 : 0);
-  }
+  lived();
   /* the graphics card builds its programs on the side, without holding up the page */
   await r.compileAsync(s, cam);
   /* and everything is drawn once, so nothing stutters later. One thing at a time, so a tap on a link still gets through */

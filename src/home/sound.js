@@ -269,6 +269,11 @@ export function makeSound({ FA, FB, ON, UP, WK }, turned) {
       last = 0;
       joined = false;
     },
+    /* skipped to t: what lies between stays silent, and the beat comes in there, or goes on if it plays already */
+    leap(t) {
+      last = t;
+      joined &&= drop && timer > 0;
+    },
     at(t) {
       if (on && !joined) {
         /* come in where the film is: a heartbeat under the statue, silence while the brain flies, the beat once the glasses are on */

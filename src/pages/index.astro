@@ -68,7 +68,7 @@ const websiteLd = {
 };
 ---
 
-<Shell title="Aris" description="I’m Aristotle. I go by Aris." image={share.src}>
+<Shell title="Aris" description="I’m Aristotle too. Aris, if you’re in a hurry." image={share.src}>
   <script is:inline set:html={start} slot="head" />
 
   <picture aria-hidden="true">
@@ -94,13 +94,14 @@ const websiteLd = {
           <Letters words={[['the', 0.7], ['other', 2.7], ['one.', 4.9]]} k={2} n={8} />
         </p>
         <h1>
-          <span class="plain">I’m Aristotle. I go by Aris.</span>
+          <span class="plain">I’m Aristotle too. Aris, if you’re in a hurry.</span>
           <span aria-hidden="true">
-            <Letters words={[['I’m', 0.7], ['Aristotle.', 3.6]]} />
-            <span class="small"><Letters words={[['I', 0.1], ['go', 0.7], ['by', 1.6], ['Aris.', 2.8]]} k={2} n={13} /></span>
+            <Letters words={[['I’m', 0.7], ['Aristotle', 3.5], ['too.', 6.5]]} />
+            <span class="small"><Letters words={[['Aris,', 0.7], ['if', 1.7], ['you’re', 3], ['in', 4.4], ['a', 5], ['hurry.', 6.2]]} k={3} n={16} /></span>
           </span>
         </h1>
       </div>
+      <button class="skip" type="button">Skip</button>
       <nav aria-label="Links">
         <a href="/about" data-face="about" style="--k:0">About</a>
         <a href="/blog" data-face="write" style="--k:1">Writing</a>

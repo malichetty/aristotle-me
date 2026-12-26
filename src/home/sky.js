@@ -1,6 +1,6 @@
 // What stands behind him: the hills of old Greece at sunset, and the same hills at night when the statue has become Aris.
 // Everything is measured from the middle of his head, in units of which `far` (opening.js) fill the screen's height, so the film and the live scene agree on it
-// on every screen. An upright screen has its own arrangement: the hills are lower and the temple stands beside his neck.
+// on every screen. An upright screen has its own arrangement: the hills are lower.
 // uniforms: e where night has come to (from the right, a share of the width), as the screen's shape, hc the middle of his head,
 // far how many units the screen is high, tall 1 for an upright one, tm seconds, look where he looks, ring the flash when the
 // brain lands, box the part of the screen that is drawn, hills their outlines.
@@ -51,15 +51,6 @@ float on(float d){return smoothstep(-px*.7,px*.7,d);}
 float hill(float x,float n){return textureLod(hills,vec2((x-(${FROM.toFixed(1)}))/${WIDE.toFixed(1)},(n+.5)/3.),0.).r+1.7;}
 /* a cypress: x from its trunk, y from the ground, h its height */
 float tree(vec2 p,float h){float t=clamp(p.y/h,0.,1.);return on(h*.115*pow(max(0.,sin(3.1416*pow(t,.62))),.8)-abs(p.x))*on(p.y)*on(h-p.y);}
-vec3 temple(vec3 col,vec2 p,vec3 stone,vec3 light){
-  float W=.86,B=.8,x=abs(p.x);
-  col=mix(col,light,on(W-.05-x)*on(p.y)*on(B-p.y));
-  float s=on(W+.12-x)*on(p.y+1.2)*on(.07-p.y);
-  s=max(s,on(W-x)*on(p.y)*on(B-p.y)*on(.078-abs(fract((p.x+W)/(2.*W)*6.)-.5)*(2.*W)/6.));
-  s=max(s,on(W+.08-x)*on(p.y-B)*on(B+.13-p.y));
-  s=max(s,on(p.y-B-.13)*on((W+.12-x)*.3-(p.y-B-.13)));
-  return mix(col,stone,s);
-}
 void main(){
   /* the edge between day and night is soft, and leans */
   float n=smoothstep(e-.42,e+.42,u.x+(u.y-.5)*.30);
@@ -79,10 +70,9 @@ void main(){
     y1=p.y+look.y*.05-low,y2=p.y+look.y*.08-low,y3=p.y+look.y*.12-low;
   col=mix(col,${mixed('#d02c0d', '#23377a')},on(hill(x1,0.)-3.35-y1));
   vec3 near=${mixed('#94190a', '#182657')},dark=${mixed('#7d1408', '#0e1840')};
-  float tx=mix(-4.85,-2.2,tall),cx=mix(3.7,2.5,tall),gap=mix(.62,.5,tall);
+  float cx=mix(3.7,2.5,tall),gap=mix(.62,.5,tall);
   #define H2(x) (hill(x,1.)-3.75)
   col=mix(col,dark,max(tree(vec2(x2-cx,y2-H2(cx)+.1),2.1),max(tree(vec2(x2-cx-gap,y2-H2(cx+gap)+.1),1.55),tree(vec2(x2-cx+gap*.9,y2-H2(cx-gap*.9)+.1),1.2))));
-  col=temple(col,vec2(x2-tx,y2-H2(tx)-.1)*mix(1.,1.32,tall),dark,${mixed('#ffb45e', '#ff6a2e')});
   col=mix(col,near,on(H2(x2)-y2));
   col=mix(col,${mixed('#560e06', '#0b1230')},on(hill(x3,2.)-5.15-y3));
   /* the brain lands */

@@ -97,7 +97,7 @@ const examples = [
           <ul id="card-row" tabindex="0" aria-label="Cards" class="flex overflow-x-auto snap-x snap-mandatory cursor-pointer select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mine.map(({ image, alt }, i) => (
               <li class="shrink-0 w-full snap-center snap-always">
-                <Image src={image} alt={alt} draggable="false" class="w-full h-auto" widths={[400, 800, 1080]} sizes="(min-width: 432px) 400px, 92vw" loading="eager" fetchpriority={i ? 'low' : 'high'} />
+                <Image src={image} alt={alt} draggable="false" class="w-full h-auto" widths={[400, 800, 1080]} sizes="(min-width: 432px) 400px, 92vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} />
               </li>
             ))}
           </ul>

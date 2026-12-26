@@ -459,8 +459,22 @@ const breadcrumbLd = {
       backdrop?.addEventListener('click', closeSheet);
       closeBtn?.addEventListener('click', closeSheet);
 
+      /* everything below ends with this page: Astro swaps pages without a reload, and the sheet closes if the screen grows
+         to where it isn't shown */
+      const ac = new AbortController(),
+        signal = ac.signal;
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          closeSheet();
+          ac.abort();
+        },
+        { signal },
+      );
+      matchMedia('(min-width: 80rem)').addEventListener('change', (m) => m.matches && closeSheet(), { signal });
+
       document.addEventListener('keydown', (e) => {
-        if (overlay!.getAttribute('aria-hidden') !== 'false') return;
+        if (!overlay!.isConnected || overlay!.getAttribute('aria-hidden') !== 'false') return;
         if (e.key === 'Escape') closeSheet();
         else if (e.key === 'Tab') {
           /* round and round inside the sheet */
@@ -471,7 +485,7 @@ const breadcrumbLd = {
             (e.shiftKey ? last : first).focus();
           }
         }
-      });
+      }, { signal });
 
       // Tapping a link: smooth scroll + close
       sheet.querySelectorAll('a[data-toc-link]').forEach((link) => {

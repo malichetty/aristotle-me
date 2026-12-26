@@ -343,22 +343,27 @@ const start = async () => {
   });
   requestAnimationFrame(frame);
   if (snowing()) import('./christmas/snow.js').catch(() => {}); /* the page is whole without it */
-  film.addEventListener('error', () => over || lost || retry().catch(() => over || picture())); /* skipped meanwhile: the end stays */
+  film.addEventListener('error', () => over || lost || retry().catch(fail));
   if (!root.classList.contains('was')) return begin();
   over = true;
   wake();
 };
-/* a file that doesn't come or can't be played: once more, in the format every browser plays */
-const retry = async () => {
-  if (plain) return picture();
-  plain = true;
-  const name = film.dataset.shot || window.film.name,
-    got = await window.film.get(name, plain);
-  if (over || lost) return;
-  await put(name, got);
-  await words;
-  if (!over) await go();
-};
+/* the film failed: the finished picture, unless it was skipped (or is being skipped) and its end already stands there */
+const fail = () => over || cutting || picture();
+/* a file that doesn't come or can't be played: once more, in the format every browser plays. Two that wait on the same
+   file (a Skip and a replay while it comes) share the one attempt */
+let retrying = null;
+const retry = () =>
+  (retrying ??= (async () => {
+    if (plain) return fail();
+    plain = true;
+    const name = film.dataset.shot || window.film.name,
+      got = await window.film.get(name, plain);
+    if (over || lost) return;
+    await put(name, got);
+    await words;
+    if (!over) await go();
+  })().finally(() => (retrying = null)));
 const begin = async () => {
   if (over) {
     allow();
@@ -381,7 +386,7 @@ const begin = async () => {
   left = 8;
   const id = setInterval(() => {
     if (lost || over || root.classList.contains('ready')) clearInterval(id); /* skipped meanwhile: the end stays */
-    else if (!document.hidden && !--left) picture();
+    else if (!document.hidden && !--left) fail();
   }, 1000);
   words = read();
   await put(window.film.name, window.film.got).catch(retry);
@@ -394,5 +399,5 @@ if (import.meta.env.DEV && location.search == '?film')
 else if (root.classList.contains('live'))
   start().catch((e) => {
     console.error(e);
-    picture();
+    fail();
   });

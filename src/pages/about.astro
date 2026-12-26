@@ -37,6 +37,14 @@ const quotes = [
   },
 ];
 
+/* what he does at RevHealth, kept vague: no product's name, no client, nothing about whom the radar looks for */
+const work = [
+  { what: 'What AI says', line: 'Pharma brands see how AI answers questions about them.' },
+  { what: 'Business intelligence radar', line: 'Our CEO had the idea. We built the software.' },
+  { what: 'Agentic dashboards', line: 'Built to escape the drag and drop.' },
+  { what: 'Pharma signals API', line: 'It feeds the radar.' },
+];
+
 const profilePageLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -72,15 +80,14 @@ const profilePageLd = {
     <div class="wrap">
       <h1 class="big"><Built how="drawn" text="I see how things should work, then I build them." /></h1>
       <div class="says">
-        <p>I'm <strong>Aristotle Malichetty</strong>. You can call me Aris. I went from marketing and analytics to building <mark class="marker">products, APIs and AI&nbsp;agents.</mark></p>
-        <p>I write poems and songs in nature, and watch UFC on weekends.</p>
-        <p><a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
+        <p>I'm <strong>Aristotle Malichetty</strong> (Aris is fine). I came from marketing and analytics, and these days I <mark class="marker">build the tools myself.</mark></p>
+        <p>I write poems and songs in nature. Weekends are fight nights. <a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
       </div>
       <div class="reach">
         <a href={`mailto:${email}`} data-copy-email={email} class="press large">Copy email</a>
         <p class="note-hand" aria-hidden="true">
           <svg viewBox="0 0 48 44"><path d="M45 8C30 2 14 10 4 27M3 13l1 14 13-4"></path></svg>
-          <span>tell me what’s broken</span>
+          <span>what are you working on?</span>
         </p>
         <ul>
           {
@@ -97,12 +104,66 @@ const profilePageLd = {
     </div>
   </section>
 
+  <section class="work">
+    <div class="wrap">
+      <h2>Weekdays, I’m at RevHealth</h2>
+      <ul>
+        {
+          work.map(({ what, line }, i) => (
+            <li>
+              <h3>{what}</h3>
+              <p>{line}</p>
+              <svg viewBox="0 0 160 110" aria-hidden="true">
+                {i === 0 && (
+                  <>
+                    <path class="n" d="M8 8h118v62H52l-22 22V70H8z" />
+                    <path class="c" d="M24 26h52v8H24zM24 46h34v8H24z" />
+                    <path class="o" d="M84 24h30v12H84z" />
+                    <path class="b" d="M64 44h40v12H64z" />
+                  </>
+                )}
+                {i === 1 && (
+                  <>
+                    <circle class="n" cx="70" cy="55" r="50" />
+                    <path class="b" d="M70 55V5A50 50 0 0 1 115 33Z" />
+                    <circle class="ring" cx="70" cy="55" r="33" />
+                    <circle class="ring" cx="70" cy="55" r="16" />
+                    <circle class="o" cx="89" cy="28" r="7" />
+                    <circle class="c" cx="38" cy="62" r="4" />
+                    <circle class="c" cx="60" cy="86" r="4" />
+                    <circle class="c" cx="98" cy="72" r="4" />
+                  </>
+                )}
+                {i === 2 && (
+                  <>
+                    <path class="n" d="M8 8h124v88H8z" />
+                    <path class="c" d="M22 66h14v18H22zM42 50h14v34H42zM62 58h14v26H62z" />
+                    <path class="o" d="M84 22h36v26H84z" />
+                    <path class="b" d="M84 56h36v28H84zM22 22h54v14H22z" />
+                    <path class="hand" d="M112 40l34 32-16 1 9 19-9 4-8-19-10 11z" />
+                  </>
+                )}
+                {i === 3 && (
+                  <>
+                    <path class="wire" d="M58 55H26M94 55h32M76 40V14M76 70v26" />
+                    <path class="o" d="M58 40h36v30H58z" />
+                    <path class="n" d="M8 44h22v22H8zM122 44h22v22h-22zM65 0h22v20H65zM65 90h22v20H65z" />
+                  </>
+                )}
+              </svg>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <section class="said">
     {
       quotes.map(({ before, marked, after, name, role, image }, i) => (
         <div>
           <div class="wrap">
-            {i === 0 && <h2>What it’s like working with me</h2>}
+            {i === 0 && <h2>Sounds better coming from them</h2>}
             <figure>
               <blockquote>
                 {before}<mark class="marker">{marked}</mark>{after}
@@ -165,10 +226,6 @@ const profilePageLd = {
   .says p + p {
     margin-top: 0.75em;
   }
-  /* the question stands on its own, with the most room above it */
-  .says p + p:last-child {
-    margin-top: 1.3em;
-  }
   .says a,
   .reach li a {
     text-decoration: underline;
@@ -192,20 +249,23 @@ const profilePageLd = {
   }
   .reach ul {
     display: flex;
-    gap: 28px;
+    gap: 4px;
     margin-left: auto;
+    margin-right: -14px;
     font-size: 20px;
     font-weight: 700;
   }
   .reach li a {
     display: block;
-    padding-block: 8px;
+    min-width: 44px;
+    padding: 10px 14px;
+    text-align: center;
   }
   /* no room beside the note: the links get their own line */
   @media (max-width: 860px) {
     .reach ul {
       width: 100%;
-      margin-left: 0;
+      margin-left: -14px;
     }
   }
   /* no room beside the button: the note goes under it, and the arrow points up */
@@ -239,6 +299,80 @@ const profilePageLd = {
   @media (prefers-reduced-motion: reduce) {
     .says .marker {
       animation: none;
+    }
+  }
+
+  /* what he builds: a big name, one plain line, one flat drawing */
+  .work {
+    padding-block: clamp(46px, 5.4vw, 80px) clamp(28px, 3.4vw, 50px);
+    background: var(--cream);
+  }
+  .work h2 {
+    margin-bottom: clamp(20px, 2vw, 28px);
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 700;
+  }
+  .work li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) clamp(110px, 12vw, 170px);
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 44px);
+    padding-block: clamp(20px, 2.2vw, 32px);
+    border-top: 3px solid currentColor;
+  }
+  .work h3 {
+    font: 800 clamp(33px, 4.9vw, 72px) / 0.98 var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .work li p {
+    font-size: clamp(18px, 1.8vw, 26px);
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+  .work svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .n {
+    fill: var(--night);
+  }
+  .c {
+    fill: var(--cream);
+  }
+  .o {
+    fill: var(--wall);
+  }
+  .b {
+    fill: var(--sky);
+  }
+  .ring {
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 2;
+    opacity: 0.55;
+  }
+  .hand {
+    fill: var(--ink);
+    stroke: var(--cream);
+    stroke-width: 3;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--night);
+    stroke-width: 7;
+  }
+  @media (max-width: 760px) {
+    .work li {
+      grid-template-columns: minmax(0, 1fr) 84px;
+      row-gap: 8px;
+    }
+    .work li p {
+      grid-column: 1;
+    }
+    .work svg {
+      grid-area: 1 / 2 / 3 / 3;
     }
   }
 

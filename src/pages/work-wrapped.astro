@@ -65,7 +65,7 @@ const examples = [
     <div class="wrap pt-5 sm:pt-8 pb-12 sm:pb-16 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_400px] gap-12 md:gap-16 items-center">
       <div>
         <p class="mb-6"><span class="inline-block -rotate-2 px-3 py-2 bg-[var(--ink)] text-[var(--cream)] font-display text-xl sm:text-2xl leading-none font-bold">Work Wrapped 2026</span></p>
-        <h1 class="big mb-7">You did more this year than you remember.</h1>
+        <h1 class="big mb-7">You did more than you remember.</h1>
         <div class="max-w-[600px] mb-9 space-y-4 text-lg sm:text-xl leading-relaxed text-pretty">
           <p class="font-bold">Get a set of cards and a LinkedIn post that sounds like you.</p>
           <p>Copy the prompt, paste it into your AI, and tell it about your year. It takes about 10 minutes.</p>
@@ -77,12 +77,12 @@ const examples = [
             <Check class="hidden group-data-[copied]:block" />
             <span id="copy-label" data-copy-label aria-live="polite">Copy the prompt</span>
           </button>
-          <button type="button" id="like" hidden aria-pressed="false" class="group press light large">
-            <Heart class="transition-transform group-active:scale-125 group-aria-pressed:fill-[var(--color-accent-solid)] group-aria-pressed:text-[var(--color-accent-solid)]" />
-            <span id="like-label" aria-live="polite">Like it</span>
-          </button>
         </div>
         <p class="mt-5">It’s free, with no sign-up. This site never sees what you tell your AI.</p>
+        <button type="button" id="like" hidden aria-pressed="false" class="group word mt-2 inline-flex items-center gap-2.5 min-h-11!">
+          <Heart class="w-6 h-6 shrink-0 transition-transform group-active:scale-125 group-aria-pressed:fill-current" />
+          <span id="like-label" aria-live="polite">Like it</span>
+        </button>
       </div>
 
       <!-- One card at a time, like an Instagram post -->
@@ -295,8 +295,8 @@ const examples = [
     const show = () => {
       const total = likes.toLocaleString('en-US');
       like.setAttribute('aria-pressed', String(liked));
-      like.setAttribute('aria-label', likes > 0 ? `Like Work Wrapped, ${total} so far` : 'Like it');
-      likeLabel.textContent = likes > 0 ? total : 'Like it';
+      like.setAttribute('aria-label', likes > 0 ? `Like it. ${total} ${likes === 1 ? 'person likes' : 'people like'} this` : 'Like it');
+      likeLabel.textContent = likes > 0 ? `${total} ${likes === 1 ? 'person likes' : 'people like'} this` : 'Like it';
     };
 
     // The heart appears only when the count can be saved

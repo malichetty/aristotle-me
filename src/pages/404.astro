@@ -2,20 +2,63 @@
 // Cloudflare opens the homepage for an unknown address unless the build holds a 404.html
 export const prerender = true;
 import BaseLayout from '@layouts/BaseLayout.astro';
+import wide from '../home/stills/first-wide.webp';
+import phone from '../home/stills/first-phone.webp';
 ---
 
-<BaseLayout
-  title="Page Not Found"
-  description="The page you're looking for doesn't exist."
-  band="red"
->
-  <section class="band red">
-    <div class="wrap pt-[clamp(8px,3vw,40px)] pb-14 sm:pb-20">
-      <h1 class="big text-[clamp(56px,10.3vw,150px)]!">Page not found</h1>
+<BaseLayout title="Page Not Found" description="This page moved, or it never existed." band="red">
+  <section class="band red lost">
+    <!-- the homepage's first picture: he is on the right of the wide one, and low on the phone's -->
+    <picture>
+      <source media="(max-width: 480px)" srcset={phone.src} width={phone.width} height={phone.height} />
+      <img src={wide.src} width={wide.width} height={wide.height} alt="" />
+    </picture>
+    <div class="wrap">
+      <h1 class="big">Nothing here.</h1>
     </div>
   </section>
-  <section class="wrap py-12 sm:py-16">
-    <p class="mb-9 text-lg sm:text-xl max-w-xl">The page you're looking for doesn't exist or has been moved.</p>
-    <a href="/" class="press large">Back to Home</a>
+  <section class="band">
+    <div class="wrap py-12 sm:py-16">
+      <p class="mb-8 text-lg sm:text-xl max-w-xl text-pretty">This page moved, or it never existed. The homepage still works.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/" class="press large">Take me home</a>
+        <a href="/about" class="press light large">About</a>
+        <a href="/blog" class="press light large">Writing</a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .lost {
+    height: clamp(420px, 37.5vw, 640px);
+  }
+  .lost img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 60%;
+  }
+  .lost h1 {
+    max-width: 4.6em;
+    padding-top: clamp(10px, 4vw, 60px);
+    font-size: clamp(56px, 9.4vw, 140px);
+  }
+  /* as tall as it takes for the words to stay above the sun: cream on it can't be read */
+  @media (max-width: 480px) {
+    .lost {
+      height: 148vw;
+    }
+    .lost img {
+      object-position: 50% 100%;
+    }
+    .lost h1 {
+      max-width: none;
+      padding-top: 0;
+      font-size: clamp(40px, 13.2vw, 90px);
+      white-space: nowrap;
+    }
+  }
+</style>

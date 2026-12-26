@@ -11,7 +11,7 @@ He uses Claude Code and Cursor daily to ship software.
 - [I Built My Own Substack in 2 Days](https://aristotle.me/blog/built-my-own-substack): Every decision, mistake, and deleted feature from building aristotle.me with Claude Code.
 
 ## Pages
-- [About](https://aristotle.me/about): Who Aris is, how to reach him, and what clients say.
+- [About](https://aristotle.me/about): Who Aris is, what he builds at RevHealth, how to reach him, and what clients say.
 - [Writing](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
 - [Work Wrapped](https://aristotle.me/work-wrapped): One prompt that turns your year at work into a set of cards and a LinkedIn post.
 

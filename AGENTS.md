@@ -31,8 +31,9 @@ aristotle.me — personal website and blog for Aristotle Malichetty. Astro 5 + K
 
 - `src/pages/index.astro` — homepage: one screen, the 3D page. No site header or footer (`src/home/Shell.astro`)
 - `src/home/` — everything the homepage and `/credits` use (see "Homepage" below)
-- `src/pages/about.astro` — one screen: who he is, what he does when he isn't building (poems and songs, UFC) and his quiz, in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses), then two client quotes, one short line each on a block of color (black, then cream). The lines are the clients' own words cut short, never reworded, and say what an AI can't claim about itself: Aris turned down "complex datasets into clear insights". Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients, current work and tools taken off
-- `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then the posts with big titles
+- `src/pages/about.astro` — one screen: who he is, what he does when he isn't building (poems and songs, UFC) and his quiz, in big text, one button ("Copy email") with a handwritten note, LinkedIn, X and GitHub as plain links (names, no addresses). Then what he builds at RevHealth, four rows of a big name, one plain line and a flat drawing: never a product's name, a client, or whom the radar looks for (Aris: "keep it vague"). Then two client quotes, one short line each on a block of color (black, then cream). The lines are the clients' own words cut short, never reworded, and say what an AI can't claim about itself: Aris turned down "complex datasets into clear insights". Keep it this short ("too much bunch of text", he said of a paragraph of four lines): Aris had the skills, clients and tools taken off, and on 2026-12-26 asked for "a little bit" about the work
+- `src/pages/blog/index.astro` — "Writing": the word across the whole width on orange, then one cream list: date and reading time, title, summary, a black arrow, and the whole row is the link. No pictures and no color per post: Aris said they made every post look like a section of the page
+- `src/pages/blog/[...slug].astro` — a post. His name and no picture beside it (the cartoon and the 3D face both looked awkward to him). Up to a laptop, Contents, Comments and Share are one bar at the bottom
 - `src/pages/work-wrapped.astro` — Work Wrapped: the prompt to copy, his cards, the examples
 - `src/components/Header.astro` — the menu. A phone shows one Menu button, which opens a whole orange screen of links without the page you are on
 - `src/layouts/BaseLayout.astro` — every page but the homepage and `/credits`; `band` is the color behind the header
@@ -82,8 +83,8 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - One mode, no switch. Aris on 2026-12-24: "Why not just have one mode that looks good", and he liked the night blue better than the light blue the pages had. The light blue (`--sky`) is left for small things: "you are here" in the menu, the second button on a band, hover, the marker
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
-- `Sky.astro` is a quieter, still drawing of the homepage's sky, behind the first words: night on About, sunset (`day`) on Writing. No stars between the words
-- The 3D head is on the homepage and nowhere else: on About and Writing Aris found it awkward. No photo of him anywhere
+- `Sky.astro` is a quieter, still drawing of the homepage's sky, behind the first words: night on About, sunset (`day`) on Writing. No stars between the words. No temple, here or on the homepage: Aris took it for a lighthouse and wants it gone everywhere
+- The 3D head is on the homepage. The page for a missing address has its first picture, the statue; on About, Writing and the posts Aris found a head awkward. No photo of him anywhere
 - Icons from `@lucide/astro`
 
 ## Voice & Copy Style

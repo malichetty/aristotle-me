@@ -1,11 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import type { SatoriOptions } from 'satori';
 
 const GOOGLE_FONTS_CSS =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap';
 
 async function loadFonts(): Promise<{ bold: ArrayBuffer; regular: ArrayBuffer }> {
   // Fetch the CSS to extract font URLs
@@ -36,18 +34,11 @@ async function getFonts() {
   return fontCache;
 }
 
-function getAvatarDataUri(): string {
-  const avatarPath = join(process.cwd(), 'public/images/avatar.png');
-  const buffer = readFileSync(avatarPath);
-  return `data:image/png;base64,${buffer.toString('base64')}`;
-}
-
 export async function generateOgImage(
   title: string,
   description?: string,
 ): Promise<Buffer> {
   const fonts = await getFonts();
-  const avatarUri = getAvatarDataUri();
 
   const opts: SatoriOptions = {
     width: 1200,
@@ -56,7 +47,7 @@ export async function generateOgImage(
       {
         name: 'Bricolage Grotesque',
         data: fonts.bold,
-        weight: 700,
+        weight: 800,
         style: 'normal',
       },
       {
@@ -77,47 +68,16 @@ export async function generateOgImage(
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: description ? 'space-between' : 'center',
-          ...(description ? {} : { gap: '48px' }),
+          justifyContent: 'space-between',
           background: '#15224a',
           padding: '64px 72px',
         },
         children: [
-          // Top: Author byline (avatar + site name together)
           {
             type: 'div',
             props: {
-              style: {
-                display: 'flex',
-                alignItems: 'center',
-                gap: '16px',
-              },
-              children: [
-                {
-                  type: 'img',
-                  props: {
-                    src: avatarUri,
-                    width: 52,
-                    height: 52,
-                    style: {
-                      borderRadius: '50%',
-                    },
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontSize: 28,
-                      fontFamily: 'Bricolage Grotesque',
-                      fontWeight: 700,
-                      color: '#fff3e4',
-                      letterSpacing: '-0.01em',
-                    },
-                    children: 'aristotle.me',
-                  },
-                },
-              ],
+              style: { fontSize: 38, fontFamily: 'Bricolage Grotesque', fontWeight: 800, color: '#fff3e4', letterSpacing: '-0.03em' },
+              children: 'aristotle.me',
             },
           },
           // Title + description area — pushed to bottom
@@ -133,14 +93,13 @@ export async function generateOgImage(
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: description
-                        ? (title.length > 60 ? 48 : title.length > 40 ? 56 : 64)
-                        : (title.length > 60 ? 56 : title.length > 40 ? 64 : 72),
+                      fontSize: title.length > 60 ? 80 : title.length > 14 ? 96 : 190,
                       fontFamily: 'Bricolage Grotesque',
-                      fontWeight: 700,
+                      fontWeight: 800,
                       color: '#fff3e4',
-                      lineHeight: 1.15,
-                      letterSpacing: '-0.02em',
+                      lineHeight: 1,
+                      letterSpacing: '-0.045em',
+                      textShadow: '2px 1px 0 #40528f, 4px 2px 0 #40528f, 5px 3px 0 #40528f',
                     },
                     children: title,
                   },
@@ -151,12 +110,12 @@ export async function generateOgImage(
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: 28,
+                            fontSize: 34,
                             fontFamily: 'Bricolage Grotesque',
                             fontWeight: 400,
                             color: '#fff3e4',
-                            lineHeight: 1.45,
-                            marginTop: '20px',
+                            lineHeight: 1.35,
+                            marginTop: '28px',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             display: '-webkit-box',

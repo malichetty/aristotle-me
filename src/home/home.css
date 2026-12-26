@@ -129,8 +129,11 @@ main {
     sans-serif;
   letter-spacing: -0.04em;
   --eye: 6;
-  transform: perspective(8em) rotateY(calc(var(--mx) * 12deg)) rotateX(calc(var(--my) * -8deg))
-    translate(calc(var(--mx) * 0.05em), calc(var(--my) * -0.03em));
+  /* turned about its left edge, which stays over the links' (Aris saw About stick out to the left of the words). Only its
+     far end leans back, toward a cursor on the left: leaning forward it would grow into the moon */
+  transform-origin: 0 50%;
+  transform: perspective(8em) rotateY(calc(max(var(--mx) * -1, 0) * 9deg)) rotateX(calc(var(--my) * -8deg))
+    translateY(calc(var(--my) * -0.03em));
 }
 .words > * {
   grid-area: 1 / 1;

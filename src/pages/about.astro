@@ -37,12 +37,11 @@ const quotes = [
   },
 ];
 
-/* what he does at RevHealth, kept vague: no product's name, no client, nothing about whom the radar looks for */
+/* the kinds of work he does, never a project: those change, and he always gets new ones */
 const work = [
-  { what: 'What AI says', line: 'Pharma brands see how AI answers questions about them.' },
-  { what: 'Business intelligence radar', line: 'Our CEO had the idea. We built the software.' },
-  { what: 'Agentic dashboards', line: 'Built to escape the drag and drop.' },
-  { what: 'Pharma signals API', line: 'It feeds the radar.' },
+  { what: 'Analytics', line: 'Where the money went, and what it brought back.' },
+  { what: 'Dashboards', line: 'Every channel on one screen, no drag and drop.' },
+  { what: 'New products', line: 'Someone’s idea, shipped as software people use.' },
 ];
 
 const profilePageLd = {
@@ -106,48 +105,36 @@ const profilePageLd = {
 
   <section class="work">
     <div class="wrap">
-      <h2>Weekdays, I’m at RevHealth</h2>
+      <h2>The rest of my week</h2>
       <ul>
         {
           work.map(({ what, line }, i) => (
             <li>
               <h3>{what}</h3>
               <p>{line}</p>
-              <svg viewBox="0 0 160 110" aria-hidden="true">
+              <svg viewBox="0 0 144 110" aria-hidden="true">
                 {i === 0 && (
                   <>
-                    <path class="n" d="M8 8h118v62H52l-22 22V70H8z" />
-                    <path class="c" d="M24 26h52v8H24zM24 46h34v8H24z" />
-                    <path class="o" d="M84 24h30v12H84z" />
-                    <path class="b" d="M64 44h40v12H64z" />
+                    <path class="n" d="M8 70h26v32H8zM42 50h26v52H42zM76 58h26v44H76z" />
+                    <path class="o" d="M110 8h26v94h-26z" />
+                    <path class="b" d="M8 58h26v12H8zM42 38h26v12H42zM76 46h26v12H76z" />
                   </>
                 )}
                 {i === 1 && (
                   <>
-                    <circle class="n" cx="70" cy="55" r="50" />
-                    <path class="b" d="M70 55V5A50 50 0 0 1 115 33Z" />
-                    <circle class="ring" cx="70" cy="55" r="33" />
-                    <circle class="ring" cx="70" cy="55" r="16" />
-                    <circle class="o" cx="89" cy="28" r="7" />
-                    <circle class="c" cx="38" cy="62" r="4" />
-                    <circle class="c" cx="60" cy="86" r="4" />
-                    <circle class="c" cx="98" cy="72" r="4" />
+                    <path class="n" d="M8 8h128v94H8z" />
+                    <path class="c" d="M22 68h14v20H22zM42 52h14v36H42zM62 60h14v28H62z" />
+                    <path class="o" d="M88 22h34v28H88z" />
+                    <path class="b" d="M88 58h34v30H88zM22 22h54v14H22z" />
                   </>
                 )}
                 {i === 2 && (
                   <>
-                    <path class="n" d="M8 8h124v88H8z" />
-                    <path class="c" d="M22 66h14v18H22zM42 50h14v34H42zM62 58h14v26H62z" />
-                    <path class="o" d="M84 22h36v26H84z" />
-                    <path class="b" d="M84 56h36v28H84zM22 22h54v14H22z" />
-                    <path class="hand" d="M112 40l34 32-16 1 9 19-9 4-8-19-10 11z" />
-                  </>
-                )}
-                {i === 3 && (
-                  <>
-                    <path class="wire" d="M58 55H26M94 55h32M76 40V14M76 70v26" />
-                    <path class="o" d="M58 40h36v30H58z" />
-                    <path class="n" d="M8 44h22v22H8zM122 44h22v22h-22zM65 0h22v20H65zM65 90h22v20H65z" />
+                    <path class="n" d="M8 8h128v94H8z" />
+                    <path class="c" d="M8 26h128v3H8zM24 42h60v9H24zM24 58h42v9H24z" />
+                    <path class="b" d="M96 42h26v25H96z" />
+                    <path class="o" d="M24 76h46v14H24z" />
+                    <path class="hand" d="M62 80l34 32-16 1 9 19-9 4-8-19-10 11z" transform="translate(27 14) scale(.78)" />
                   </>
                 )}
               </svg>
@@ -303,7 +290,7 @@ const profilePageLd = {
     }
   }
 
-  /* what he builds: a big name, one plain line, one flat drawing */
+  /* what he does: a big name, one plain line, one flat drawing */
   .work {
     padding-block: clamp(46px, 5.4vw, 80px) clamp(28px, 3.4vw, 50px);
     background: var(--cream);
@@ -348,21 +335,10 @@ const profilePageLd = {
   .b {
     fill: var(--sky);
   }
-  .ring {
-    fill: none;
-    stroke: var(--cream);
-    stroke-width: 2;
-    opacity: 0.55;
-  }
   .hand {
     fill: var(--ink);
     stroke: var(--cream);
     stroke-width: 3;
-  }
-  .wire {
-    fill: none;
-    stroke: var(--night);
-    stroke-width: 7;
   }
   @media (max-width: 760px) {
     .work li {

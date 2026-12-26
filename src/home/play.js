@@ -26,6 +26,7 @@ let snd,
   hold = false,
   plain = false /* the format every browser plays */,
   left = 8 /* seconds of patience until the film shows */,
+  patience = 0 /* the clock that counts them: one at a time */,
   woken = -9e9 /* when a press last started the film */,
   stuck = 0 /* seconds the film has stood still */,
   words /* settles when the first words have been read */,
@@ -343,7 +344,11 @@ const start = async () => {
   });
   requestAnimationFrame(frame);
   if (snowing()) import('./christmas/snow.js').catch(() => {}); /* the page is whole without it */
-  film.addEventListener('error', () => over || lost || retry().catch(fail));
+  film.addEventListener('error', () => {
+    /* skipped: nothing to do now, but Play with sound fetches the format every browser plays */
+    if (over) plain = true;
+    else if (!lost) retry().catch(fail);
+  });
   if (!root.classList.contains('was')) return begin();
   over = true;
   wake();
@@ -359,6 +364,8 @@ const retry = () =>
     plain = true;
     const name = film.dataset.shot || window.film.name,
       got = await window.film.get(name, plain);
+    /* skipped meanwhile: kept for Play with sound, which would otherwise wait on the file that failed */
+    if (over && !film.dataset.shot) window.film.got = Promise.resolve(got);
     if (over || lost) return;
     await put(name, got);
     await words;
@@ -384,10 +391,11 @@ const begin = async () => {
   }
   /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
   left = 8;
-  const id = setInterval(() => {
+  clearInterval(patience);
+  const id = (patience = setInterval(() => {
     if (lost || over || root.classList.contains('ready')) clearInterval(id); /* skipped meanwhile: the end stays */
     else if (!document.hidden && !--left) fail();
-  }, 1000);
+  }, 1000));
   words = read();
   await put(window.film.name, window.film.got).catch(retry);
   await words;

@@ -198,10 +198,13 @@ const again = async () => {
     name = which();
   cutting = true;
   /* the phone was turned since: the shot for it, if it is quick. The old one covers the screen too */
-  const other =
-    name != film.dataset.shot &&
-    (await Promise.race([window.film.get(name, plain), after(1.5)]).catch(() => null));
+  /* a film that broke and was skipped while it was fetched again can't play: a fresh copy, or the finished picture */
+  const broken = !!film.error,
+    other =
+      (name != film.dataset.shot || broken) &&
+      (await Promise.race([window.film.get(name, plain), after(1.5)]).catch(() => null));
   if (id != turn || lost) return;
+  if (broken && !other) return picture();
   on('cut');
   await after(0.26);
   try {
@@ -333,13 +336,14 @@ const start = async () => {
   });
   film.addEventListener('playing', () => reading || on('ready'));
   film.addEventListener('ended', () => {
+    if (over || cutting) return; /* skipped or replayed meanwhile: that ending is the one that counts */
     over = true;
     snd.at(END);
     wake();
   });
   requestAnimationFrame(frame);
   if (snowing()) import('./christmas/snow.js').catch(() => {}); /* the page is whole without it */
-  film.addEventListener('error', () => over || lost || retry().catch(picture));
+  film.addEventListener('error', () => over || lost || retry().catch(() => over || picture())); /* skipped meanwhile: the end stays */
   if (!root.classList.contains('was')) return begin();
   over = true;
   wake();

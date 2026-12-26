@@ -380,11 +380,14 @@ nav a {
 .live .skip {
   display: block;
 }
+/* once the links are out (keyboard, a stuck film), Skip would cover About: it goes, unless it is the one being pressed */
 .live:not(.run) .skip,
+.back .skip:not(:focus-visible),
 .cut .skip {
   opacity: 0;
 }
-.live:not(.run) .skip {
+.live:not(.run) .skip,
+.back .skip:not(:focus-visible) {
   visibility: hidden;
   transition:
     opacity 0.15s,
@@ -497,13 +500,6 @@ nav a {
     inset: 10px 8px;
     background: var(--night);
     z-index: -1;
-  }
-}
-/* where Skip stands until then */
-@media (max-aspect-ratio: 120/100) {
-  .live:not(.rest) .credits {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 
@@ -622,12 +618,12 @@ nav a:active,
   .live:not(.hold) .sound .speaker {
     display: block;
   }
-  /* the bar stands where the links will be, and Skip waits for it to go */
+  /* the bar stands where the links will be, and Skip under it until it goes: the bar is 53px (20px letters, 27px padding) */
   .hold:not(.back) nav {
     position: absolute;
   }
   .hold .skip {
-    visibility: hidden;
+    top: calc(clamp(8px, 4vh - 14px, 20px) + 53px + 14px);
   }
   .hold .sound {
     position: static;

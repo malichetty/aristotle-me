@@ -353,12 +353,15 @@ const breadcrumbLd = {
 
   <!-- TOC scripts -->
   <script>
-    /* the page doesn't move when the keyboard lands on something the bar at the bottom covers: move it here */
+    /* the page doesn't move when the keyboard lands on something already on the screen but under the bar at the bottom: move it
+       here. Something further down the browser scrolls to by itself (scroll-padding-bottom below) */
     document.addEventListener('focusin', (e) => {
       const bar = document.querySelector('.post-bar')?.getBoundingClientRect();
-      if (!bar?.height || !(e.target instanceof Element) || e.target.closest('.post-bar')) return;
-      const below = e.target.getBoundingClientRect().bottom - bar.top;
-      if (below > 0) scrollBy({ top: below + 16 });
+      /* the keyboard only: a mouse press would move the link away before the click lands */
+      if (!bar?.height || !(e.target instanceof Element) || !e.target.matches(':focus-visible')) return;
+      if (e.target.closest('.post-bar, [role=dialog]')) return;
+      const at = e.target.getBoundingClientRect();
+      if (at.top < bar.bottom && at.bottom > bar.top) scrollBy({ top: at.bottom - bar.top + 16 });
     });
 
     function setupTocHighlight() {

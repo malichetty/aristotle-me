@@ -1,8 +1,8 @@
 # aristotle.me
 
-> Personal website and blog of Aristotle (Aris) Malichetty. Marketing analyst, product builder, and developer who builds with AI. Writes about building SaaS products, marketing analytics, AI-powered development, and lessons from shipping fast.
+> Personal website and blog of Aristotle (Aris) Malichetty. He works in analytics and builds dashboards and products with AI. Writes about building SaaS products, analytics, AI-powered development, and lessons from shipping fast.
 
-Aris has a Master's in Business Analytics from the University of New Haven. He started in marketing and analytics and now builds products, dashboards, APIs and AI agents.
+Aris has a Master's in Business Analytics from the University of New Haven. He tracks data, builds dashboards people actually like to open, and builds products that solve problems for himself and his clients.
 
 He uses Claude Code and Cursor daily to ship software.
 

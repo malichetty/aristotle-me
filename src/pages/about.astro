@@ -53,13 +53,13 @@ const profilePageLd = {
     alternateName: 'Aris',
     url: 'https://aristotle.me',
     image: 'https://aristotle.me/og/about.png',
-    jobTitle: 'Marketing Analyst & Product Builder',
-    description: 'Started in marketing and analytics. Builds products, dashboards, APIs and AI agents.',
+    jobTitle: 'Analyst & Product Builder',
+    description: 'Tracks data, builds dashboards, and builds products that solve problems for himself and his clients.',
     alumniOf: {
       '@type': 'EducationalOrganization',
       name: 'University of New Haven',
     },
-    knowsAbout: ['Marketing Analytics', 'Product Development', 'AI Development', 'Data Visualization'],
+    knowsAbout: ['Analytics', 'Product Development', 'AI Development', 'Data Visualization'],
     sameAs: [
       'https://linkedin.com/in/aristotlem',
       'https://github.com/malichetty',
@@ -79,8 +79,10 @@ const profilePageLd = {
     <div class="wrap">
       <h1 class="big"><Built how="drawn" text="I see how things should work, then I build them." /></h1>
       <div class="says">
-        <p>I'm <strong>Aristotle Malichetty</strong> (Aris is fine). I came from marketing and analytics, and these days I <mark class="marker">build the tools myself.</mark></p>
-        <p>I write poems and songs in nature. Weekends are fight nights. <a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
+        <!-- his own words, 2026-12-26, with only the grammar tidied. The question opens his UFC quiz -->
+        <p>Hey, I'm <strong>Aristotle</strong> (but you can call me Aris). I track data and build dashboards people actually like to open first thing Monday morning. I also build products that solve the problems my clients and I face, <mark class="marker">in a better way.</mark></p>
+        <p>I like to write poems and songs when I'm outdoors or inspired, and I watch UFC on weekends (I'm not violent, I promise).</p>
+        <p><a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">So, are you team McGregor or Khabib?</a></p>
       </div>
       <div class="reach">
         <a href={`mailto:${email}`} data-copy-email={email} class="press large">Copy email</a>
@@ -170,22 +172,22 @@ const profilePageLd = {
 
 <style>
   .top .wrap {
-    padding-block: clamp(8px, 3vw, 40px) clamp(44px, 5.4vw, 80px);
+    padding-block: clamp(8px, 1.6vw, 40px) clamp(44px, 5.4vw, 80px);
   }
   .top h1 {
     font-size: clamp(44px, 8.6vw, 132px);
   }
   /* no wider, or a line ends on the moon (Sky.astro). Safari breaks these lines later than Chrome */
   .says {
-    max-width: 29.5em;
-    margin-top: clamp(24px, 2.6vw, 42px);
-    font-size: clamp(21px, 2.2vw, 34px);
+    max-width: 32em;
+    margin-top: clamp(24px, 2.4vw, 42px);
+    font-size: clamp(21px, 1.95vw, 32px);
     line-height: 1.36;
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
   .says p + p {
-    margin-top: 0.75em;
+    margin-top: 0.65em;
   }
   .says a,
   .reach li a {

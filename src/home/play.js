@@ -137,8 +137,8 @@ const frame = (ts) => {
     if (h != hold) root.classList.toggle('hold', (hold = h));
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
-    /* there is something to skip */
-    const run = !over && t > 0 && t <= WK + 0.75;
+    /* there is something to skip, from the first words on: a film that is slow to come or refused is skipped too */
+    const run = !over && t <= WK + 0.75;
     if (run != root.classList.contains('run')) root.classList.toggle('run', run);
     /* after the wink the second headline makes way for the one that stays, and the links follow it */
     if (t > WK + 0.75 && !root.classList.contains('rest')) {
@@ -380,13 +380,13 @@ const begin = async () => {
   /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
   left = 8;
   const id = setInterval(() => {
-    if (lost || root.classList.contains('ready')) clearInterval(id);
+    if (lost || over || root.classList.contains('ready')) clearInterval(id); /* skipped meanwhile: the end stays */
     else if (!document.hidden && !--left) picture();
   }, 1000);
   words = read();
   await put(window.film.name, window.film.got).catch(retry);
   await words;
-  await go();
+  if (!over) await go(); /* skipped while it came: it stays still under the end */
   fetchShapes();
 };
 if (import.meta.env.DEV && location.search == '?film')

@@ -175,12 +175,14 @@ const leap = async () => {
   await after(0.26);
   if (id != turn || lost) return;
   film.pause();
-  await seek(film.duration);
+  /* the file broke, or a second one is on its way (retry): no last picture in it to stop at */
+  if (film.duration > 0) await seek(film.duration);
   if (id != turn || lost) return;
+  if (film.error || !(film.duration - film.currentTime < 0.1)) return picture();
   over = true;
   cutting = false;
   snd.leap(END);
-  on('back');
+  on('back', 'leapt');
   off('cut');
   wake();
 };
@@ -211,7 +213,7 @@ const again = async () => {
     over = false;
     snd.rewind();
     real?.straight();
-    off('real', 'rest', 'back', 'me', 'cut');
+    off('real', 'rest', 'back', 'leapt', 'me', 'cut');
     if (document.querySelector('nav').contains(document.activeElement)) on('back');
     cutting = false;
     await (words = read());
@@ -345,9 +347,12 @@ const start = async () => {
 const retry = async () => {
   if (plain) return picture();
   plain = true;
-  await put(film.dataset.shot || window.film.name);
+  const name = film.dataset.shot || window.film.name,
+    got = await window.film.get(name, plain);
+  if (over || lost) return;
+  await put(name, got);
   await words;
-  await go();
+  if (!over) await go();
 };
 const begin = async () => {
   if (over) {

@@ -93,7 +93,7 @@ export async function generateOgImage(
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: title.length > 60 ? 80 : title.length > 14 ? 96 : 190,
+                      fontSize: title.length > 60 ? 80 : title.length > 14 ? 96 : title.length > 9 ? 140 : 190,
                       fontFamily: 'Bricolage Grotesque',
                       fontWeight: 800,
                       color: '#fff3e4',

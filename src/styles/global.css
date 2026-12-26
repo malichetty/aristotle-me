@@ -12,7 +12,17 @@
 }
 @font-face {
   font-family: "DM Sans stand-in";
+  font-weight: 400;
   src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 103.1%;
+  ascent-override: 96%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans stand-in";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
   size-adjust: 103.1%;
   ascent-override: 96%;
   descent-override: 30.1%;

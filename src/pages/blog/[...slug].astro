@@ -206,7 +206,7 @@ const breadcrumbLd = {
             <a href="https://github.com/malichetty" target="_blank" rel="noopener noreferrer" class="word inline-flex items-center">GitHub</a>
           </p>
         </div>
-        <button type="button" data-share-trigger class="press" aria-label="Share this post"><Share2 />Share</button>
+        <button type="button" data-share-trigger class="press max-xl:hidden!" aria-label="Share this post"><Share2 />Share</button>
       </div>
 
       <!-- Comments -->
@@ -577,6 +577,12 @@ const breadcrumbLd = {
   @media (min-width: 1280px) {
     .post-bar {
       display: none;
+    }
+  }
+  /* what the keyboard moves to stops above the bar, not behind it */
+  @media (max-width: 1279.98px) {
+    :global(html) {
+      scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
   }
 </style>

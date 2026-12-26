@@ -262,8 +262,8 @@ main {
     opacity: 1;
   }
 }
-/* back from another page: they simply stand there */
-.live.was.rest :is(h1 b, h1 .small i:first-child, nav a) {
+/* back from another page, or skipped: they simply stand there */
+.live:is(.was, .leapt).rest :is(h1 b, h1 .small i:first-child, nav a) {
   animation: none;
 }
 /* the headline for screen readers: whole, not in letters */
@@ -365,10 +365,6 @@ nav a {
   min-height: 46px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-.me .skip {
-  background: var(--cream);
-  color: var(--ink);
 }
 .live .skip {
   display: block;
@@ -584,11 +580,6 @@ nav a:active,
     font-size: 1em;
   }
   /* the long line ends before the sound button beside it */
-  /* his shirt is behind it */
-  .me .skip {
-    background: var(--ink);
-    color: var(--cream);
-  }
   .words h1 {
     font-size: min(1em, (100vw - 2 * var(--px) - 62px) / 7.4);
   }

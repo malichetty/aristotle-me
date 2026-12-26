@@ -10,7 +10,7 @@ import phone from '../home/stills/first-phone.webp';
   <section class="band red lost">
     <!-- the homepage's first picture: he is on the right of the wide one, and low on the phone's -->
     <picture>
-      <source media="(max-width: 480px)" srcset={phone.src} width={phone.width} height={phone.height} />
+      <source media="(max-width: 640px)" srcset={phone.src} width={phone.width} height={phone.height} />
       <img src={wide.src} width={wide.width} height={wide.height} alt="" />
     </picture>
     <div class="wrap">
@@ -47,7 +47,7 @@ import phone from '../home/stills/first-phone.webp';
     font-size: clamp(56px, 9.4vw, 140px);
   }
   /* as tall as it takes for the words to stay above the sun: cream on it can't be read */
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .lost {
       height: 148vw;
     }

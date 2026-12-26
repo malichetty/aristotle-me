@@ -7,7 +7,8 @@
    run    the film is being told: Skip is there
    rest   after the wink: the headline that stays, then the links
    back   the links don't wait: reached with the keyboard, the film is stuck, or it was skipped
-   cut    a quick fade while it starts over, or while Skip jumps to its end. After Skip: over, real, me, rest and back, as after the film
+   leapt  it was skipped: the last headline and the links stand there at once, as for "was"
+   cut    a quick fade while it starts over, or while Skip jumps to its end. After Skip: real, me, rest, back and leapt, as after the film
    was    back from another page: the film's last picture and the last words at once, no film. The live 3D comes over it */
 html,
 body {
@@ -178,6 +179,10 @@ main {
     opacity 0.15s;
   transition-delay: calc(var(--k) * 7ms);
 }
+/* skipped: the words before it go at once, or two headlines lie on top of each other for a moment */
+.live.leapt :is(.him, .answer) i {
+  transition: none;
+}
 /* Letters come in one by one (--n), each headline in its own way */
 .words b {
   display: inline-block;
@@ -345,14 +350,17 @@ nav a {
   white-space: nowrap;
 }
 
-/* In the corner while the film is told. It stays a moment longer than it is seen, so the second half of a double press
-   doesn't fall on what is behind it */
+/* Where the links will be while the film is told, so it is never on his shirt. It stays a moment longer than it is seen,
+   so the second half of a double press doesn't fall on what is behind it */
+.go {
+  position: relative;
+}
 .skip {
   --edge: #7d1408;
-  position: fixed;
-  right: max(var(--px), env(safe-area-inset-right));
-  bottom: var(--py);
-  z-index: 1; /* over Credits, which comes in its place on a phone */
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1; /* over the links, which aren't there yet */
   display: none;
   pointer-events: auto;
   background: var(--ink);
@@ -611,9 +619,12 @@ nav a:active,
   .live:not(.hold) .sound .speaker {
     display: block;
   }
-  /* the bar stands where the links will be */
+  /* the bar stands where the links will be, and Skip waits for it to go */
   .hold:not(.back) nav {
     position: absolute;
+  }
+  .hold .skip {
+    visibility: hidden;
   }
   .hold .sound {
     position: static;

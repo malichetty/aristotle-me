@@ -353,6 +353,14 @@ const breadcrumbLd = {
 
   <!-- TOC scripts -->
   <script>
+    /* the page doesn't move when the keyboard lands on something the bar at the bottom covers: move it here */
+    document.addEventListener('focusin', (e) => {
+      const bar = document.querySelector('.post-bar')?.getBoundingClientRect();
+      if (!bar?.height || !(e.target instanceof Element) || e.target.closest('.post-bar')) return;
+      const below = e.target.getBoundingClientRect().bottom - bar.top;
+      if (below > 0) scrollBy({ top: below + 16 });
+    });
+
     function setupTocHighlight() {
       const tocLinks = document.querySelectorAll('[data-toc-link]');
       if (!tocLinks.length) return;
@@ -574,13 +582,14 @@ const breadcrumbLd = {
       color: var(--ink);
     }
   }
-  @media (min-width: 1280px) {
+  /* in rem, like Tailwind's xl that shows Contents and Share instead: with bigger letters both switch together */
+  @media (min-width: 80rem) {
     .post-bar {
       display: none;
     }
   }
   /* what the keyboard moves to stops above the bar, not behind it */
-  @media (max-width: 1279.98px) {
+  @media (max-width: 79.99rem) {
     :global(html) {
       scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }

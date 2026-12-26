@@ -178,7 +178,8 @@ const leap = async () => {
   /* the file broke, or a second one is on its way (retry): no last picture in it to stop at */
   if (film.duration > 0) await seek(film.duration);
   if (id != turn || lost) return;
-  if (film.error || !(film.duration - film.currentTime < 0.1)) return picture();
+  /* still on its way to the end, or stuck there: the finished picture rather than an early one under the last words */
+  if (film.error || film.seeking || !(film.duration - film.currentTime < 0.1)) return picture();
   over = true;
   cutting = false;
   snd.leap(END);

@@ -380,14 +380,15 @@ nav a {
 .live .skip {
   display: block;
 }
-/* once the links are out (keyboard, a stuck film), Skip would cover About: it goes, unless it is the one being pressed */
 .live:not(.run) .skip,
-.back .skip:not(:focus-visible),
 .cut .skip {
   opacity: 0;
 }
-.live:not(.run) .skip,
+/* once the links are out (keyboard, a stuck film), Skip would cover About: it goes at once, unless it is the one being pressed */
 .back .skip:not(:focus-visible) {
+  visibility: hidden;
+}
+.live:not(.run) .skip {
   visibility: hidden;
   transition:
     opacity 0.15s,

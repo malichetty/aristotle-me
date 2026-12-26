@@ -426,6 +426,7 @@ const breadcrumbLd = {
       const backdrop = document.getElementById('mobile-toc-backdrop');
       const sheet = document.getElementById('mobile-toc-sheet');
       const closeBtn = document.getElementById('mobile-toc-close');
+      const bar = document.getElementById('post-bar');
 
       if (!btn || !overlay || !sheet) return;
 
@@ -437,6 +438,9 @@ const breadcrumbLd = {
         sheet!.classList.remove('mobile-toc-sheet-hidden');
         btn!.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
+        /* the keyboard goes into the sheet and stays there; the bar under it can't be reached */
+        bar?.setAttribute('inert', '');
+        closeBtn?.focus({ preventScroll: true });
       }
 
       function closeSheet() {
@@ -447,6 +451,8 @@ const breadcrumbLd = {
         sheet!.classList.add('mobile-toc-sheet-hidden');
         btn!.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        bar?.removeAttribute('inert');
+        if (overlay!.contains(document.activeElement)) btn!.focus({ preventScroll: true });
       }
 
       btn.addEventListener('click', openSheet);
@@ -454,8 +460,16 @@ const breadcrumbLd = {
       closeBtn?.addEventListener('click', closeSheet);
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay!.getAttribute('aria-hidden') === 'false') {
-          closeSheet();
+        if (overlay!.getAttribute('aria-hidden') !== 'false') return;
+        if (e.key === 'Escape') closeSheet();
+        else if (e.key === 'Tab') {
+          /* round and round inside the sheet */
+          const stops = [...sheet!.querySelectorAll<HTMLElement>('a[href], button')];
+          const first = stops[0], last = stops[stops.length - 1];
+          if (e.shiftKey ? document.activeElement === first || !sheet!.contains(document.activeElement) : document.activeElement === last) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          }
         }
       });
 

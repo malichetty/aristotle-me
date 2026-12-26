@@ -7,9 +7,8 @@
    run    the film is being told: Skip is there
    rest   after the wink: the headline that stays, then the links
    back   the links don't wait: reached with the keyboard, the film is stuck, or it was skipped
-   leapt  it was skipped: the last headline and the links stand there at once, as for "was"
-   cut    a quick fade while it starts over, or while Skip jumps to its end. After Skip: real, me, rest, back and leapt, as after the film
-   was    back from another page: the film's last picture and the last words at once, no film. The live 3D comes over it */
+   cut    a quick fade while it starts over, or while Skip goes to the end
+   was    back from another page, or skipped: the film's last picture (a still) and the last words at once. The live 3D comes over it */
 html,
 body {
   height: 100%;
@@ -67,10 +66,14 @@ html:not(.live) .open,
   opacity: 1;
   transition: opacity 0.2s;
 }
-/* back from another page: the film's last picture, where the film would stand (index.astro) */
+/* back from another page, or skipped: the film's last picture, where the film would stand (index.astro). A skipped film stops
+   wherever it was, under it */
 .was .films {
   opacity: 1;
   background: var(--last) no-repeat;
+}
+.was .film {
+  visibility: hidden;
 }
 html:not(.live) .films {
   display: none;
@@ -180,7 +183,7 @@ main {
   transition-delay: calc(var(--k) * 7ms);
 }
 /* skipped: the words before it go at once, or two headlines lie on top of each other for a moment */
-.live.leapt :is(.him, .answer) i {
+.live.was :is(.him, .answer) i {
   transition: none;
 }
 /* Letters come in one by one (--n), each headline in its own way */
@@ -268,7 +271,7 @@ main {
   }
 }
 /* back from another page, or skipped: they simply stand there */
-.live:is(.was, .leapt).rest :is(h1 b, h1 .small i:first-child, nav a) {
+.live.was.rest :is(h1 b, h1 .small i:first-child, nav a) {
   animation: none;
 }
 /* the headline for screen readers: whole, not in letters */

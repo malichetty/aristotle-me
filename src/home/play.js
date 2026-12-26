@@ -166,25 +166,25 @@ const seek = (s) =>
     }),
     after(0.5),
   ]);
-/* enough seen: the end at once, as if the film had just finished */
+/* Enough seen: the end at once, as for somebody back from another page ("was"): the film's last picture as a still, the last
+   words and the links, then the live 3D over it. The film itself is left where it is: seeking it to its end failed whenever
+   it was broken, being fetched again (retry) or slow to show the frame */
 const leap = async () => {
   if (over || cutting || lost) return;
   const id = ++turn;
   cutting = true;
   on('cut');
-  await after(0.26);
+  const end = new Image();
+  end.src = window.film.url.last;
+  await Promise.all([after(0.26), Promise.race([end.decode().catch(() => {}), after(1.5)])]);
   if (id != turn || lost) return;
   film.pause();
-  /* the file broke, or a second one is on its way (retry): no last picture in it to stop at */
-  if (film.duration > 0) await seek(film.duration);
-  if (id != turn || lost) return;
-  /* still on its way to the end, or stuck there: the finished picture rather than an early one under the last words */
-  if (film.error || film.seeking || !(film.duration - film.currentTime < 0.1)) return picture();
   over = true;
   cutting = false;
   snd.leap(END);
-  on('back', 'leapt');
+  on('was', 'me', 'rest', 'back');
   off('cut');
+  remember();
   wake();
 };
 const again = async () => {
@@ -214,7 +214,7 @@ const again = async () => {
     over = false;
     snd.rewind();
     real?.straight();
-    off('real', 'rest', 'back', 'leapt', 'me', 'cut');
+    off('was', 'real', 'rest', 'back', 'me', 'cut');
     if (document.querySelector('nav').contains(document.activeElement)) on('back');
     cutting = false;
     await (words = read());

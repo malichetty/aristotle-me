@@ -365,7 +365,7 @@ const retry = () =>
     const name = film.dataset.shot || window.film.name,
       got = await window.film.get(name, plain);
     /* skipped meanwhile: kept for Play with sound, which would otherwise wait on the file that failed */
-    if (over && !film.dataset.shot) window.film.got = Promise.resolve(got);
+    if (over && name == window.film.name) window.film.got = Promise.resolve(got);
     if (over || lost) return;
     await put(name, got);
     await words;

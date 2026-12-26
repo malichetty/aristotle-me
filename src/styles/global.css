@@ -1,9 +1,27 @@
 @import "tailwindcss";
 @import "./colors.css";
 
+/* what stands there until the real fonts arrive: Arial, made as wide as they are, so that nothing moves when they do */
+@font-face {
+  font-family: "Bricolage stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  size-adjust: 102.9%;
+  ascent-override: 90.4%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans stand-in";
+  src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 103.1%;
+  ascent-override: 96%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-display: "Bricolage Grotesque Variable", ui-serif, serif;
-  --font-body: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage stand-in", sans-serif;
+  --font-body: "DM Sans Variable", "DM Sans stand-in", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --color-accent: #190704;

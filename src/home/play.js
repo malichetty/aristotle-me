@@ -11,6 +11,7 @@ import statueURL from './data/statue.bin?url';
 const root = document.documentElement,
   film = document.querySelector('.film'),
   btn = document.querySelector('.sound'),
+  skip = document.querySelector('.skip'),
   after = (s) => new Promise((go) => setTimeout(go, s * 1000)),
   on = (...names) => root.classList.add(...names),
   off = (...names) => root.classList.remove(...names);
@@ -25,6 +26,7 @@ let snd,
   hold = false,
   plain = false /* the format every browser plays */,
   left = 8 /* seconds of patience until the film shows */,
+  patience = 0 /* the clock that counts them: one at a time */,
   woken = -9e9 /* when a press last started the film */,
   stuck = 0 /* seconds the film has stood still */,
   words /* settles when the first words have been read */,
@@ -42,7 +44,7 @@ const picture = () => {
   lost = true;
   snd?.mute();
   film.pause();
-  off('live', 'ready', 'real', 'hold', 'me', 'rest', 'cut', 'was');
+  off('live', 'ready', 'real', 'hold', 'me', 'run', 'rest', 'cut', 'was');
   remember();
   root.style.setProperty('--mx', 0);
   root.style.setProperty('--my', 0);
@@ -136,6 +138,9 @@ const frame = (ts) => {
     if (h != hold) root.classList.toggle('hold', (hold = h));
     const me = flown(t) > 0.3;
     if (me != root.classList.contains('me')) root.classList.toggle('me', me);
+    /* there is something to skip, from the first words on: a film that is slow to come or refused is skipped too */
+    const run = !over && t <= WK + 0.75;
+    if (run != root.classList.contains('run')) root.classList.toggle('run', run);
     /* after the wink the second headline makes way for the one that stays, and the links follow it */
     if (t > WK + 0.75 && !root.classList.contains('rest')) {
       on('rest');
@@ -154,6 +159,35 @@ const frame = (ts) => {
   requestAnimationFrame(frame);
 };
 let turn = 0;
+const seek = (s) =>
+  Promise.race([
+    new Promise((go) => {
+      film.addEventListener('seeked', go, { once: true });
+      film.currentTime = s;
+    }),
+    after(0.5),
+  ]);
+/* Enough seen: the end at once, as for somebody back from another page ("was"): the film's last picture as a still, the last
+   words and the links, then the live 3D over it. The film itself is left where it is: seeking it to its end failed whenever
+   it was broken, being fetched again (retry) or slow to show the frame */
+const leap = async () => {
+  if (over || cutting || lost) return;
+  const id = ++turn;
+  cutting = true;
+  on('cut');
+  const end = new Image();
+  end.src = window.film.url.last;
+  await Promise.all([after(0.26), Promise.race([end.decode().catch(() => {}), after(1.5)])]);
+  if (id != turn || lost) return;
+  film.pause();
+  over = true;
+  cutting = false;
+  snd.leap(END);
+  on('was', 'me', 'rest', 'back');
+  off('cut');
+  remember();
+  wake();
+};
 const again = async () => {
   /* back from another page there is no film yet: it goes like a first visit from here */
   if (!film.dataset.shot)
@@ -165,10 +199,13 @@ const again = async () => {
     name = which();
   cutting = true;
   /* the phone was turned since: the shot for it, if it is quick. The old one covers the screen too */
-  const other =
-    name != film.dataset.shot &&
-    (await Promise.race([window.film.get(name, plain), after(1.5)]).catch(() => null));
+  /* a film that broke and was skipped while it was fetched again can't play: a fresh copy, or the finished picture */
+  const broken = !!film.error,
+    other =
+      (name != film.dataset.shot || broken) &&
+      (await Promise.race([window.film.get(name, plain), after(1.5)]).catch(() => null));
   if (id != turn || lost) return;
+  if (broken && !other) return picture();
   on('cut');
   await after(0.26);
   try {
@@ -176,18 +213,12 @@ const again = async () => {
     if (id != turn || lost) return;
     film.pause();
     film.playbackRate = 1;
-    await Promise.race([
-      new Promise((go) => {
-        film.addEventListener('seeked', go, { once: true });
-        film.currentTime = 0;
-      }),
-      after(0.5),
-    ]);
+    await seek(0);
     if (id != turn || lost) return;
     over = false;
     snd.rewind();
     real?.straight();
-    off('real', 'rest', 'back', 'me', 'cut');
+    off('was', 'real', 'rest', 'back', 'me', 'cut');
     if (document.querySelector('nav').contains(document.activeElement)) on('back');
     cutting = false;
     await (words = read());
@@ -246,6 +277,7 @@ const start = async () => {
       go();
     }
   });
+  skip.addEventListener('click', leap);
   /* a finger only counts for the browser when it lifts */
   for (const n of ['pointerdown', 'pointerup', 'keydown'])
     addEventListener(n, (e) => {
@@ -305,25 +337,40 @@ const start = async () => {
   });
   film.addEventListener('playing', () => reading || on('ready'));
   film.addEventListener('ended', () => {
+    if (over || cutting) return; /* skipped or replayed meanwhile: that ending is the one that counts */
     over = true;
     snd.at(END);
     wake();
   });
   requestAnimationFrame(frame);
   if (snowing()) import('./christmas/snow.js').catch(() => {}); /* the page is whole without it */
-  film.addEventListener('error', () => over || lost || retry().catch(picture));
+  film.addEventListener('error', () => {
+    /* skipped: nothing to do now, but Play with sound fetches the format every browser plays */
+    if (over) plain = true;
+    else if (!lost) retry().catch(fail);
+  });
   if (!root.classList.contains('was')) return begin();
   over = true;
   wake();
 };
-/* a file that doesn't come or can't be played: once more, in the format every browser plays */
-const retry = async () => {
-  if (plain) return picture();
-  plain = true;
-  await put(film.dataset.shot || window.film.name);
-  await words;
-  await go();
-};
+/* the film failed: the finished picture, unless it was skipped (or is being skipped) and its end already stands there */
+const fail = () => over || cutting || picture();
+/* a file that doesn't come or can't be played: once more, in the format every browser plays. Two that wait on the same
+   file (a Skip and a replay while it comes) share the one attempt */
+let retrying = null;
+const retry = () =>
+  (retrying ??= (async () => {
+    if (plain) return fail();
+    plain = true;
+    const name = film.dataset.shot || window.film.name,
+      got = await window.film.get(name, plain);
+    /* skipped meanwhile: kept for Play with sound, which would otherwise wait on the file that failed */
+    if (over && name == window.film.name) window.film.got = Promise.resolve(got);
+    if (over || lost) return;
+    await put(name, got);
+    await words;
+    if (!over) await go();
+  })().finally(() => (retrying = null)));
 const begin = async () => {
   if (over) {
     allow();
@@ -344,14 +391,15 @@ const begin = async () => {
   }
   /* still no film after 8 seconds of looking at the page: don't leave the visitor waiting */
   left = 8;
-  const id = setInterval(() => {
-    if (lost || root.classList.contains('ready')) clearInterval(id);
-    else if (!document.hidden && !--left) picture();
-  }, 1000);
+  clearInterval(patience);
+  const id = (patience = setInterval(() => {
+    if (lost || over || root.classList.contains('ready')) clearInterval(id); /* skipped meanwhile: the end stays */
+    else if (!document.hidden && !--left) fail();
+  }, 1000));
   words = read();
   await put(window.film.name, window.film.got).catch(retry);
   await words;
-  await go();
+  if (!over) await go(); /* skipped while it came: it stays still under the end */
   fetchShapes();
 };
 if (import.meta.env.DEV && location.search == '?film')
@@ -359,5 +407,5 @@ if (import.meta.env.DEV && location.search == '?film')
 else if (root.classList.contains('live'))
   start().catch((e) => {
     console.error(e);
-    picture();
+    fail();
   });

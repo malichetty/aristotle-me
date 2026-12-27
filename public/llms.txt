@@ -1,8 +1,8 @@
 # aristotle.me
 
-> Personal website and blog of Aristotle (Aris) Malichetty. Marketing analyst, product builder, and developer who builds with AI. Writes about building SaaS products, marketing analytics, AI-powered development, and lessons from shipping fast.
+> Personal website and blog of Aristotle (Aris) Malichetty. He works in analytics and builds dashboards and products with AI. Writes about building SaaS products, analytics, AI-powered development, and lessons from shipping fast.
 
-Aris has a Master's in Business Analytics from the University of New Haven. He started in marketing and analytics and now builds products, dashboards, APIs and AI agents.
+Aris has a Master's in Business Analytics from the University of New Haven. He builds dashboards people actually want to open, and products that fix the problems he and his clients run into.
 
 He uses Claude Code and Cursor daily to ship software.
 
@@ -11,7 +11,7 @@ He uses Claude Code and Cursor daily to ship software.
 - [I Built My Own Substack in 2 Days](https://aristotle.me/blog/built-my-own-substack): Every decision, mistake, and deleted feature from building aristotle.me with Claude Code.
 
 ## Pages
-- [About](https://aristotle.me/about): Who Aris is, how to reach him, and what clients say.
+- [About](https://aristotle.me/about): Who Aris is, the work he does, how to reach him, and what clients say.
 - [Writing](https://aristotle.me/blog): Posts on building products, marketing analytics, and AI development.
 - [Work Wrapped](https://aristotle.me/work-wrapped): One prompt that turns your year at work into a set of cards and a LinkedIn post.
 

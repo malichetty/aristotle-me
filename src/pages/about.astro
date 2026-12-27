@@ -37,6 +37,13 @@ const quotes = [
   },
 ];
 
+/* the kinds of work he does, never a project: those change, and he always gets new ones */
+const work = [
+  { what: 'Analytics', line: 'Every number should answer a question somebody actually asked.' },
+  { what: 'Dashboards', line: 'If a team still emails me for a number, I built it wrong.' },
+  { what: 'Products', line: 'The words on a button matter more than the code behind it.' },
+];
+
 const profilePageLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -46,13 +53,13 @@ const profilePageLd = {
     alternateName: 'Aris',
     url: 'https://aristotle.me',
     image: 'https://aristotle.me/og/about.png',
-    jobTitle: 'Marketing Analyst & Product Builder',
-    description: 'Started in marketing and analytics. Builds products, dashboards, APIs and AI agents.',
+    jobTitle: 'Analyst & Product Builder',
+    description: 'Builds dashboards people actually want to open, and products that fix the problems he and his clients run into.',
     alumniOf: {
       '@type': 'EducationalOrganization',
       name: 'University of New Haven',
     },
-    knowsAbout: ['Marketing Analytics', 'Product Development', 'AI Development', 'Data Visualization'],
+    knowsAbout: ['Analytics', 'Product Development', 'AI Development', 'Data Visualization'],
     sameAs: [
       'https://linkedin.com/in/aristotlem',
       'https://github.com/malichetty',
@@ -64,7 +71,7 @@ const profilePageLd = {
 
 <BaseLayout
   title="About"
-  description="I'm Aris. I see how things should work, then I build them. Products, dashboards, APIs and AI agents."
+  description="I'm Aris. I build dashboards people actually want to open on Monday morning, and products that fix real problems."
   image="/og/about.png"
 >
   <section class="band top">
@@ -72,15 +79,16 @@ const profilePageLd = {
     <div class="wrap">
       <h1 class="big"><Built how="drawn" text="I see how things should work, then I build them." /></h1>
       <div class="says">
-        <p>I'm <strong>Aristotle Malichetty</strong>. You can call me Aris. I went from marketing and analytics to building <mark class="marker">products, APIs and AI&nbsp;agents.</mark></p>
-        <p>I write poems and songs in nature, and watch UFC on weekends.</p>
-        <p><a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">Which UFC fighter are you?</a></p>
+        <!-- his own words, 2026-12-26, then cut short at his request ("too long"). The question opens his UFC quiz -->
+        <p>Hey, I'm <strong>Aristotle</strong> (Aris is fine). I build dashboards people <mark class="marker">actually want to open</mark> on Monday morning, and products that fix problems my clients and I run into.</p>
+        <p>I write poems and songs outdoors and watch UFC on weekends (not violent, I promise).</p>
+        <p><a href="https://ufc.aristotle.me" target="_blank" rel="noopener noreferrer">So, are you team McGregor or Khabib?</a></p>
       </div>
       <div class="reach">
         <a href={`mailto:${email}`} data-copy-email={email} class="press large">Copy email</a>
         <p class="note-hand" aria-hidden="true">
           <svg viewBox="0 0 48 44"><path d="M45 8C30 2 14 10 4 27M3 13l1 14 13-4"></path></svg>
-          <span>tell me what’s broken</span>
+          <span>what are you working on?</span>
         </p>
         <ul>
           {
@@ -97,12 +105,28 @@ const profilePageLd = {
     </div>
   </section>
 
+  <section class="work">
+    <div class="wrap">
+      <h2>What I’m picky about</h2>
+      <ul>
+        {
+          work.map(({ what, line }) => (
+            <li>
+              <h3>{what}</h3>
+              <p>{line}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <section class="said">
     {
       quotes.map(({ before, marked, after, name, role, image }, i) => (
         <div>
           <div class="wrap">
-            {i === 0 && <h2>What it’s like working with me</h2>}
+            {i === 0 && <h2>Sounds better coming from them</h2>}
             <figure>
               <blockquote>
                 {before}<mark class="marker">{marked}</mark>{after}
@@ -148,26 +172,22 @@ const profilePageLd = {
 
 <style>
   .top .wrap {
-    padding-block: clamp(8px, 3vw, 40px) clamp(44px, 5.4vw, 80px);
+    padding-block: clamp(8px, 1.6vw, 40px) clamp(44px, 5.4vw, 80px);
   }
   .top h1 {
     font-size: clamp(44px, 8.6vw, 132px);
   }
   /* no wider, or a line ends on the moon (Sky.astro). Safari breaks these lines later than Chrome */
   .says {
-    max-width: 29.5em;
-    margin-top: clamp(24px, 2.6vw, 42px);
-    font-size: clamp(21px, 2.2vw, 34px);
+    max-width: 32em;
+    margin-top: clamp(24px, 2.4vw, 42px);
+    font-size: clamp(21px, 1.95vw, 32px);
     line-height: 1.36;
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
   .says p + p {
-    margin-top: 0.75em;
-  }
-  /* the question stands on its own, with the most room above it */
-  .says p + p:last-child {
-    margin-top: 1.3em;
+    margin-top: 0.65em;
   }
   .says a,
   .reach li a {
@@ -192,26 +212,30 @@ const profilePageLd = {
   }
   .reach ul {
     display: flex;
-    gap: 28px;
+    gap: 4px;
     margin-left: auto;
+    margin-right: -14px;
     font-size: 20px;
     font-weight: 700;
   }
   .reach li a {
     display: block;
-    padding-block: 8px;
+    min-width: 44px;
+    padding: 10px 14px;
+    text-align: center;
   }
   /* no room beside the note: the links get their own line */
   @media (max-width: 860px) {
     .reach ul {
       width: 100%;
-      margin-left: 0;
+      margin-left: -14px;
     }
   }
   /* no room beside the button: the note goes under it, and the arrow points up */
   @media (max-width: 510px) {
     .note-hand {
       width: 100%;
+      font-size: min(30px, 8vw);
     }
     .note-hand svg {
       transform: scaleY(-1);
@@ -239,6 +263,41 @@ const profilePageLd = {
   @media (prefers-reduced-motion: reduce) {
     .says .marker {
       animation: none;
+    }
+  }
+
+  /* what he does: a big name and one plain line */
+  .work {
+    padding-block: clamp(46px, 5.4vw, 80px) clamp(28px, 3.4vw, 50px);
+    background: var(--cream);
+  }
+  .work h2 {
+    margin-bottom: clamp(20px, 2vw, 28px);
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 700;
+  }
+  .work li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 44px);
+    padding-block: clamp(20px, 2.2vw, 32px);
+    border-top: 3px solid currentColor;
+  }
+  .work h3 {
+    font: 800 clamp(33px, 4.9vw, 72px) / 0.98 var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .work li p {
+    font-size: clamp(19px, 2.2vw, 32px);
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+  @media (max-width: 760px) {
+    .work li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 8px;
     }
   }
 

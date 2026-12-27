@@ -31,11 +31,6 @@ const tree = (x: number, h: number) => {
   return `M${x} ${y - h}C${x + w * 0.7} ${y - h * 0.72} ${x + w} ${y - h * 0.4} ${x + w * 0.8} ${y}H${x - w * 0.8}C${x - w} ${y - h * 0.4} ${x - w * 0.7} ${y - h * 0.72} ${x} ${y - h}Z`;
 };
 const trees = [tree(1330, 96), tree(1356, 72), tree(1310, 58)].join('');
-const tx = 1226,
-  ty = mid(tx) + 2;
-const temple =
-  `M${tx - 52} ${ty - 7}h104v40h-104zM${tx - 49} ${ty - 62}h98v9h-98zM${tx - 55} ${ty - 62}L${tx} ${ty - 82}L${tx + 55} ${ty - 62}z` +
-  Array.from({ length: 6 }, (_, i) => `M${(tx - 45.5 + i * 16.4).toFixed(1)} ${ty - 54}h9v48h-9z`).join('');
 /* never between the words, where a star looks like a stray dot: above them, and on a wide screen beside them (.side) */
 const stars = Array.from({ length: 64 }, (_, i) => ({
   side: i > 26,
@@ -59,15 +54,7 @@ const stars = Array.from({ length: 64 }, (_, i) => ({
   <i class="disc"></i>
   <svg class="hills" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax slice">
     <path class="far" d={path(far)}></path>
-    {
-      !day && (
-        <>
-          <path class="dark" d={trees} />
-          <rect class="light" x={tx - 44} y={ty - 54} width="88" height="48" />
-          <path class="dark" d={temple} />
-        </>
-      )
-    }
+    {!day && <path class="dark" d={trees} />}
     <path class="mid" d={path(mid)}></path>
     <path class="near" d={path(near)}></path>
   </svg>
@@ -83,7 +70,6 @@ const stars = Array.from({ length: 64 }, (_, i) => ({
     --mid: #162350;
     --dark: #0e1840;
     --near: #0f1a42;
-    --light: #ff6a2e;
     --disc: var(--cream);
     --ring: #1b2c62;
     --ring-2: #18274f;
@@ -121,9 +107,6 @@ const stars = Array.from({ length: 64 }, (_, i) => ({
   }
   .dark {
     fill: var(--dark);
-  }
-  .light {
-    fill: var(--light);
   }
   /* the moon, or the sun, in its flat rings. Not on a phone: there the words are where it would stand */
   .disc {

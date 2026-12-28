@@ -103,4 +103,4 @@ The other pages follow the homepage. The pieces are in `global.css`:
 
 ## Review
 
-Code PRs get the two-model review in the global rules (`~/.codex/AGENTS.md`, source `knowledge/global/AGENTS.md`): Claude Opus 5.5 (high) and Codex (`codex` on PATH, model from `~/.codex/config.toml`) review the same committed SHA against `origin/main` before the PR opens. Content-only PRs are exempt.
+Code PRs get the two-model review in the global rules (`~/.codex/AGENTS.md`, source `knowledge/global/AGENTS.md`): Claude Opus 5.5 (medium) and Codex (`codex` on PATH, model from `~/.codex/config.toml`) review the same committed SHA against `origin/main` before the PR opens. Content-only PRs are exempt.

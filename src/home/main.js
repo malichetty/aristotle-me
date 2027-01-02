@@ -9,7 +9,7 @@ import { makeInside, SKINK } from './inside.js';
 import { makeLife } from './life.js';
 import { makeStatue } from './statue.js';
 import { SHOTS } from './film.js';
-import { vertexShader, fragmentShader, outlines } from './sky.js';
+import { vertexShader, fragmentShader } from './sky.js';
 import { FA, FB, ON, UP, WK, END, EZ, LAST, story } from './times.js';
 import insideURL from './data/inside.bin?url';
 import { flying } from './christmas/season.js';
@@ -112,7 +112,7 @@ export async function live({ snd, shapes, look: eye, picture }) {
   s.add(fill, rim, rim2);
   U.key.value.copy(KP).normalize();
   U.keyC.value.copy(key.color).multiplyScalar(key.intensity);
-  /* behind him (sky.js): sunset for the statue, night for me */
+  /* behind him (sky.js): orange for the statue, night for me */
   const sky = new T.Mesh(
     new T.PlaneGeometry(2, 2),
     new T.ShaderMaterial({
@@ -124,12 +124,10 @@ export async function live({ snd, shapes, look: eye, picture }) {
           as: 1.6,
           far: 9,
           tall: 0,
-          tm: 0,
           ring: 0,
           hc: new T.Vector2(),
           look: new T.Vector2(),
           box: new T.Vector4(0, 0, 1, 1),
-          hills: outlines(),
         }).map(([k, value]) => [k, { value }]),
       ),
       vertexShader,
@@ -773,7 +771,6 @@ export async function live({ snd, shapes, look: eye, picture }) {
     sk.as.value = asp;
     sk.far.value = from.far;
     sk.tall.value = tall ? 1 : 0;
-    sk.tm.value = clock;
     sk.hc.value.set(from.x, 0.5 - from.down);
     sk.look.value.set(hx_, hy_);
     key.target.position.copy(e < 0.5 ? v2.set(0, 0, 0) : PA);

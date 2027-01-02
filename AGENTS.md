@@ -84,7 +84,7 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - Square corners everywhere (the `--radius-*` tokens are 0); only faces and dots are round. No cards, no small uppercase labels
 - One mode, no switch. Aris on 2026-12-24: "Why not just have one mode that looks good", and he liked the night blue better than the light blue the pages had. The light blue (`--sky`) is left for small things: "you are here" in the menu, the second button on a band, hover, the marker
 - Font: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code)
-- `Sky.astro` is the homepage's rings, still and quieter, behind the first words: night on About, orange (`day`) on Writing, close to the band's own color so the letters stay easy to read. No sun, moon, stars, hills or temple anywhere
+- `Sky.astro` is the homepage's rings, still and quieter, behind the first words: night on About, orange (`day`) on Writing, there darker than the orange, never lighter, or the cream letters get hard to read. No sun, moon, stars, hills or temple anywhere
 - The 3D head is on the homepage. The page for a missing address has its first picture, the statue; on About, Writing and the posts Aris found a head awkward. No photo of him anywhere
 - Icons from `@lucide/astro`
 

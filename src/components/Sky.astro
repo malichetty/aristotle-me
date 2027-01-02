@@ -26,16 +26,17 @@ const { day = false } = Astro.props;
       transparent calc(var(--step) * 2.4 + 1px)
     );
   }
+  /* darker than the band, never lighter: cream letters stand on them */
   .day {
-    --ring: #ff6e30;
-    --ring-2: #ff632b;
-    --ring-3: #ff5725;
+    --ring: #e23a10;
+    --ring-2: #ec4016;
+    --ring-3: #f54519;
   }
   /* a phone has no room beside the words: the rings rise from the corner below them */
   @media (max-width: 1000px) {
     .sky {
       --at: 100% 100%;
-      --step: 16vw;
+      --step: min(16vw, 62px);
     }
   }
 </style>

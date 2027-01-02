@@ -121,6 +121,10 @@ const stars = Array.from({ length: 64 }, (_, i) => ({
       0 0 0 5vw var(--ring),
       0 0 0 11vw var(--ring-2);
   }
+  /* the moon stands lower than the sun, clear of the end of About's headline */
+  .sky:not(.day) .disc {
+    bottom: clamp(70px, 8vw, 200px);
+  }
   @media (max-width: 1000px) {
     .disc,
     .side {

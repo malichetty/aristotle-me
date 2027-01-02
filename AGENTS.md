@@ -77,7 +77,7 @@ The other pages follow the homepage. The pieces are in `global.css`:
 - `.press` is a black block, cream on night blue; every button is one, arrows too (`.icon`). On a band it has a thin side, like the solid letters there. On a plain page it is flat, and `.blue` holds the choices beside the main one. `.large` is the bigger one. "You are here" in the menu is cream on orange and light blue on the night, and so is `.light`, the second button on a band; never put it on cream
 - `.note-hand` is the handwritten note with an arrow, one on a page at most. It keeps a page from looking like every AI page (headline, paragraph, row of buttons), which is what Aris said of About
 - Big words come in letter by letter, once, and no two headlines the same way (Aris: "everything should not have the same kind of animation"). `Built.astro`: About goes from a drawing to solid letters, Writing is typed. The homepage has its own three (`src/home/Letters.astro`, `home.css`): the first line falls, the second flies in, the last flips up and "Aris" drops out of "Aristotle". All CSS, and still with motion off
-- `.marker` is a marker over a few words: cream on blue, blue on cream or black. A few words on a page, never a whole sentence
+- `.marker` is a marker over a few words: blue, on cream or black. A few words on a page, never a whole sentence
 - The footer is one small line on the page's own background
 - `.field` is a form box, `.word` a word you can press, `.close` the sign that closes a window, `.soft` the quieter text
 - Orange is a whole field or nothing. Aris on orange edges under the buttons of the white pages: "it looks like an AI slop". No orange edges, underlines or bars there

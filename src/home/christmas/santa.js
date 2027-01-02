@@ -1,4 +1,4 @@
-// Santa crosses the night behind him, before the moon. Drawn right after the sky (sky.js) and measured like it, in units from the
+// Santa crosses the night behind him. Drawn right after the sky (sky.js) and measured like it, in units from the
 // middle of his head, so he stands in front of both on every screen.
 import * as T from 'three';
 import { WIDE, HIGH, HIM, sleigh, him } from './sleigh.js';

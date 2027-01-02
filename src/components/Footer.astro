@@ -10,7 +10,11 @@ const links = [
 ---
 
 <footer class="wrap foot">
-  <p>&copy; {year} Aristotle Malichetty</p>
+  <p>&copy; <span id="year">{year}</span> Aristotle Malichetty</p>
+  {/* The pages are built once, so the year above is the build's. This makes it the visitor's, on every page change too */}
+  <script is:inline data-astro-rerun>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
   <ul>
     {
       links.map(({ href, label }) => {
